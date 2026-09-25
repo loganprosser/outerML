@@ -1,0 +1,257 @@
+All charged simulated muons versus selected/exported muons.
+Selection: pT >= 1.9 GeV; |eta| <= 0.9.
+Candidate screen: >= 3 hits with r >= 20 cm and >= 3 distinct (subdet, layer) pairs.
+Candidate screen is a configurable coverage rule, not a fit-quality test.
+Hits are attached occurrences; repeated indices are counted repeatedly.
+
+ALL FILES
+=========
+Events: 300; charged simulated muons: 2,391,722
+Selected muons: 946 (0.0% of all)
+With at least one attached hit: 812 (85.8% of selected)
+Candidates: 675 (71.4% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 13,887
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119769, 0.221224, 0.460529, 0.988299
+  selected muon pT (GeV): 1.9632, 2.42679, 6.34325, 64.273
+  hits per selected track: 0, 17, 25, 43
+  selected attached hit radius (cm): 10.2117, 52.856, 106.922, 110.204
+All charged muon pT bins (GeV):
+  [0, 1.9): 2,388,615 (99.9%)
+  [1.9, 5): 2,813 (0.1%)
+  [5, 10): 162 (0.0%)
+  [10, 20): 43 (0.0%)
+  [20, 50): 53 (0.0%)
+  [50, 100): 28 (0.0%)
+  [100, 180): 8 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 489 (3.5%)
+  [5, 10): 840 (6.0%)
+  [10, 20): 1,082 (7.8%)
+  [20, 50): 3,743 (27.0%)
+  [50, 100): 5,409 (39.0%)
+  [100, 200): 2,324 (16.7%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 10,523
+  0: 690
+  4: 2,674
+
+trackingNtuple_105.root
+=======================
+Events: 50; charged simulated muons: 397,208
+Selected muons: 156 (0.0% of all)
+With at least one attached hit: 133 (85.3% of selected)
+Candidates: 111 (71.2% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,157
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119763, 0.221149, 0.46049, 0.98245
+  selected muon pT (GeV): 1.99944, 2.47527, 9.13849, 69.821
+  hits per selected track: 0, 16, 23.5, 37.15
+  selected attached hit radius (cm): 10.2142, 52.3822, 107.035, 110.202
+All charged muon pT bins (GeV):
+  [0, 1.9): 396,681 (99.9%)
+  [1.9, 5): 476 (0.1%)
+  [5, 10): 29 (0.0%)
+  [10, 20): 8 (0.0%)
+  [20, 50): 7 (0.0%)
+  [50, 100): 5 (0.0%)
+  [100, 180): 2 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 88 (4.1%)
+  [5, 10): 120 (5.6%)
+  [10, 20): 178 (8.3%)
+  [20, 50): 593 (27.5%)
+  [50, 100): 817 (37.9%)
+  [100, 200): 361 (16.7%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,508
+  0: 139
+  4: 510
+
+trackingNtuple_107.root
+=======================
+Events: 50; charged simulated muons: 395,822
+Selected muons: 160 (0.0% of all)
+With at least one attached hit: 132 (82.5% of selected)
+Candidates: 105 (65.6% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,152
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119901, 0.221506, 0.460639, 0.985368
+  selected muon pT (GeV): 1.9632, 2.42787, 6.51278, 49.7914
+  hits per selected track: 0, 13, 27, 37.41
+  selected attached hit radius (cm): 10.7111, 53.0304, 106.926, 110.205
+All charged muon pT bins (GeV):
+  [0, 1.9): 395,323 (99.9%)
+  [1.9, 5): 449 (0.1%)
+  [5, 10): 26 (0.0%)
+  [10, 20): 8 (0.0%)
+  [20, 50): 10 (0.0%)
+  [50, 100): 4 (0.0%)
+  [100, 180): 2 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 74 (3.4%)
+  [5, 10): 97 (4.5%)
+  [10, 20): 154 (7.2%)
+  [20, 50): 593 (27.6%)
+  [50, 100): 866 (40.2%)
+  [100, 200): 368 (17.1%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,565
+  0: 118
+  4: 469
+
+trackingNtuple_11.root
+======================
+Events: 50; charged simulated muons: 398,269
+Selected muons: 154 (0.0% of all)
+With at least one attached hit: 134 (87.0% of selected)
+Candidates: 107 (69.5% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,165
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119784, 0.221032, 0.459907, 0.984451
+  selected muon pT (GeV): 1.95997, 2.41526, 6.18547, 109.138
+  hits per selected track: 0, 16, 24.7, 43.82
+  selected attached hit radius (cm): 8.40794, 53.0449, 106.945, 110.204
+All charged muon pT bins (GeV):
+  [0, 1.9): 397,744 (99.9%)
+  [1.9, 5): 476 (0.1%)
+  [5, 10): 24 (0.0%)
+  [10, 20): 8 (0.0%)
+  [20, 50): 10 (0.0%)
+  [50, 100): 4 (0.0%)
+  [100, 180): 3 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 73 (3.4%)
+  [5, 10): 144 (6.7%)
+  [10, 20): 168 (7.8%)
+  [20, 50): 537 (24.8%)
+  [50, 100): 861 (39.8%)
+  [100, 200): 382 (17.6%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,760
+  0: 96
+  4: 309
+
+trackingNtuple_110.root
+=======================
+Events: 50; charged simulated muons: 398,249
+Selected muons: 151 (0.0% of all)
+With at least one attached hit: 130 (86.1% of selected)
+Candidates: 116 (76.8% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,448
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119701, 0.221347, 0.461237, 0.995199
+  selected muon pT (GeV): 1.95963, 2.31592, 5.81731, 22.5743
+  hits per selected track: 0, 18, 27, 43
+  selected attached hit radius (cm): 6.42866, 52.3136, 106.869, 110.207
+All charged muon pT bins (GeV):
+  [0, 1.9): 397,765 (99.9%)
+  [1.9, 5): 435 (0.1%)
+  [5, 10): 28 (0.0%)
+  [10, 20): 8 (0.0%)
+  [20, 50): 8 (0.0%)
+  [50, 100): 4 (0.0%)
+  [100, 180): 1 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 84 (3.4%)
+  [5, 10): 194 (7.9%)
+  [10, 20): 196 (8.0%)
+  [20, 50): 660 (27.0%)
+  [50, 100): 945 (38.6%)
+  [100, 200): 369 (15.1%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,948
+  0: 96
+  4: 404
+
+trackingNtuple_113.root
+=======================
+Events: 50; charged simulated muons: 401,018
+Selected muons: 162 (0.0% of all)
+With at least one attached hit: 142 (87.7% of selected)
+Candidates: 121 (74.7% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,562
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119739, 0.22105, 0.460271, 0.989163
+  selected muon pT (GeV): 1.96204, 2.41418, 7.7044, 60.3572
+  hits per selected track: 0, 18, 25, 44.56
+  selected attached hit radius (cm): 10.2765, 52.4675, 106.941, 110.202
+All charged muon pT bins (GeV):
+  [0, 1.9): 400,481 (99.9%)
+  [1.9, 5): 486 (0.1%)
+  [5, 10): 27 (0.0%)
+  [10, 20): 7 (0.0%)
+  [20, 50): 13 (0.0%)
+  [50, 100): 4 (0.0%)
+  [100, 180): 0 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 87 (3.4%)
+  [5, 10): 134 (5.2%)
+  [10, 20): 204 (8.0%)
+  [20, 50): 717 (28.0%)
+  [50, 100): 965 (37.7%)
+  [100, 200): 455 (17.8%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,795
+  0: 149
+  4: 618
+
+trackingNtuple_2.root
+=====================
+Events: 50; charged simulated muons: 401,156
+Selected muons: 163 (0.0% of all)
+With at least one attached hit: 141 (86.5% of selected)
+Candidates: 115 (70.6% of selected)
+Candidates with pT >= 180 GeV: 0
+Attached hit rows: 2,403
+10th, 50th, 90th, 99th percentiles:
+  all muon pT (GeV): 0.119709, 0.221267, 0.460635, 0.993507
+  selected muon pT (GeV): 1.96487, 2.37157, 5.57321, 56.9541
+  hits per selected track: 0, 17, 27, 44.52
+  selected attached hit radius (cm): 10.2062, 53.0312, 106.887, 110.204
+All charged muon pT bins (GeV):
+  [0, 1.9): 400,621 (99.9%)
+  [1.9, 5): 491 (0.1%)
+  [5, 10): 28 (0.0%)
+  [10, 20): 4 (0.0%)
+  [20, 50): 5 (0.0%)
+  [50, 100): 7 (0.0%)
+  [100, 180): 0 (0.0%)
+  [180, 500): 0 (0.0%)
+  [500, inf): 0 (0.0%)
+Attached selected-hit radius bins (cm):
+  [0, 5): 83 (3.5%)
+  [5, 10): 151 (6.3%)
+  [10, 20): 182 (7.6%)
+  [20, 50): 643 (26.8%)
+  [50, 100): 955 (39.7%)
+  [100, 200): 389 (16.2%)
+  [200, inf): 0 (0.0%)
+First simhit_hitType (empty list = -1):
+  -1: 1,947
+  0: 92
+  4: 364

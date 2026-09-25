@@ -1,0 +1,7 @@
+simhit_hitType value counts across all attached hits of selected tracks:
+  hitType -1: 520
+  hitType 0: 89,602
+  hitType 4: 304,389
+
+Selected tracks: 22,512
+Total hit rows: 394,511
