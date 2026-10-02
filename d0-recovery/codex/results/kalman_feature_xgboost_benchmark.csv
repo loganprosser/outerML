@@ -1,0 +1,9 @@
+method,population,pearson_r,r_squared_signal,n
+baseline_all_triplets,all,0.6051921888744901,0.3662575854746965,4562
+baseline_all_triplets,pt_ge_130,0.8014303079157192,0.6422905384458846,1178
+all_triplets_plus_ekf_states,all,0.606098233507031,0.36735506866034345,4562
+all_triplets_plus_ekf_states,pt_ge_130,0.8042839421700919,0.6468726596326637,1178
+all_triplets_plus_progressive_updates,all,0.6183746728338604,0.3823872360023839,4562
+all_triplets_plus_progressive_updates,pt_ge_130,0.8156960652743428,0.6653600709040449,1178
+all_triplets_plus_all_kalman_features,all,0.6186789186060885,0.38276360432759904,4562
+all_triplets_plus_all_kalman_features,pt_ge_130,0.8169700254982462,0.6674400225626049,1178

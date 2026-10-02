@@ -1,0 +1,85 @@
+{
+  "source": "/Users/logan/Documents/dev/classe/trackDL/outerML/recovering-d0/full_hits_output/full_hits_long.csv",
+  "n_raw_rows": 394511,
+  "n_clean_rows": 239189,
+  "n_tracks": 22512,
+  "cutoffs_cm": [
+    0.0,
+    4.620878697107685,
+    8.342211878744395,
+    12.601893048802772,
+    19.499369487691943,
+    30.561498728896474,
+    44.39394259858548,
+    60.33660730059569,
+    77.35094434447902,
+    97.15498239873749
+  ],
+  "layer_means_cm": [
+    {
+      "hit_type": 0,
+      "layer": 1,
+      "r": 3.070468267685738
+    },
+    {
+      "hit_type": 0,
+      "layer": 2,
+      "r": 6.171289126529631
+    },
+    {
+      "hit_type": 0,
+      "layer": 3,
+      "r": 10.51313463095916
+    },
+    {
+      "hit_type": 0,
+      "layer": 4,
+      "r": 14.690651466646383
+    },
+    {
+      "hit_type": 4,
+      "layer": 1,
+      "r": 24.308087508737508
+    },
+    {
+      "hit_type": 4,
+      "layer": 2,
+      "r": 36.81490994905544
+    },
+    {
+      "hit_type": 4,
+      "layer": 3,
+      "r": 51.97297524811553
+    },
+    {
+      "hit_type": 4,
+      "layer": 4,
+      "r": 68.70023935307584
+    },
+    {
+      "hit_type": 4,
+      "layer": 5,
+      "r": 86.00164933588219
+    },
+    {
+      "hit_type": 4,
+      "layer": 6,
+      "r": 108.30831546159278
+    }
+  ],
+  "target_order": [
+    "pca_c",
+    "pca_eta",
+    "pca_phi",
+    "pca_dxy",
+    "pca_dz"
+  ],
+  "hit_columns": [
+    "x",
+    "y",
+    "z",
+    "r",
+    "hit_type",
+    "layer"
+  ]
+}

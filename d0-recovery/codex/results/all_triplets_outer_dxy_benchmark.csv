@@ -1,0 +1,5 @@
+method,population,pearson_r,r_squared_signal,n
+xgboost_all_distinct_triplets,all,0.6051921888744901,0.3662575854746965,4562
+xgboost_all_distinct_triplets,pt_ge_130,0.8014303079157192,0.6422905384458846,1178
+extra_trees_all_distinct_triplets,all,0.5940947897241257,0.3529486191773531,4562
+extra_trees_all_distinct_triplets,pt_ge_130,0.7977854243087863,0.6364615832395502,1178

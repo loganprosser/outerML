@@ -1,0 +1,29 @@
+{
+  "pixel_only": {
+    "kind": "fractional_radial_template",
+    "slot_indices": [
+      0,
+      1,
+      5
+    ],
+    "radial_fractions": [
+      0.0,
+      0.2,
+      1.0
+    ],
+    "training_dxy_pearson_r": 0.9012961212676803,
+    "validation_dxy_pearson_r": 0.9093205840847816
+  },
+  "outer_only": {
+    "kind": "named_geometry_rule",
+    "strategy": "first_2_plus_farthest",
+    "training_dxy_pearson_r": 0.15861592880209022,
+    "validation_dxy_pearson_r": 0.14427483780965114
+  },
+  "all_detector": {
+    "kind": "named_geometry_rule",
+    "strategy": "first_2_plus_farthest",
+    "training_dxy_pearson_r": 0.9208814646774423,
+    "validation_dxy_pearson_r": 0.9243660429487475
+  }
+}
