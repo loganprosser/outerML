@@ -1,0 +1,15 @@
+{
+  "hidden_layers": [
+    128
+  ],
+  "loss_type": "homo",
+  "epochs": 750,
+  "batch_size": 256,
+  "lr": 0.001,
+  "eta_min": 1e-05,
+  "seed": 42,
+  "best_val_loss": 0.5407491587019666,
+  "best_epoch": 187,
+  "n_params": 5253,
+  "n_macs": 5120
+}

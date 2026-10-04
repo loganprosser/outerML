@@ -1,0 +1,16 @@
+{
+  "hidden_layers": [
+    64,
+    64
+  ],
+  "loss_type": "hetero",
+  "epochs": 750,
+  "batch_size": 256,
+  "lr": 0.001,
+  "eta_min": 1e-05,
+  "seed": 42,
+  "best_val_loss": -1.0732853593216214,
+  "best_epoch": 412,
+  "n_params": 7114,
+  "n_macs": 6976
+}
