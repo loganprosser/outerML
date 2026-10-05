@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{How Small Can the Track-Fit Correction Network Be?\\}
+\large A size / precision study for FPGA deployment}
+\author{Outer-tracker residual-NN study --- \texttt{small-NN}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+The production residual NN that corrects the linearized least-squares (Kasa/FastFit) circle
+fit on outer-only silicon hits uses a 512/512/256 MLP with separate mean and variance heads
+--- 414{,}986 parameters. For the CMS Level-1 trigger FPGA budget that is large.
+\emph{How much of that model do we actually need?} We train the same residual-correction
+task (35 inputs: 6 hit triples + FastFit parameters; 5 outputs: residual track parameters)
+on a grid of MLP sizes from 378 to 414{,}986 parameters, in both a heteroscedastic
+(mean + log-variance heads, Gaussian NLL) and a homoscedastic (mean-only, MSE) variant,
+with the canonical recipe held fixed (Adam $10^{-3}$, cosine schedule, 750 epochs,
+batch 256, seed 42, canonical $\phi$ rotation, identical 18{,}011/4{,}502 train/val split).
+
+\section*{Headline numbers}
+
+On the 4{,}502 validation tracks, for the transverse impact parameter $d_0$:
+
+\begin{center}
+\input{tables/headline.tex}
+\end{center}
+
+The sample is a prompt muon gun (true $d_0$ spread $\approx 9\,\si{\micro\meter}$), so a
+model that predicts $d_0 = 0$ achieves a deceptively small SD of $8.80\,\si{\micro\meter}$.
+SD alone therefore cannot rank models; we report the mean absolute error and the Pearson
+correlation $r$ with true $d_0$ alongside it, and treat ``smaller SD than the zero
+predictor \emph{and} better $r$ than FastFit'' as the working definition of a functioning
+correction network.
+
+\section*{Size study}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/size_vs_performance.pdf}
+\end{center}
+
+\input{sections/size_findings.tex}
+
+\section*{Resolution vs.\ $\eta$}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/resolution_vs_eta.pdf}
+\end{center}
+
+\input{sections/resolution_findings.tex}
+
+\section*{Quantization}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/quantization.pdf}
+\end{center}
+
+\input{sections/quantization_findings.tex}
+
+\section*{What the (non-HEP) literature says}
+
+\input{sections/literature.tex}
+
+\section*{Recommendation}
+
+\input{sections/recommendation.tex}
+
+\end{document}

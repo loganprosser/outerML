@@ -1,0 +1,33 @@
+Three findings, one per row of the precision ladder:
+
+\begin{enumerate}
+\item \textbf{FP16 is free.} Across every architecture and both losses the
+FP16 degradation is $\leq 0.02\,\si{\micro\meter}$ SD with unchanged $r$.
+A water-tight conclusion: store and compute the correction network in
+half precision at no accuracy cost.
+\item \textbf{Full INT8 (weights + activations, PTQ) is catastrophic, and
+QAT does not save it.} Static post-training quantization destroys the
+correction (SD 120--205\,$\si{\micro\meter}$, $r \to 0$); 150 epochs of
+quantization-aware training only teaches the network to collapse to the
+FastFit/zero level (SD $\approx$ 68\,$\si{\micro\meter}$). The cause is
+structural: the standardized inputs have per-column ranges up to
+$|x| \approx 134$ (a consequence of dividing near-constant rotated
+coordinates by $\sigma \sim 10^{-6}$), so a per-tensor 8-bit activation
+grid spends most of its 256 levels on outlier features and resolves the
+informative part of the input to a handful of levels. Per-feature
+percentile calibration and input clipping do not repair it, because the
+post-ReLU activations have similarly long tails. On an FPGA the same
+problem appears as ``input formatting matters more than weight bits.''
+\item \textbf{Weight-only integer formats work: INT12/INT16 are
+lossless, INT8 costs the correction.} Per-output-channel symmetric
+weights with FP16 activations: INT16 is indistinguishable from FP32
+(12.24 vs.\ 12.15\,$\si{\micro\meter}$ on the champion), INT12 is also
+lossless, while INT8 weights alone still cost
+$\sim$5\,$\si{\micro\meter}$ SD and half the correlation
+($r$: 0.234 $\to$ 0.162 on the champion).
+\end{enumerate}
+
+The FPGA implication is direct: 16-bit fixed-point weights and
+activations with per-channel scales match floating point, and the
+415k$\times$2-byte FP16 model shrinks to $\sim$87\,kB for the canonical
+net --- or $\sim$87\,kB for \emph{four} copies of the 43k champion.

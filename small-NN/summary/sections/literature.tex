@@ -1,0 +1,53 @@
+General (non-HEP) ML literature, checked against primary sources:
+
+\begin{itemize}
+\item \textbf{The interpolation threshold sets the size sweet spot.} Belkin
+et al.\ (\texttt{arXiv:1812.11118}) and Nakkiran et al.\
+(\texttt{arXiv:1912.02292}) show test error peaks near the ``effective model
+complexity'' $\approx$ sample count, then falls with further
+overparameterization, and that label noise shifts the peak toward larger
+models. With 18{,}011 training samples our grid brackets that threshold:
+the best models (15--78k parameters) sit just past it, and we see no
+benefit from 10$\times$ further overparameterization --- consistent with
+Hestness et al.\ (\texttt{arXiv:1712.00409}), whose scaling curves show
+fixed-size saturation plus an irreducible floor, and whose optimal model
+size grows \emph{sublinearly} with data.
+\item \textbf{Naive INT8 PTQ is known to break small/low-redundancy
+models.} Jacob et al.\ (\texttt{arXiv:1712.05877}) state that naive PTQ
+``leads to significant accuracy drops for small models,'' citing
+$>$100$\times$ per-channel weight-range spread --- exactly our failure mode
+(standardized inputs with $\sigma \sim 10^{-6}$ columns produce extreme
+activation ranges). The Qualcomm white paper
+(\texttt{arXiv:2106.08295}) finds W8A8 PTQ within 0.7\% of FP32 for
+\emph{large} ImageNet models, but those are 100--1000$\times$ more
+parameterized than ours; Gholami et al.\ (\texttt{arXiv:2103.13630})
+attribute quantization robustness to overparameterization itself. Our
+regression residual rides on a $\sim$70\,$\si{\micro\meter}$ baseline with
+no redundant channels to absorb 8-bit noise, which is why the
+classification-world near-losslessness does not transfer.
+\item \textbf{$\sim$16-bit fixed point is the standard FPGA accuracy
+point.} The hls4ml measurement study (\texttt{arXiv:1804.06913}) found
+$<16{,}6{>}$ fixed point sufficient for full accuracy of a 4.4k-parameter
+MLP at 200\,MHz; a DSP48E1 slice natively multiplies 25$\times$18-bit
+integers, so INT16 weights are resource-free relative to FP32. FINN
+(\texttt{arXiv:1612.07119}, \texttt{arXiv:1809.04570}) gives the cost
+model: $\sim$0.5 DSP per INT16 MAC, $\sim$40 LUTs per INT8 MAC, with
+folding factors trading throughput for area over orders of magnitude ---
+i.e.\ our 43k-MAC champion needs $\mathcal{O}$(hundreds) of DSPs fully
+parallel, and far less with resource sharing.
+\item \textbf{Theory sets the floor, not the target.} Kidger \& Lyons
+(\texttt{arXiv:1905.08539}) prove width $n+m+1$ ($=41$ for our 35-input,
+5-output case) suffices for universal approximation with arbitrary depth
+--- consistent with our 64--128-wide nets fitting the smooth part of the
+task --- but approximation says nothing about optimization/seed stability,
+which is what actually degrades below $\sim$2.5k parameters here.
+\item \textbf{Caveats from the literature that our numbers echo:} almost
+all published quantization-accuracy numbers are ImageNet classification
+top-1, not small-sample regression (the literature gap is itself a reason
+to measure); distillation evidence for regression is thin
+(\texttt{arXiv:2002.12597} reports only 3--6\% MAE gains for small
+regression students); and on $\sim$10k-sample tabular data MLPs
+systematically trail gradient-boosted trees
+(\texttt{arXiv:2207.08815}), so a GBDT baseline would be a useful
+next-study reference point.
+\end{itemize}

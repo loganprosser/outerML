@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Params & MACs & SD [$\mu$m] & MAE [$\mu$m] & $r$ \\
+\midrule
+FastFit (LS circle) & 0 & 0 & 68.79 & 25.32 & 0.102 \\
+Predict $d_0=0$ & 0 & 0 & 8.80 & 6.92 & 0.000 \\
+\midrule
+Hetero 512/512/256 (canonical) & 414,986 & 413,696 & 18.90 & 9.94 & 0.145 \\
+Hetero 256/128 (best $<$100k) & 43,402 & 43,008 & 12.15 & 7.91 & 0.234 \\
+Homo 64 (best $<$100k) & 2,629 & 2,560 & 15.09 & 8.98 & -0.012 \\
+\bottomrule
+\end{tabular}

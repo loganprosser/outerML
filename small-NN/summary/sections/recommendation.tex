@@ -1,0 +1,31 @@
+\textbf{Deploy a two-layer heteroscedastic network in the 43k--78k
+parameter range (256/128 or 256/256) with INT16 fixed-point weights and FP16
+activations, selected by validation performance over several seeds.} The
+256/128 architecture produced the best $d_0$ corrector measured in this
+study (12.2\,$\si{\micro\meter}$ SD, $r=0.234$); 256/256 is the most
+seed-stable (17.2--23.3\,$\si{\micro\meter}$ across four seeds). Both beat
+the 415k production architecture on every reported metric at
+$\sim$6--10$\times$ fewer parameters and MACs, and INT16 quantization costs
+nothing (12.15 vs.\ 12.15\,$\si{\micro\meter}$). Weight storage is
+$\sim$87\,kB INT16 / 43\,kB INT12. As an anchor for FPGA resources, hls4ml
+measured a 4.4k-parameter MLP fully parallel at 200\,MHz on a Kintex
+UltraScale at 3{,}329 DSPs ($\approx$10\% of the device) with 75\,ns
+latency --- scaling that to 43k MACs means a reuse factor of
+$\sim$20--60 (i.e.\ 1--3\,MHz track throughput, ample for the L1 rate)
+brings the DSP cost into the same $\mathcal{O}$(few-k DSP) range, and
+70\% pruning was shown there to cut resources $\sim$3.5$\times$ at
+identical accuracy if more savings are needed.
+
+\textbf{Caveats that matter before this is a trigger decision:}
+(i) run-to-run variance is large --- across four seeds the 256/128 SD spans
+12--53\,$\si{\micro\meter}$, and the 415k production architecture spans
+19--272\,$\si{\micro\meter}$ --- so pick the checkpoint by validation
+performance over seeds, not by luck, and re-tune on displaced-track samples;
+(ii) the sample is a prompt muon gun: SD numbers here cannot be compared to
+displaced-track resolution, and $r$ (or a slope) is the honest ranking
+statistic;
+(iii) full-precision INT8 does not work for this task with any calibration
+scheme we tried --- budget a 16-bit datapath or keep weights-only INT12;
+(iv) the gains over FastFit are concentrated in low $p_T$ (0--30\,GeV); for
+a high-$p_T$-only trigger the 2.5k-parameter networks may suffice and are
+nearly free.

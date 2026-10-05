@@ -1,0 +1,18 @@
+The $\eta$-binned $d_0$ resolution (0.1-wide true-$|\eta|$ bins, five true-pT
+groups, sample SD with 16--84\% bootstrap intervals, identical to the
+\texttt{eta-vs-param} methodology) shows where the size difference matters:
+\textbf{high pT is free, low pT is the battleground}. At
+$p_T \geq 65$\,GeV every network above $\sim$2.5k parameters sits at
+6--13\,$\si{\micro\meter}$ SD, roughly flat in $\eta$ --- the NN correction
+there is a small polish on an already-good FastFit. In the 0--30\,GeV bin the
+models separate sharply: the 43k-parameter 256/128 network holds
+15--32\,$\si{\micro\meter}$ across $|\eta|$, while the retrained 415k
+canonical network degrades to 24--75\,$\si{\micro\meter}$ in the same bins,
+and the 2.5k-parameter 32/32 network fails exactly there (up to
+59\,$\si{\micro\meter}$). The low-pT correction is the hard part of the task,
+and it is what capacity below a few thousand parameters cannot deliver.
+
+All curves and the FastFit baseline share the same 4{,}502 validation
+tracks, the same binning, and the same bootstrap procedure, so they are a
+controlled head-to-head (unlike the earlier cross-sample comparison in
+\texttt{eta-vs-param}, where the Kasa curve used the full 22.5k sample).

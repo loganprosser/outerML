@@ -1,0 +1,60 @@
+The size sweep shows a clear pattern with three regimes:
+
+\begin{enumerate}
+\item \textbf{Below $\sim$2{,}500 parameters} the networks cannot reproduce the
+correction: their $d_0$ output collapses toward a constant (regression slope
+$\approx 0$), and the residual SD reverts to the FastFit level
+(40--70\,$\si{\micro\meter}$). At these widths the residual SD sometimes looks
+acceptable, but the Pearson $r$ and the slope expose that no genuine
+$d_0$ information is being used.
+\item \textbf{Between $\sim$2{,}500 and $\sim$45{,}000 parameters} performance
+rises steeply and noisily. Single-hidden-layer networks in the NLL
+(heteroscedastic) setup are unstable in this range --- e.g.\ a width-128
+single layer (5{,}898 params) lands at 122.9\,$\si{\micro\meter}$ SD while the
+\emph{smaller} width-64 two-layer net reaches 33.6\,$\si{\micro\meter}$. The
+best point of the whole study sits here: \textbf{256/128 with 43{,}402
+parameters}, reaching \textbf{12.15\,$\si{\micro\meter}$ SD with $r = 0.234$}
+--- better on both axes than the 415k-parameter production architecture,
+whether measured as our retrain of it (18.90\,$\si{\micro\meter}$,
+$r=0.145$) or as the original published run (14.76\,$\si{\micro\meter}$,
+$r=0.195$), at one tenth the size.
+\item \textbf{Beyond $\sim$100k parameters} nothing improves. The canonical
+512/512/256 model is no better than (and here slightly worse than) the
+43k model, and its variance head degenerates (predicted $\sigma$ diverges,
+1$\sigma$ coverage falls to 22\%). The extra capacity is not being converted
+into $d_0$ accuracy on this task and sample.
+\end{enumerate}
+
+A second, more decisive pattern: \textbf{size does not predict performance
+within a loss family, and run-to-run variance rivals the size effect}.
+Among 5{,}000--25{,}000-parameter heteroscedastic models, single-run SD
+ranges from 19 to 123\,$\si{\micro\meter}$ depending on shape and run; the
+mean-only (homoscedastic) models in the same size range cluster near the
+zero-predictor SD with slope $\approx 0$ on this prompt sample.
+Four-seed repeats of the heteroscedastic architectures quantify the noise:
+
+\begin{center}
+\input{tables/seed_variance.tex}
+\end{center}
+
+Two reads. First, every architecture below 100k parameters has at least one
+seed that beats the production model's published 14.76\,$\si{\micro\meter}$,
+so \emph{none of the small-architecture SDs should be trusted without
+repeats}. Second, and more striking: the 415k canonical architecture is the
+\emph{least} stable of all --- across four seeds its SD spans
+18.9--272.4\,$\si{\micro\meter}$ (one seed degrades to four times worse than
+FastFit), while 256/256 spans only 17.2--23.3\,$\si{\micro\meter}$. The huge
+network is not just unnecessary; under the NLL objective it is the most
+fragile. The published canonical run is itself one draw from this
+distribution (and a lucky one at 14.76\,$\si{\micro\meter}$).
+
+\emph{Which} architecture/loss you pick, and \emph{which seed you keep,
+matter more than how many parameters the network has}, once past the
+few-thousand-parameter floor.
+
+Finally, $d_0$ is the right headline target: across all five outputs it is
+where the NN correction pays (FastFit RMSE 68.8\,$\si{\micro\meter}$
+$\to$ 12--23\,$\si{\micro\meter}$, and $pca\_dz$
+2.23\,mm $\to$ 1.05\,mm), while curvature, $\eta$, and $\phi$ improve by
+$\lesssim$10\% for every architecture --- those parameters are already at
+the hit-resolution floor of the linearized fit.

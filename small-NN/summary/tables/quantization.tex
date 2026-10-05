@@ -1,0 +1,93 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Params & Precision & SD [$\mu$m] & MAE [$\mu$m] & $r$ \\
+\midrule
+hetero 128x128 & 22,410 & FP32 & 19.20 & 8.25 & 0.131 \\
+hetero 128x128 & 22,410 & FP16 & 19.20 & 8.25 & 0.131 \\
+hetero 128x128 & 22,410 & INT8 full (PTQ) & 146.31 & 65.26 & 0.038 \\
+hetero 128x128 & 22,410 & INT8 full (QAT) & 68.52 & 25.31 & 0.103 \\
+hetero 128x128 & 22,410 & INT8 weights & 22.31 & 11.00 & 0.114 \\
+hetero 128x128 & 22,410 & INT12 weights & 19.28 & 8.27 & 0.131 \\
+hetero 128x128 & 22,410 & INT16 weights & 19.20 & 8.25 & 0.131 \\
+\addlinespace
+hetero 256x128 & 43,402 & FP32 & 12.15 & 7.91 & 0.234 \\
+hetero 256x128 & 43,402 & FP16 & 12.14 & 7.91 & 0.234 \\
+hetero 256x128 & 43,402 & INT8 full (PTQ) & 124.06 & 56.03 & 0.046 \\
+hetero 256x128 & 43,402 & INT8 full (QAT) & 70.82 & 28.02 & 0.098 \\
+hetero 256x128 & 43,402 & INT8 weights & 17.37 & 10.77 & 0.162 \\
+hetero 256x128 & 43,402 & INT12 weights & 12.12 & 7.91 & 0.235 \\
+hetero 256x128 & 43,402 & INT16 weights & 12.15 & 7.91 & 0.234 \\
+\addlinespace
+hetero 32x32 & 2,538 & FP32 & 23.44 & 8.45 & 0.092 \\
+hetero 32x32 & 2,538 & FP16 & 23.43 & 8.45 & 0.092 \\
+hetero 32x32 & 2,538 & INT8 full (PTQ) & 176.30 & 102.51 & 0.014 \\
+hetero 32x32 & 2,538 & INT8 full (QAT) & 66.83 & 25.51 & 0.098 \\
+hetero 32x32 & 2,538 & INT8 weights & 32.42 & 18.94 & 0.062 \\
+hetero 32x32 & 2,538 & INT12 weights & 23.61 & 8.49 & 0.092 \\
+hetero 32x32 & 2,538 & INT16 weights & 23.44 & 8.45 & 0.092 \\
+\addlinespace
+hetero 512x512x256 & 414,986 & FP32 & 18.90 & 9.94 & 0.145 \\
+hetero 512x512x256 & 414,986 & FP16 & 18.90 & 9.94 & 0.145 \\
+hetero 512x512x256 & 414,986 & INT8 full (PTQ) & 160.44 & 74.15 & 0.019 \\
+hetero 512x512x256 & 414,986 & INT8 full (QAT) & 101.86 & 59.49 & 0.059 \\
+hetero 512x512x256 & 414,986 & INT8 weights & 24.35 & 13.55 & 0.098 \\
+hetero 512x512x256 & 414,986 & INT12 weights & 18.87 & 9.94 & 0.146 \\
+hetero 512x512x256 & 414,986 & INT16 weights & 18.90 & 9.94 & 0.145 \\
+\addlinespace
+hetero 64x64 & 7,114 & FP32 & 80.63 & 10.08 & 0.038 \\
+hetero 64x64 & 7,114 & FP16 & 80.62 & 10.09 & 0.038 \\
+hetero 64x64 & 7,114 & INT8 full (PTQ) & 205.10 & 94.93 & 0.005 \\
+hetero 64x64 & 7,114 & INT8 full (QAT) & 71.05 & 25.93 & 0.100 \\
+hetero 64x64 & 7,114 & INT8 weights & 85.46 & 13.65 & 0.033 \\
+hetero 64x64 & 7,114 & INT12 weights & 80.63 & 10.07 & 0.038 \\
+hetero 64x64 & 7,114 & INT16 weights & 80.63 & 10.08 & 0.038 \\
+\addlinespace
+hetero 8 & 378 & FP32 & 68.34 & 25.19 & 0.102 \\
+hetero 8 & 378 & FP16 & 68.34 & 25.19 & 0.102 \\
+hetero 8 & 378 & INT8 full (PTQ) & 68.45 & 25.27 & 0.102 \\
+hetero 8 & 378 & INT8 full (QAT) & 68.87 & 25.34 & 0.102 \\
+hetero 8 & 378 & INT8 weights & 68.32 & 25.19 & 0.102 \\
+hetero 8 & 378 & INT12 weights & 68.34 & 25.19 & 0.102 \\
+hetero 8 & 378 & INT16 weights & 68.35 & 25.19 & 0.102 \\
+\addlinespace
+homo 128x128 & 21,765 & FP32 & 17.48 & 8.81 & 0.107 \\
+homo 128x128 & 21,765 & FP16 & 17.47 & 8.81 & 0.107 \\
+homo 128x128 & 21,765 & INT8 full (PTQ) & 143.29 & 111.04 & 0.034 \\
+homo 128x128 & 21,765 & INT8 full (QAT) & 68.22 & 25.62 & 0.098 \\
+homo 128x128 & 21,765 & INT8 weights & 22.26 & 12.99 & 0.092 \\
+homo 128x128 & 21,765 & INT12 weights & 17.39 & 8.81 & 0.108 \\
+homo 128x128 & 21,765 & INT16 weights & 17.48 & 8.81 & 0.107 \\
+\addlinespace
+homo 32x32 & 2,373 & FP32 & 16.53 & 9.40 & 0.077 \\
+homo 32x32 & 2,373 & FP16 & 16.54 & 9.40 & 0.077 \\
+homo 32x32 & 2,373 & INT8 full (PTQ) & 123.16 & 83.10 & 0.040 \\
+homo 32x32 & 2,373 & INT8 full (QAT) & 65.38 & 26.19 & 0.104 \\
+homo 32x32 & 2,373 & INT8 weights & 31.05 & 15.41 & 0.047 \\
+homo 32x32 & 2,373 & INT12 weights & 16.63 & 9.49 & 0.077 \\
+homo 32x32 & 2,373 & INT16 weights & 16.53 & 9.40 & 0.077 \\
+\addlinespace
+homo 512x512x256 & 413,701 & FP32 & 21.91 & 10.21 & 0.103 \\
+homo 512x512x256 & 413,701 & FP16 & 21.91 & 10.21 & 0.103 \\
+homo 512x512x256 & 413,701 & INT8 full (PTQ) & 131.20 & 86.14 & 0.034 \\
+homo 512x512x256 & 413,701 & INT8 full (QAT) & 73.42 & 27.23 & 0.097 \\
+homo 512x512x256 & 413,701 & INT8 weights & 22.30 & 10.85 & 0.103 \\
+homo 512x512x256 & 413,701 & INT12 weights & 21.90 & 10.21 & 0.103 \\
+homo 512x512x256 & 413,701 & INT16 weights & 21.91 & 10.21 & 0.103 \\
+\addlinespace
+homo 64x64 & 6,789 & FP32 & 18.79 & 9.50 & 0.121 \\
+homo 64x64 & 6,789 & FP16 & 18.79 & 9.50 & 0.121 \\
+homo 64x64 & 6,789 & INT8 full (PTQ) & 120.17 & 77.72 & 0.035 \\
+homo 64x64 & 6,789 & INT8 full (QAT) & 67.69 & 25.54 & 0.103 \\
+homo 64x64 & 6,789 & INT8 weights & 29.63 & 17.72 & 0.075 \\
+homo 64x64 & 6,789 & INT12 weights & 18.92 & 9.53 & 0.120 \\
+homo 64x64 & 6,789 & INT16 weights & 18.78 & 9.50 & 0.121 \\
+\addlinespace
+homo 8 & 333 & FP32 & 26.47 & 12.39 & 0.094 \\
+homo 8 & 333 & FP16 & 26.46 & 12.40 & 0.094 \\
+homo 8 & 333 & INT8 full (PTQ) & 93.11 & 89.16 & 0.051 \\
+homo 8 & 333 & INT8 full (QAT) & 74.33 & 41.92 & 0.084 \\
+homo 8 & 333 & INT8 weights & 40.12 & 23.29 & 0.062 \\
+homo 8 & 333 & INT12 weights & 26.46 & 12.25 & 0.094 \\
+homo 8 & 333 & INT16 weights & 26.46 & 12.37 & 0.094 \\
+\bottomrule
+\end{tabular}
