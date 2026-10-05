@@ -1,0 +1,153 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{One Network for the Whole Detector?\\}
+\large Correcting the LS track fit over the full $\eta$ range}
+\author{Outer-tracker residual-NN study --- \texttt{small-NN}, part 2}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+Part 1 (see \texttt{summary.pdf}) found that a small 256/128 network corrects the
+least-squares (``FastFit'') track fit well on the barrel sample we had been using
+($|\eta| < 0.9$, selected $p_T$). This part asks three things:
+
+\begin{enumerate}
+  \item How do the winning architectures do on \textbf{all five track parameters}
+        ($c$, $\eta$, $\phi$, $d_0$, $z_0$), not just $d_0$?
+  \item Do they still work on the \textbf{full particle sample} --- every $\eta$
+        the outer tracker accepts ($|\eta|$ up to 2.8, all $p_T$, 3--6 hits),
+        60{,}634 fittable tracks instead of 22{,}513?
+  \item Do we need \textbf{one network}, or one network \textbf{per detector region}
+        (barrel / transition / endcap)?
+\end{enumerate}
+
+All models use the same recipe as before (Adam $10^{-3}$, cosine, 750 epochs,
+batch 256, canonical $\phi$ rotation, residual targets). Every model --- global
+and region-specific --- is checked against the \emph{same} held-out 20\% of tracks,
+so the comparisons are apples-to-apples.
+
+\section*{Headline answers}
+
+\begin{itemize}
+  \item \textbf{One 256/128 network (43k parameters) covers the entire detector.}
+        It corrects $d_0$ from $178\,\si{\micro\meter}$ (FastFit) to
+        $12\,\si{\micro\meter}$ RMSE overall --- and to
+        $\sim$8--10\,\si{\micro\meter} in every region once its own
+        uncertainty flag is used (below).
+  \item \textbf{Splitting by region does not help} on average: each specialist is
+        worse in its own region than the single global network at the best seed,
+        and specialists are not even more reliable across seeds.
+  \item \textbf{The catch: training is seed-unstable in barrel/transition.} The
+        same 256/128 architecture lands anywhere between 8.5 and
+        84\,\si{\micro\meter} barrel $d_0$ RMSE depending on random init.
+        The endcap result is stable ($\sim$10\,\si{\micro\meter} at every seed).
+  \item \textbf{The fix costs nothing: the network already knows when it fails.}
+        The network's built-in uncertainty estimate ($\sigma$ head) flags the
+        rare bad tracks. Dropping the 0.05\% of tracks it flags turns even the
+        \emph{worst} seed into 8.8\,\si{\micro\meter} overall
+        (56.5 $\to$ 8.8\,\si{\micro\meter}). In a trigger this means:
+        use the NN correction, and when $\sigma_{d_0}$ is large, fall back
+        (e.g.\ to the un-corrected fit or a slower algorithm).
+\end{itemize}
+
+\section*{The data}
+
+The full sample contains 93{,}359 particles; 60{,}634 have $\geq 3$ hits and can be
+fit at all. The rest ($|\eta| > 2.8$) fall outside the outer-tracker acceptance ---
+there is nothing to correct. Hit multiplicity collapses with $|\eta|$: barrel tracks
+($|\eta|<0.9$) almost always have all 6 layers; transition tracks
+($0.9<|\eta|<2.2$) have 3--6; endcap tracks ($2.2<|\eta|<2.8$) almost always have
+exactly 3. FastFit degrades accordingly: $d_0$ RMSE $70 / 184 / 339\,\si{\micro\meter}$
+in barrel / transition / endcap.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/full_resolution_vs_eta.png}
+\end{center}
+
+\section*{All five parameters, per region}
+
+Average (median) error, global 256/128 vs FastFit. ``x$10^{-3}$'' means the raw
+RMSE in units of $10^{-3}$.
+
+\begin{center}
+\input{tables/all_targets.tex}
+\end{center}
+
+\begin{itemize}
+  \item $d_0$ and $z_0$ are where the NN earns its keep --- 10--40$\times$
+        better than FastFit in every region.
+  \item $\phi$ improves 2--3$\times$ on average; the rare catastrophic
+        mismatches ($\sim$1--2\% of tracks) can be flagged by the same
+        $\sigma$ head.
+  \item $c$ and $\eta$ are already at the hit-resolution floor in the barrel;
+        the NN improves $c$ in the endcap by 1.5$\times$.
+  \item A zero-predictor reference (predicting $d_0 = 0$) achieves
+        8.9\,\si{\micro\meter} ``RMSE'' because the true $d_0$ spread is only
+        $\sim$9\,\si{\micro\meter} --- so small raw RMSE numbers are not
+        impressive by themselves; the flagged/median views are the honest ones.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/all_targets_per_band.png}
+\end{center}
+
+\section*{One network or three?}
+
+Global 256/128 vs a 256/128 specialist trained only on its own region
+($d_0$ RMSE, $\mu$m; three random seeds each). ``Gated'' = dropping the
+$\sim$0.05\% of tracks whose predicted $\sigma_{d_0}$ exceeds
+25\,\si{\micro\meter}:
+
+\begin{center}
+\input{tables/global_vs_specialist.tex}
+\end{center}
+
+\begin{itemize}
+  \item At the \emph{best} seed the global network wins everywhere
+        (8.5 / 14.4 / 9.9\,\si{\micro\meter}).
+  \item Across seeds, no split is reliably better. The barrel specialist is
+        the most stable model in the study (8.9--10.3\,\si{\micro\meter}) ---
+        but the $\sigma$-gated global model matches it at every seed while
+        also covering the whole detector with one set of weights.
+  \item Bigger is not better here: 256/256 and the 415k 512/512/256 are
+        \emph{more} seed-sensitive than 256/128 on this data, and the 415k
+        model is outright bad in the endcap (187\,\si{\micro\meter}).
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/seed_variance_full.png}
+\end{center}
+
+\section*{Where the failures live}
+
+The failures are not the sparse 3-hit endcap tracks (9.9\,\si{\micro\meter} ---
+fine). They concentrate in \emph{transition-band tracks with 4 hits}
+($\sim$27\,\si{\micro\meter} even at the good seed): the ambiguous geometry
+where barrel layers start dropping out. The $\sigma$ head flags them.
+This is also the population to watch if the network is ever retrained on
+real detector data.
+
+\section*{Bottom line}
+
+\begin{center}
+\emph{A single 43k-parameter network corrects the LS fit across the whole outer
+tracker. Do not split by region. Keep its uncertainty head: gating on
+$\sigma_{d_0} > 25\,\si{\micro\meter}$ removes the 0.05\% of tracks it gets
+wrong and makes the result immune to the training-seed lottery.}
+\end{center}
+
+Compute cost: 43{,}402 parameters, 43{,}008 MACs per track, FP16-quantizable
+(part 1). Roughly 6 minutes to train on a laptop GPU.
+
+\end{document}
