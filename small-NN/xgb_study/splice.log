@@ -1,0 +1,18 @@
+[6s] plain XGB trained
+[12s] hybrid A boost trained
+[oracle] best source per band x target (by RMSE):
+  overall     c=xgb  eta=fast  phi=xgb  dxy=hyb  dz=fast
+  barrel      c=xgb  eta=fast  phi=xgb  dxy=hyb  dz=hyb
+  transition  c=xgb  eta=fast  phi=xgb  dxy=hyb  dz=fast
+  endcap      c=nn  eta=fast  phi=nn  dxy=hyb  dz=nn
+[done] xgb700x5
+[done] nn
+[done] hybridA700x5
+[done] fastfit
+[done] xgb_nn
+[done] xgb_hyb
+[done] xgb_nn_dzX
+[done] xgb_hyb_dzX
+[done] recipe
+[done] oracle
+[saved] results/splice.json (12s)

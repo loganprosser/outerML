@@ -1,0 +1,107 @@
+[skip] sweep_d2_t25
+[skip] sweep_d2_t50
+[skip] sweep_d2_t100
+[skip] sweep_d2_t200
+[skip] sweep_d2_t350
+[skip] sweep_d2_t500
+[skip] sweep_d2_t700
+[skip] sweep_d3_t25
+[skip] sweep_d3_t50
+[skip] sweep_d3_t100
+[skip] sweep_d3_t200
+[skip] sweep_d3_t350
+[skip] sweep_d3_t500
+[skip] sweep_d3_t700
+[skip] sweep_d4_t25
+[skip] sweep_d4_t50
+[skip] sweep_d4_t100
+[skip] sweep_d4_t200
+[skip] sweep_d4_t350
+[skip] sweep_d4_t500
+[skip] sweep_d4_t700
+[skip] sweep_d5_t25
+[skip] sweep_d5_t50
+[skip] sweep_d5_t100
+[skip] sweep_d5_t200
+[skip] sweep_d5_t350
+[skip] sweep_d5_t500
+[skip] sweep_d5_t700
+[skip] sweep_d6_t25
+[skip] sweep_d6_t50
+[skip] sweep_d6_t100
+[skip] sweep_d6_t200
+[skip] sweep_d6_t350
+[skip] sweep_d6_t500
+[skip] sweep_d6_t700
+[skip] sweep_d8_t25
+[skip] sweep_d8_t50
+[skip] sweep_d8_t100
+[skip] sweep_d8_t200
+[skip] sweep_d8_t350
+[skip] sweep_d8_t500
+[skip] sweep_d8_t700
+sweep complete
+Traceback (most recent call last):
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/xgb_study/run_xgb_study.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/xgb_study/run_xgb_study.py", line 172, in main
+    run_one("hybridA_700_5", X_nn[tr], y_left[tr], X_nn[va], data, va, 700, 5,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            base_resid_va=nn_resid[va])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/xgb_study/run_xgb_study.py", line 120, in run_one
+    m.fit(x_tr, y_tr[:, k] / scale[k])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/core.py", line 569, in inner_f
+    return func(**kwargs)
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 1405, in fit
+    train_dmatrix, evals = _wrap_evaluation_matrices(
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        missing=self.missing,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        feature_types=feature_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 766, in _wrap_evaluation_matrices
+    train_dmatrix = create_dmatrix(
+        data=X,
+    ...<9 lines>...
+        ref=None,
+    )
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 1319, in _create_dmatrix
+    return QuantileDMatrix(
+        **kwargs, ref=ref, nthread=self.n_jobs, max_bin=self.max_bin
+    )
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/core.py", line 569, in inner_f
+    return func(**kwargs)
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/core.py", line 1556, in __init__
+    self._init(
+    ~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<12 lines>...
+        max_quantile_blocks=max_quantile_batches,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/core.py", line 1617, in _init
+    _check_call(ret)
+    ~~~~~~~~~~~^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/codex/.venv/lib/python3.13/site-packages/xgboost/_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [12:39:09] /Users/runner/work/xgboost/xgboost/src/data/gradient_index.h:99: Check failed: valid: Input data contains `inf` or a value too large, while `missing` is not set to `inf`
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000010fe596d0 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011004d9dc void xgboost::GHistIndexMatrix::SetIndexData<xgboost::data::ArrayAdapterBatch, unsigned char, xgboost::common::Index::CompressBin<unsigned char>, xgboost::data::IsValidFunctor&>(xgboost::common::Span<unsigned char, 18446744073709551615ul>, unsigned long, xgboost::common::Span<xgboost::FeatureType const, 18446744073709551615ul>, unsigned long, xgboost::data::ArrayAdapterBatch const&, xgboost::data::IsValidFunctor&, unsigned long, xgboost::common::Index::CompressBin<unsigned char>&&) + 308
+  [bt] (2) 3   libxgboost.dylib                    0x000000011004d5dc auto xgboost::common::DispatchBinType<void xgboost::GHistIndexMatrix::PushBatchImpl<xgboost::data::ArrayAdapterBatch, xgboost::data::IsValidFunctor&>(xgboost::Context const*, xgboost::data::ArrayAdapterBatch const&, unsigned long, xgboost::data::IsValidFunctor&, xgboost::common::Span<xgboost::FeatureType const, 18446744073709551615ul>)::'lambda'(xgboost::data::ArrayAdapterBatch)>(xgboost::common::BinTypeSize, xgboost::data::ArrayAdapterBatch&&) + 120
+  [bt] (3) 4   libxgboost.dylib                    0x000000011004a5f4 void xgboost::GHistIndexMatrix::PushBatchImpl<xgboost::data::ArrayAdapterBatch, xgboost::data::IsValidFunctor&>(xgboost::Context const*, xgboost::data::ArrayAdapterBatch const&, unsigned long, xgboost::data::IsValidFunctor&, xgboost::common::Span<xgboost::FeatureType const, 18446744073709551615ul>) + 324
+  [bt] (4) 5   libxgboost.dylib                    0x000000011004a1d0 void xgboost::GHistIndexMatrix::PushAdapterBatch<xgboost::data::ArrayAdapterBatch>(xgboost::Context const*, unsigned long, unsigned long, xgboost::data::ArrayAdapterBatch const&, float, xgboost::common::Span<xgboost::FeatureType const, 18446744073709551615ul>, double, unsigned long long) + 276
+  [bt] (5) 6   libxgboost.dylib                    0x0000000110068288 xgboost::data::IterativeDMatrix::InitFromCPU(xgboost::Context const*, xgboost::BatchParam const&, xgboost::data::DataIterProxy<void (void*), int (void*)>&&, float, std::__1::shared_ptr<xgboost::DMatrix>) + 1596
+  [bt] (6) 7   libxgboost.dylib                    0x00000001100677e0 xgboost::data::IterativeDMatrix::IterativeDMatrix(void*, void*, std::__1::shared_ptr<xgboost::DMatrix>, void (*)(void*), int (*)(void*), float, int, int) + 920
+  [bt] (7) 8   libxgboost.dylib                    0x000000010ffe2f4c xgboost::DMatrix* xgboost::DMatrix::Create<void*, void*, void (void*), int (void*)>(void*, void*, std::__1::shared_ptr<xgboost::DMatrix>, void (*)(void*), int (*)(void*), float, int, int) + 140
+  [bt] (8) 9   libxgboost.dylib                    0x000000010fe62714 XGQuantileDMatrixCreateFromCallback + 416
+
+
