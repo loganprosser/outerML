@@ -1,0 +1,11 @@
+\begin{tabular}{llcc}
+\toprule
+Parameter & Method (gated recipe) & RMSE & vs.\ best ungated \\
+\midrule
+$c$ & XGB & 2.04 & --- \\
+$\eta$ & FastFit passthrough & 0.82 & --- \\
+$\phi$ [mrad] & NN, gate 0.1\%, XGB fallback & \textbf{0.39} & $-21\%$ vs XGB 0.49 \\
+$d_0$ [$\mu$m] & NN + XGB boost, exclude-gate 0.05\% & \textbf{8.6} & $-25\%$ vs 11.4 \\
+$z_0$ [mm] & NN, gate 0.1\%, FastFit fallback & \textbf{60.4} & $-4\%$ vs FastFit 63.0 \\
+\bottomrule
+\end{tabular}

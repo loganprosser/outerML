@@ -1,0 +1,262 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{How Small Can the Corrector Get?\\}
+\large Gradient-boosted trees vs.\ the residual NN}
+\author{Outer-tracker residual-correction study --- \texttt{small-NN}, part 3}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+The neural network from part 2 corrects the least-squares (``FastFit'') track
+fit to $12\,\si{\micro\meter}$ $d_0$ RMSE. Tree ensembles (XGBoost) are a
+natural alternative: they train in seconds, are trivially portable, and an
+earlier study found XGBoost beat a NN when predicting $d_0$ from raw features.
+So:
+
+\begin{enumerate}
+  \item How small can an XGBoost corrector get, and how does its accuracy
+        change with size?
+  \item Does stacking XGBoost \emph{on top of} the NN (to catch what the NN
+        misses) beat either model alone?
+\end{enumerate}
+
+Everything is measured on the \emph{same} held-out 20\% of the full 60{,}634-track
+sample as part 2, on the same 35 input features, correcting the same five track
+parameters.
+
+\section*{Headline answers}
+
+\begin{itemize}
+  \item \textbf{XGBoost alone cannot do this job.} It plateaus at
+        $\sim$52\,\si{\micro\meter} overall $d_0$ RMSE no matter how big it
+        gets --- 25 trees or 3{,}500, depth 2 or 8. The NN is 4$\times$ better
+        (12.1\,\si{\micro\meter}). Trees simply cannot represent the smooth
+        curved correction surface that residual regression on 35 features
+        requires. (The earlier ``XGBoost wins'' result was a different task:
+        predicting $d_0$ itself from scratch, not correcting a fit.)
+  \item \textbf{But a tiny XGBoost riding on top of the NN is the best model
+        in the study.} It fixes what the NN misses and reaches
+        11.4\,\si{\micro\meter} overall, better than the NN alone in every
+        region (7.8 / 13.8 / 9.6 vs.\ 8.5 / 14.4 / 9.9\,\si{\micro\meter}).
+  \item \textbf{The boost stage can be almost nothing.} 25 trees at depth 3
+        (927 leaves) captures 96\% of the gain (11.9\,\si{\micro\meter}).
+        Beyond $\sim$500 trees there is nothing left to learn.
+  \item \textbf{The hybrid does not rescue a bad NN.} Re-trained at unlucky
+        random seeds (where the NN alone is 57--67\,\si{\micro\meter}), the
+        hybrid rides along at 44--58\,\si{\micro\meter}. The cheap fix remains
+        the $\sigma$-gate from part 2: dropping the 0.05\% of tracks the NN
+        flags as uncertain turns even the worst seed into
+        8.8\,\si{\micro\meter} --- far better than any hybrid.
+\end{itemize}
+
+\section*{Method comparison}
+
+$d_0$ RMSE ($\mu$m) on the shared holdout. ``Leaves/params'' is the model-size
+proxy (one number to compare trees and networks).
+
+\begin{center}
+\input{tables/method_table.tex}
+\end{center}
+
+\begin{itemize}
+  \item Hybrid B --- XGBoost re-predicting the whole residual but allowed to
+        look at the NN's outputs --- barely improves on plain XGBoost
+        (44 vs.\ 53\,\si{\micro\meter}). Seeing the NN's answer does not teach
+        the trees the smooth correction.
+  \item The one place XGBoost genuinely wins: $\phi$. Its median error is
+        0.17\,mrad vs.\ 0.32 for the NN. The hybrid keeps the NN's $\phi$
+        (0.30\,mrad); a hybrid of the two $\phi$ predictions was not tried.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/method_bars.png}
+\end{center}
+
+\section*{Size vs.\ performance}
+
+\textbf{Plain XGBoost:} performance is flat almost everywhere --- it saturates
+at $\sim$52\,\si{\micro\meter} from about 200 trees at depth 4 (13{,}674 leaves)
+onward, and adding 13$\times$ more leaves (183{,}922 at depth 8) makes it
+slightly \emph{worse} (53.8\,\si{\micro\meter}). The smallest config within
+1\% of the plateau: 200$\times$4, 13.7k leaves.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/xgb_size.png}
+\end{center}
+
+\textbf{Hybrid (XGB on top of NN):} 96\% of the gain arrives in the first 25
+trees. The curve is flat after $\sim$500 trees.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/hybrid_size.png}
+\end{center}
+
+\begin{center}
+\input{tables/hybrid_size_table.tex}
+\end{center}
+
+\section*{Bad seeds: hybrid does not fix the lottery}
+
+At unlucky seeds the NN alone is bad (57 / 67\,\si{\micro\meter} overall) and
+the hybrid inherits the damage (44 / 58\,\si{\micro\meter}) --- the tiny boost
+stage cannot repair a broken base model. The $\sigma$-gate (part 2) does, at
+zero cost: 8.8 / 8.5\,\si{\micro\meter}. Meanwhile the boost stage itself is
+completely seed-stable (11.5--11.9\,\si{\micro\meter} across all XGB seeds
+tested).
+
+\section*{The aggressive hybrid: one source per parameter}
+
+Per-parameter RMSE on the shared holdout shows the NN only clearly wins
+$d_0$; XGB wins $c$ and $\phi$; and \emph{nothing beats FastFit} on $\eta$
+(the correctors do not help there). So instead of one model for all five
+parameters, route each parameter to whoever does it best --- at inference,
+no retraining:
+
+\begin{itemize}
+  \item \textbf{Splice (recipe):} $c, \phi \leftarrow$ XGB;
+        $\eta, z_0 \leftarrow$ FastFit (pass through);
+        $d_0 \leftarrow$ hybrid A. One simple rule for all $\eta$.
+  \item \textbf{Splice (oracle):} the best source chosen per
+        ($\eta$ band $\times$ parameter) from the measurements themselves
+        --- the ceiling for this kind of routing.
+\end{itemize}
+
+\begin{center}
+\input{tables/splice_table.tex}
+\end{center}
+
+\begin{itemize}
+  \item The simple recipe already matches the best single model on
+        \emph{every} parameter; the per-band oracle adds only $\sim$2\%.
+        The routing idea is saturated --- no further gain available here.
+  \item $z_0$ caveat: the NN \emph{halves} the typical $z_0$ error
+        (MAE 21 vs.\ 32\,mm) but has rare outliers that inflate its RMSE
+        (78 vs.\ 63\,mm). The recipe takes FastFit's $z_0$ for RMSE-safety;
+        swap in the NN's $z_0$ if typical error matters more than the tail.
+  \item Endcap $\phi$: the NN is slightly better there (0.78 vs.\
+        1.12\,mrad) --- the only place the oracle's per-band routing pays.
+\end{itemize}
+
+\section*{Do not abandon the corrector --- gate it}
+
+The RMSE table above is misleading for the NN: its bad $c/\phi/z_0$ RMSE
+comes from a handful of catastrophic outputs, and its own $\sigma$ head
+predicts them (rank correlation $\sigma \sim |{\rm error}|$: 0.65--0.79 for
+$c, \eta, \phi, z_0$). Routing each track through the NN but
+\emph{falling back} on the 0.1\% it flags reverses two of the earlier calls
+(bootstrap 95\% CIs on the RMSE difference, $n = 12{,}126$):
+
+\begin{center}
+\input{tables/gated_recipe.tex}
+\end{center}
+
+\begin{itemize}
+  \item $\phi$: gated NN beats XGB \emph{significantly} (0.39 vs.\
+        0.49\,mrad) --- the NN keeps its best-in-study typical accuracy and
+        sheds its catastrophic tail. Fallback on flagged tracks: XGB (2.6\,mrad
+        there, vs.\ FastFit's 6.0).
+  \item $z_0$: gated NN beats FastFit significantly (60.4 vs.\ 63.0\,mm)
+        and halves the typical error (MAE 20 vs.\ 32\,mm).
+  \item $c$: gated NN vs.\ XGB is a statistical tie --- take XGB
+        (simpler), or gated NN for $-2\%$.
+  \item $\eta$: FastFit stays best even against the gated NN --- the
+        correctors genuinely do not help there.
+  \item $d_0$: keep the hybrid + exclude-gate (8.6\,\si{\micro\meter});
+        on its flagged tracks even FastFit is 1.9\,mm-wrong, so the
+        fallback for $d_0$ is ``send to a slower algorithm'', not FastFit.
+\end{itemize}
+
+Caveat: the 0.1\% gate thresholds were chosen on the same holdout they are
+evaluated on, and at that budget only $\sim$12 tracks are flagged --- the
+$\phi/z_0$ wins survive bootstrapping, but an independent sample would make
+the thresholds honest.
+
+\section*{The definitive test: is the hybrid better on \emph{typical} tracks?}
+
+All the RMSE numbers above are tail-dominated. So: paired per-track tests
+(every method sees the same 12{,}126 tracks), median errors, trimmed RMSE
+(drop each method's worst 1\%), and Wilcoxon signed-rank significance ---
+statistics a handful of catastrophic tracks cannot skew.
+
+\textbf{Union-trimmed RMSE} (drop the worst 1\% of tracks by \emph{any}
+method --- the ``no erroneous tracks'' view):
+
+\begin{center}
+\input{tables/robust_table.tex}
+\end{center}
+
+\textbf{Paired verdicts} (hybrid A vs.\ the plain NN, median $|$error$|$
+delta + Wilcoxon $p$):
+
+\begin{itemize}
+  \item $d_0$: hybrid genuinely better --- but by
+        0.5--1\%, not the 5\% raw RMSE suggested (8.08 vs.\ 8.13\,\si{\micro\meter}
+        trimmed; $p = 10^{-3}$).
+  \item $c$ and $z_0$: statistical ties with the NN.
+  \item $\phi$: the 700-tree boost is slightly \emph{worse} than the plain
+        NN on typical tracks ($p = 0.004$); the 25-tree boost is a tie.
+        The dramatic $\phi$ RMSE gains were tail cleanup, and on typical
+        tracks the NN was already best (0.230 vs.\ XGB 0.235\,mrad).
+  \item $\eta$: nobody beats FastFit, hybrid included.
+\end{itemize}
+
+\textbf{Definite answer: no --- the hybrid improves $d_0$ only.} On typical
+tracks it adds nothing over the plain NN on $c$, $\phi$, $z_0$ (its apparent
+RMSE wins there were tail effects), and $\eta$ has no learnable correction
+at all. The complete ``best on every parameter'' picture requires the
+routing of the previous section --- no single model, hybrid included,
+achieves it.
+
+\section*{Does the NN need the other heads for $d_0$?}
+
+Maybe the extra $c/\eta/\phi$ heads are distracting the network from $d_0$?
+Retrained 256/128 nets with only $d_0$ (or $d_0{+}z_0$) as targets, same
+recipe, three seeds each ($d_0$ RMSE, $\mu$m):
+
+\begin{center}
+\input{tables/ablation_table.tex}
+\end{center}
+
+\begin{itemize}
+  \item Removing the heads does \textbf{not} help: no subset version is
+        reliably better than the 5-head net, and every version is
+        seed-unstable in the same way. Multi-task training is not what
+        limits $d_0$ --- the seed lottery dominates everything.
+  \item The endcap stays stable ($\sim$10\,\si{\micro\meter}) for every
+        variant, and every variant gates to
+        8.8--9.2\,\si{\micro\meter} --- the $\sigma$ head works regardless
+        of what it shares a backbone with.
+  \item Deployment conclusion: keep the 5-head NN (its $\sigma$ head is the
+        safety mechanism), and fix the weak parameters by
+        \emph{routing}, not by retraining.
+\end{itemize}
+
+\section*{Bottom line}
+
+\begin{center}
+\emph{For this task, trees cannot replace the network: XGBoost alone plateaus
+4$\times$ worse than the NN and more trees do not help. But a 927-leaf XGBoost
+stacked on the NN is the best $d_0$ corrector measured (11.4--11.9\,\si{\micro\meter}),
+and routing each parameter to its best source gives the best result on every
+parameter at once --- and once the $\sigma$ head gates the NN's rare
+catastrophes, the NN keeps $\phi$ and $z_0$ too (0.39\,mrad, 60.4\,mm).
+Retraining the NN without its extra heads does not improve $d_0$: the seed
+lottery dominates. Keep the $\sigma$-gate: it is the whole deployment.}
+\end{center}
+
+Deployment arithmetic (NN 256/128 + 927-leaf boost stage): 43k network weights
+plus $\sim$1k leaf values --- both trivially small for an FPGA. Training: NN
+$\sim$6 min on a laptop GPU; the boost stage, seconds on a CPU.
+
+\end{document}

@@ -1,0 +1,11 @@
+\begin{tabular}{lccccc}
+\toprule
+Method & leaves/params & overall & barrel & transition & endcap \\
+\midrule
+FastFit (baseline) & -- & 178 & 71 & 184 & 339 \\
+XGB 700 trees$\times$depth 5 & 70{,}378 & 53 & 10 & 46 & 125 \\
+NN 256/128 & 43{,}402 & 12.1 & 8.5 & 14.4 & 9.9 \\
+Hybrid A (NN + XGB 700$\times$5) & 68{,}432 & \textbf{11.4} & \textbf{7.8} & \textbf{13.8} & \textbf{9.6} \\
+Hybrid B (XGB w/ NN features) & 70{,}378 & 44 & 11 & 37 & 105 \\
+\bottomrule
+\end{tabular}
