@@ -1,0 +1,9 @@
+  [hetero_256x128] epoch 500/750 train -3.73915 val -3.66986
+[done] global_hetero_256x128_seed1337: d0 overall=56.5um barrel=83.7um trans=33.0um endcap=10.0um (338s)
+  [hetero_256x128] epoch 500/750 train -3.72401 val -3.69386
+[done] global_hetero_256x128_seed2024: d0 overall=67.3um barrel=82.2um trans=61.9um endcap=9.6um (344s)
+  [hetero_256x256] epoch 500/750 train -3.70138 val -3.66135
+[done] global_hetero_256x256_seed1337: d0 overall=60.9um barrel=86.6um trans=41.4um endcap=10.9um (308s)
+  [hetero_256x256] epoch 500/750 train -3.49453 val -3.50032
+[done] global_hetero_256x256_seed2024: d0 overall=162.8um barrel=190.0um trans=157.9um endcap=12.3um (305s)
+seed study complete

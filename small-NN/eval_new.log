@@ -1,0 +1,21 @@
+
+=== 6pion ===
+fittable (>=3 OT hits): 4,278 of 5,514
+FastFit failures: 0
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/eval_new_samples.py:137: RuntimeWarning: overflow encountered in multiply
+  gate = sigma[:, D0_INDEX] * 1e4 > 25.0
+[all] d0 RMSE um: overall=15149.6(fast  38790) barrel=14199.4(fast  28906) transition=16987.2(fast  40663) endcap= 8189.0(fast  47954)
+[prompt] d0 RMSE um: overall=  213.6(fast  34800) barrel=   89.8(fast  21846) transition=  218.3(fast  37142) endcap=  336.1(fast  47702)
+gate: flag 13.347% -> d0 8877.2 um (prompt 145.0)
+
+=== ttbar_PU200 ===
+fittable (>=3 OT hits): 37,033 of 44,074
+FastFit failures: 0
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/eval_new_samples.py:137: RuntimeWarning: overflow encountered in multiply
+  gate = sigma[:, D0_INDEX] * 1e4 > 25.0
+[all] d0 RMSE um: overall=11634.7(fast  41592) barrel=13631.0(fast  34802) transition=10998.7(fast  42843) endcap= 3158.4(fast  52532)
+[prompt] d0 RMSE um: overall=  403.1(fast  41390) barrel=  193.7(fast  34641) transition=  458.9(fast  42502) endcap=  599.5(fast  51640)
+gate: flag 10.612% -> d0 6351.7 um (prompt 183.9)
+
+=== muon holdout (reference, same eval path) ===
+d0 RMSE um: overall=   12.1 barrel=    8.5 transition=   14.4 endcap=    9.9

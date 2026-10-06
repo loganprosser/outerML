@@ -1,0 +1,72 @@
+device: mps
+fittable tracks: 60,634 (of 93,359)
+  [hetero_256x128] epoch 250/750 train -3.71999 val -3.67270
+  [hetero_256x128] epoch 500/750 train -3.73255 val -3.68983
+  [hetero_256x128] epoch 750/750 train -3.76257 val -3.68780
+[done] global_hetero_256x128: params=43,402 d0RMSE overall=12.1um barrel=8.5um trans=14.4um endcap=9.9um (360s)
+  [hetero_256x256] epoch 250/750 train 11.34134 val 14.64094
+  [hetero_256x256] epoch 500/750 train -3.74158 val -3.64040
+  [hetero_256x256] epoch 750/750 train -3.77615 val -3.25620
+[done] global_hetero_256x256: params=77,578 d0RMSE overall=44.8um barrel=7.8um trans=61.5um endcap=10.3um (340s)
+  [hetero_512x512x256] epoch 250/750 train -0.87452 val -0.96546
+  [hetero_512x512x256] epoch 500/750 train -1.95018 val -1.97689
+  [hetero_512x512x256] epoch 750/750 train -2.00987 val -1.86201
+[done] global_hetero_512x512x256: params=414,986 d0RMSE overall=88.8um barrel=24.9um trans=87.1um endcap=187.4um (386s)
+[split] barrel: train=17,980 val=4,532
+  [hetero_256x128] epoch 250/750 train -1.28921 val -0.94726
+  [hetero_256x128] epoch 500/750 train -1.40997 val 0.36528
+  [hetero_256x128] epoch 750/750 train -1.45746 val 4.79639
+Traceback (most recent call last):
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/run_full_study.py", line 217, in <module>
+    main()
+    ~~~~^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/run_full_study.py", line 172, in main
+    run_config(name, arrays, train_idx, val_idx, device, loss_type, hidden)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/run_full_study.py", line 135, in run_config
+    f"trans={d0_bands['transition']['pca_dxy_rmse']*1e4:.1f}um "
+             ~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'transition'
+device: mps
+fittable tracks: 60,634 (of 93,359)
+[skip] global_hetero_256x128
+[skip] global_hetero_256x256
+[skip] global_hetero_512x512x256
+[split] barrel: train=17,980 val=4,532
+[skip] barrel_hetero_256x128
+  [hetero_256x256] epoch 250/750 train -1.41014 val -0.62314
+  [hetero_256x256] epoch 500/750 train -1.62773 val 1.42402
+  [hetero_256x256] epoch 750/750 train -1.71615 val 4.64625
+[done] barrel_hetero_256x256: params=77,578 d0RMSE overall=9.4um barrel=9.4um (121s)
+  [hetero_512x512x256] epoch 250/750 train -1.79907 val 4.01334
+  [hetero_512x512x256] epoch 500/750 train -2.34549 val 38.72890
+  [hetero_512x512x256] epoch 750/750 train -2.71866 val 115.61883
+[done] barrel_hetero_512x512x256: params=414,986 d0RMSE overall=10.4um barrel=10.4um (129s)
+[split] transition: train=25,256 val=6,310
+  [hetero_256x128] epoch 250/750 train -1.36706 val -1.24173
+  [hetero_256x128] epoch 500/750 train -1.44489 val -1.05020
+  [hetero_256x128] epoch 750/750 train -1.48387 val -0.86293
+[done] transition_hetero_256x128: params=43,402 d0RMSE overall=94.6um transition=94.6um (177s)
+  [hetero_256x256] epoch 250/750 train -1.23967 val -1.14231
+  [hetero_256x256] epoch 500/750 train -1.50918 val -0.71561
+  [hetero_256x256] epoch 750/750 train -1.49966 val 0.00208
+[done] transition_hetero_256x256: params=77,578 d0RMSE overall=71.8um transition=71.8um (168s)
+  [hetero_512x512x256] epoch 250/750 train -1.38723 val -1.15613
+  [hetero_512x512x256] epoch 500/750 train -1.63023 val 10.56755
+  [hetero_512x512x256] epoch 750/750 train -1.76702 val 192.42933
+[done] transition_hetero_512x512x256: params=414,986 d0RMSE overall=62.5um transition=62.5um (180s)
+[split] endcap: train=5,271 val=1,284
+  [hetero_256x128] epoch 250/750 train 882.48793 val 0.38953
+  [hetero_256x128] epoch 500/750 train -3.01134 val -1.66233
+  [hetero_256x128] epoch 750/750 train -3.30866 val -1.85363
+[done] endcap_hetero_256x128: params=43,402 d0RMSE overall=43.4um endcap=43.4um (40s)
+  [hetero_256x256] epoch 250/750 train -3.18481 val -2.42161
+  [hetero_256x256] epoch 500/750 train -3.31215 val -0.72193
+  [hetero_256x256] epoch 750/750 train -3.35126 val -0.30428
+[done] endcap_hetero_256x256: params=77,578 d0RMSE overall=32.0um endcap=32.0um (39s)
+  [hetero_512x512x256] epoch 250/750 train 2813.01608 val -1.82462
+  [hetero_512x512x256] epoch 500/750 train 2.60577 val -0.52500
+  [hetero_512x512x256] epoch 750/750 train -3.54976 val 2.63259
+[done] endcap_hetero_512x512x256: params=414,986 d0RMSE overall=16.8um endcap=16.8um (41s)
+[base] fastfit d0 RMSE=177.6um r=0.063
+full-set study complete

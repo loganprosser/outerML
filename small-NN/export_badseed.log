@@ -1,0 +1,4 @@
+  [hetero_256x128] epoch 500/750 train -3.73915 val -3.66986
+[done] seed 1337 -> /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/xgb_study/data_nn_seed1337.npz
+  [hetero_256x128] epoch 500/750 train -3.72401 val -3.69386
+[done] seed 2024 -> /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/xgb_study/data_nn_seed2024.npz

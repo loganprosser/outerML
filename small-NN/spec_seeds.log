@@ -1,0 +1,13 @@
+  [hetero_256x128] epoch 500/750 train -1.38510 val -0.36621
+[done] barrel_hetero_256x128_seed1337: d0 barrel=10.3um (165s)
+  [hetero_256x128] epoch 500/750 train -1.42750 val -0.18728
+[done] barrel_hetero_256x128_seed2024: d0 barrel=9.0um (167s)
+  [hetero_256x128] epoch 500/750 train -1.44197 val -0.98562
+[done] transition_hetero_256x128_seed1337: d0 transition=15.8um (235s)
+  [hetero_256x128] epoch 500/750 train -1.42304 val -1.15002
+[done] transition_hetero_256x128_seed2024: d0 transition=10.6um (226s)
+  [hetero_256x128] epoch 500/750 train -3.27903 val -2.18283
+[done] endcap_hetero_256x128_seed1337: d0 endcap=46.7um (58s)
+  [hetero_256x128] epoch 500/750 train -3.30162 val -2.19443
+[done] endcap_hetero_256x128_seed2024: d0 endcap=39.1um (59s)
+specialist seed study complete

@@ -1,0 +1,11 @@
+  [hetero_256x128] epoch 250/750 train -1.87008 val 4.35139
+  [hetero_256x128] epoch 500/750 train -3.73915 val -3.66986
+  [hetero_256x128] epoch 750/750 train -3.77090 val -3.65321
+
+=== global 256x128 seed 1337 (retrained, final state) ===
+ barrel       flag= 0.04%  rmse=  83.7 -> gated=   7.7um
+ transition   flag= 0.03%  rmse=  33.0 -> gated=   9.3um
+ endcap       flag= 0.08%  rmse=  10.0 -> gated=   9.9um
+ overall      flag= 0.04%  rmse=  56.5 -> gated=   8.8um
+ |err|>50um: 9 tracks; flagged by sigma>25: 5
+saved gate test

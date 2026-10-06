@@ -1,0 +1,117 @@
+device: mps
+  [hetero_8] epoch 250/750 train -0.74460 val -0.71883
+  [hetero_8] epoch 500/750 train -0.83068 val -0.77678
+  [hetero_8] epoch 750/750 train -0.83378 val -0.77070
+[done] hetero_8: params=378 macs=360 SD=68.34um MAE=25.19um r=0.102 (98s, best_ep=359)
+  [hetero_16] epoch 250/750 train -0.99466 val -0.97167
+  [hetero_16] epoch 500/750 train -1.02437 val -0.99939
+  [hetero_16] epoch 750/750 train -1.03061 val -1.00440
+[done] hetero_16: params=746 macs=720 SD=51.08um MAE=13.75um r=0.024 (108s, best_ep=692)
+  [hetero_32] epoch 250/750 train -1.01179 val -0.97820
+  [hetero_32] epoch 500/750 train -1.05352 val -0.89130
+  [hetero_32] epoch 750/750 train -1.06210 val -0.64972
+[done] hetero_32: params=1,482 macs=1,440 SD=40.95um MAE=12.30um r=0.031 (106s, best_ep=363)
+  [hetero_32x32] epoch 250/750 train -1.11556 val -1.06620
+  [hetero_32x32] epoch 500/750 train -1.14508 val -1.07629
+  [hetero_32x32] epoch 750/750 train -1.15264 val -1.07870
+[done] hetero_32x32: params=2,538 macs=2,464 SD=23.44um MAE=8.45um r=0.092 (115s, best_ep=379)
+  [hetero_64] epoch 250/750 train -1.05581 val -1.02213
+  [hetero_64] epoch 500/750 train -1.09933 val -1.06033
+  [hetero_64] epoch 750/750 train -1.11134 val -1.06659
+[done] hetero_64: params=2,954 macs=2,880 SD=33.59um MAE=9.55um r=0.039 (98s, best_ep=716)
+  [hetero_64x64] epoch 250/750 train -1.14750 val -1.04911
+  [hetero_64x64] epoch 500/750 train -1.17956 val -1.06089
+  [hetero_64x64] epoch 750/750 train -1.19114 val -1.06180
+[done] hetero_64x64: params=7,114 macs=6,976 SD=80.63um MAE=10.08um r=0.038 (118s, best_ep=412)
+  [hetero_128] epoch 250/750 train -1.06841 val -1.01227
+  [hetero_128] epoch 500/750 train -1.12256 val -1.05424
+  [hetero_128] epoch 750/750 train -1.13696 val -1.06021
+[done] hetero_128: params=5,898 macs=5,760 SD=122.88um MAE=12.19um r=0.018 (104s, best_ep=553)
+  [hetero_128x64] epoch 250/750 train -1.18127 val -1.03062
+  [hetero_128x64] epoch 500/750 train -1.22201 val -1.01175
+  [hetero_128x64] epoch 750/750 train -1.23795 val -0.97263
+[done] hetero_128x64: params=13,514 macs=13,312 SD=27.27um MAE=8.26um r=0.076 (99s, best_ep=207)
+  [hetero_128x128] epoch 250/750 train -1.20680 val -1.00062
+  [hetero_128x128] epoch 500/750 train -1.26606 val -0.88144
+  [hetero_128x128] epoch 750/750 train -1.29016 val -0.77398
+[done] hetero_128x128: params=22,410 macs=22,144 SD=19.20um MAE=8.25um r=0.131 (99s, best_ep=134)
+  [hetero_256x128] epoch 250/750 train -1.24989 val -0.98081
+  [hetero_256x128] epoch 500/750 train -1.34704 val -0.68386
+  [hetero_256x128] epoch 750/750 train -1.38401 val -0.43672
+[done] hetero_256x128: params=43,402 macs=43,008 SD=12.15um MAE=7.91um r=0.234 (193s, best_ep=89)
+  [hetero_256x256] epoch 250/750 train -1.31498 val -0.80931
+  [hetero_256x256] epoch 500/750 train -1.48267 val -0.00490
+  [hetero_256x256] epoch 750/750 train -1.55717 val 1.07816
+[done] hetero_256x256: params=77,578 macs=77,056 SD=17.16um MAE=8.51um r=0.147 (140s, best_ep=58)
+  [hetero_512x512x256] epoch 250/750 train 593.61299 val -0.71531
+  [hetero_512x512x256] epoch 500/750 train -1.82364 val 8.11723
+  [hetero_512x512x256] epoch 750/750 train -2.10995 val 41.88858
+[done] hetero_512x512x256: params=414,986 macs=413,696 SD=18.90um MAE=9.94um r=0.145 (134s, best_ep=58)
+  [homo_8] epoch 250/750 train 0.71998 val 0.71282
+  [homo_8] epoch 500/750 train 0.57934 val 0.58820
+  [homo_8] epoch 750/750 train 0.56552 val 0.57790
+[done] homo_8: params=333 macs=320 SD=26.47um MAE=12.39um r=0.094 (70s, best_ep=742)
+  [homo_16] epoch 250/750 train 0.56062 val 0.55340
+  [homo_16] epoch 500/750 train 0.53161 val 0.54934
+  [homo_16] epoch 750/750 train 0.52775 val 0.55009
+[done] homo_16: params=661 macs=640 SD=17.75um MAE=9.50um r=0.030 (72s, best_ep=364)
+  [homo_32] epoch 250/750 train 0.54291 val 0.54810
+  [homo_32] epoch 500/750 train 0.51877 val 0.55515
+  [homo_32] epoch 750/750 train 0.51322 val 0.55632
+[done] homo_32: params=1,317 macs=1,280 SD=18.97um MAE=8.99um r=0.013 (71s, best_ep=232)
+  [homo_32x32] epoch 250/750 train 0.47527 val 0.60518
+  [homo_32x32] epoch 500/750 train 0.40172 val 0.68527
+  [homo_32x32] epoch 750/750 train 0.38593 val 0.69953
+[done] homo_32x32: params=2,373 macs=2,304 SD=16.53um MAE=9.40um r=0.077 (90s, best_ep=129)
+  [homo_64] epoch 250/750 train 0.51505 val 0.55968
+  [homo_64] epoch 500/750 train 0.48567 val 0.56816
+  [homo_64] epoch 750/750 train 0.47759 val 0.56763
+[done] homo_64: params=2,629 macs=2,560 SD=15.09um MAE=8.98um r=-0.012 (74s, best_ep=171)
+device: mps
+[skip] hetero_8
+[skip] hetero_16
+[skip] hetero_32
+[skip] hetero_32x32
+[skip] hetero_64
+[skip] hetero_64x64
+[skip] hetero_128
+[skip] hetero_128x64
+[skip] hetero_128x128
+[skip] hetero_256x128
+[skip] hetero_256x256
+[skip] hetero_512x512x256
+[skip] homo_8
+[skip] homo_16
+[skip] homo_32
+[skip] homo_32x32
+[skip] homo_64
+  [homo_64x64] epoch 250/750 train 0.34786 val 0.68745
+  [homo_64x64] epoch 500/750 train 0.25403 val 0.76797
+  [homo_64x64] epoch 750/750 train 0.23370 val 0.78889
+[done] homo_64x64: params=6,789 macs=6,656 SD=18.79um MAE=9.50um r=0.121 (92s, best_ep=101)
+  [homo_128] epoch 250/750 train 0.49904 val 0.56241
+  [homo_128] epoch 500/750 train 0.45228 val 0.57302
+  [homo_128] epoch 750/750 train 0.43917 val 0.56739
+[done] homo_128: params=5,253 macs=5,120 SD=16.12um MAE=8.91um r=0.002 (74s, best_ep=187)
+  [homo_128x64] epoch 250/750 train 0.22004 val 0.79411
+  [homo_128x64] epoch 500/750 train 0.13724 val 1.00048
+  [homo_128x64] epoch 750/750 train 0.12456 val 1.03426
+[done] homo_128x64: params=13,189 macs=12,992 SD=16.50um MAE=8.79um r=0.141 (87s, best_ep=64)
+  [homo_128x128] epoch 250/750 train 0.15434 val 0.88756
+  [homo_128x128] epoch 500/750 train 0.09763 val 0.97317
+  [homo_128x128] epoch 750/750 train 0.08692 val 1.00156
+[done] homo_128x128: params=21,765 macs=21,504 SD=17.48um MAE=8.81um r=0.107 (85s, best_ep=64)
+  [homo_256x128] epoch 250/750 train 0.12774 val 0.98239
+  [homo_256x128] epoch 500/750 train 0.08429 val 1.10241
+  [homo_256x128] epoch 750/750 train 0.07490 val 1.14396
+[done] homo_256x128: params=42,757 macs=42,368 SD=18.74um MAE=8.92um r=0.117 (141s, best_ep=39)
+  [homo_256x256] epoch 250/750 train 0.11520 val 0.84880
+  [homo_256x256] epoch 500/750 train 0.05906 val 0.95642
+  [homo_256x256] epoch 750/750 train 0.05077 val 0.98190
+[done] homo_256x256: params=76,293 macs=75,776 SD=16.19um MAE=8.98um r=0.083 (157s, best_ep=39)
+  [homo_512x512x256] epoch 250/750 train 0.04977 val 0.77491
+  [homo_512x512x256] epoch 500/750 train 0.03016 val 0.81150
+  [homo_512x512x256] epoch 750/750 train 0.02486 val 0.85082
+[done] homo_512x512x256: params=413,701 macs=412,416 SD=21.91um MAE=10.21um r=0.103 (104s, best_ep=41)
+[base] fastfit SD=68.79 MAE=25.32 r=0.102 | zero SD=8.80
+sweep complete
