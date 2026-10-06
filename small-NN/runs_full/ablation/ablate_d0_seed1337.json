@@ -1,0 +1,43 @@
+{
+  "pca_dxy_rmse": 0.008221704512834549,
+  "pca_dxy_mae": 0.0008345068781636655,
+  "gate_flag_pct": 0.06597394029358403,
+  "d0_rmse_gated_um": 8.912668228149414,
+  "band_table": [
+    {
+      "band": "overall",
+      "n": 12126,
+      "pca_dxy_rmse": 0.008221704512834549,
+      "pca_dxy_mae": 0.0008345068781636655,
+      "d0_rmse_gated_um": 8.912668228149414
+    },
+    {
+      "band": "barrel",
+      "n": 4532,
+      "pca_dxy_rmse": 0.009244943037629128,
+      "pca_dxy_mae": 0.0007919496856629848,
+      "d0_rmse_gated_um": 7.719146728515625
+    },
+    {
+      "band": "transition",
+      "n": 6310,
+      "pca_dxy_rmse": 0.008263623341917992,
+      "pca_dxy_mae": 0.0008682794868946075,
+      "d0_rmse_gated_um": 9.358880043029785
+    },
+    {
+      "band": "endcap",
+      "n": 1284,
+      "pca_dxy_rmse": 0.0010571458842605352,
+      "pca_dxy_mae": 0.0008187462808564305,
+      "d0_rmse_gated_um": 10.46009635925293
+    }
+  ],
+  "n_params": 42370,
+  "subset": "d0",
+  "cols": [
+    3
+  ],
+  "seed": 1337,
+  "train_seconds": 160.90966987609863
+}
