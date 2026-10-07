@@ -1,0 +1,10 @@
+
+=== 6pion ===
+  [all         ] n=  4278 gate  13.3%  flagged med    9136.9um  kept med    12.3um  kept p99   38689.8um  AUC=1.000
+  [clean       ] n=  3971 gate  11.3%  flagged med   10398.2um  kept med    11.5um  kept p99   31959.6um  AUC=1.000
+  [clean_prompt] n=  3273 gate   1.3%  flagged med     343.3um  kept med    10.1um  kept p99      79.6um  AUC=1.000
+
+=== ttbar ===
+  [all         ] n= 37033 gate  10.6%  flagged med    4126.4um  kept med    14.6um  kept p99   14302.1um  AUC=1.000
+  [clean       ] n= 23658 gate  10.4%  flagged med    7730.2um  kept med    13.4um  kept p99   16411.2um  AUC=1.000
+  [clean_prompt] n= 19913 gate   3.7%  flagged med      73.9um  kept med    11.6um  kept p99     236.6um  AUC=1.000

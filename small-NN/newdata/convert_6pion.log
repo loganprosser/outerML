@@ -1,0 +1,5 @@
+[6pion_1k_pt_0p5_50] loading hits (usecols only)...
+[6pion_1k_pt_0p5_50] hits loaded: 278,935
+[6pion_1k_pt_0p5_50] OT lower hits: 73,107
+[6pion_1k_pt_0p5_50] processed 32,111 particles, kept 5,514
+[6pion_1k_pt_0p5_50] DONE: 5,514 tracks (of 32,111 particles; 3,008 skipped with no OT hits) -> /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/newdata/converted/filtered_particles_6pion_1k_pt_0p5_50.csv

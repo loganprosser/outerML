@@ -1,0 +1,17 @@
+pass 1: streaming particles...
+  1,000,000 particles seen, 10,520 selected, 29 events
+  2,000,000 particles seen, 20,686 selected, 56 events
+  3,000,000 particles seen, 31,294 selected, 84 events
+  4,000,000 particles seen, 41,626 selected, 112 events
+  5,000,000 particles seen, 52,372 selected, 140 events
+  6,000,000 particles seen, 62,906 selected, 168 events
+pass 1 done: 65,864 particles selected, 1,059,613 hit indices needed
+pass 2: streaming hits (13 GB)...
+  10,000,000 hits seen, 57,460 kept
+  20,000,000 hits seen, 113,709 kept
+  30,000,000 hits seen, 171,555 kept
+  40,000,000 hits seen, 229,985 kept
+  50,000,000 hits seen, 288,362 kept
+pass 2 done: 292,691 OT-lower needed hits kept
+building rows...
+DONE: 44,074 tracks (skipped 21,790 with no OT hits) -> /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/newdata/converted/filtered_particles_ttbar_PU200.csv

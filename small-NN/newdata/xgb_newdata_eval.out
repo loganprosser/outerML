@@ -1,0 +1,12 @@
+
+=== 6pion clean+prompt (n=3273) ===
+  fastfit       : d0 med=    48.0 p99= 148092.7 | dz med=   0.22 | phi med=  0.28mrad
+  nn            : d0 med=    10.3 p99=    438.0 | dz med=   0.10 | phi med=  0.15mrad
+  xgb25x3       : d0 med=    30.1 p99= 147301.3 | dz med=   0.10 | phi med=  0.19mrad
+  hybA(nn+xgb)  : d0 med=    10.3 p99=    469.1 | dz med=   0.10 | phi med=  0.15mrad
+
+=== ttbar clean+prompt (n=19913) ===
+  fastfit       : d0 med=   333.7 p99= 179826.7 | dz med=   0.61 | phi med=  1.97mrad
+  nn            : d0 med=    12.1 p99=   1153.5 | dz med=   0.61 | phi med=  0.80mrad
+  xgb25x3       : d0 med=   144.4 p99= 179063.8 | dz med=   0.58 | phi med=  1.00mrad
+  hybA(nn+xgb)  : d0 med=    12.1 p99=   1128.8 | dz med=   0.61 | phi med=  0.80mrad

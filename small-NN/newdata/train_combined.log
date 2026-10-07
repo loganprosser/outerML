@@ -1,0 +1,33 @@
+  [hetero_256x128] epoch 250/750 train -3.71999 val -3.67270
+  [hetero_256x128] epoch 500/750 train -3.73255 val -3.68983
+  [hetero_256x128] epoch 750/750 train -3.76257 val -3.68780
+  [muon_holdout | all] n= 12126  NN d0 rmse=     12.1 med=    5.4  gate  0.0%->      8.8  (fastfit med     23.7)
+  [ttbar_val | all] n=  7406  NN d0 rmse=  10980.5 med=   17.2  gate  7.9%->   5473.3  (fastfit med    444.2)
+  [ttbar_val | clean] n=  4657  NN d0 rmse=  12656.4 med=   15.6  gate  7.5%->   6143.8  (fastfit med    346.4)
+  [ttbar_val | kinked] n=  2749  NN d0 rmse=   7312.2 med=   19.3  gate  8.6%->   4073.6  (fastfit med    687.2)
+  [pion_all | all] n=  4278  NN d0 rmse=  15149.6 med=   15.9  gate 10.3%->   9001.1  (fastfit med     69.0)
+  [pion_all | clean] n=  3971  NN d0 rmse=  14560.8 med=   13.9  gate  8.7%->   8337.8  (fastfit med     60.3)
+  [pion_all | kinked] n=   307  NN d0 rmse=  21348.5 med= 1627.6  gate 30.9%->  16665.0  (fastfit med   1487.3)
+[done] muon_only (468s)
+  [hetero_256x128] epoch 250/750 train -4.41930 val -4.88072
+  [hetero_256x128] epoch 500/750 train -4.49815 val -4.87357
+  [hetero_256x128] epoch 750/750 train -4.52803 val -4.87021
+  [muon_holdout | all] n= 12126  NN d0 rmse=     36.1 med=    8.4  gate  0.0%->     36.1  (fastfit med     23.7)
+  [ttbar_val | all] n=  7406  NN d0 rmse=   3706.8 med=   27.5  gate  0.1%->   2939.8  (fastfit med    444.2)
+  [ttbar_val | clean] n=  4657  NN d0 rmse=   3291.1 med=   24.8  gate  0.1%->   2866.3  (fastfit med    346.4)
+  [ttbar_val | kinked] n=  2749  NN d0 rmse=   4320.6 med=   31.8  gate  0.1%->   3060.4  (fastfit med    687.2)
+  [pion_all | all] n=  4278  NN d0 rmse=   6820.8 med=   19.8  gate  0.3%->   5231.9  (fastfit med     69.0)
+  [pion_all | clean] n=  3971  NN d0 rmse=   5716.1 med=   17.7  gate  0.2%->   4609.6  (fastfit med     60.3)
+  [pion_all | kinked] n=   307  NN d0 rmse=  15022.3 med= 2208.4  gate  1.0%->  10354.1  (fastfit med   1487.3)
+[done] muon_ttbar (737s)
+  [hetero_256x128] epoch 250/750 train -4.40824 val -4.90620
+  [hetero_256x128] epoch 500/750 train -4.48559 val -4.89661
+  [hetero_256x128] epoch 750/750 train -4.51357 val -4.89327
+  [muon_holdout | all] n= 12126  NN d0 rmse=     37.3 med=    8.1  gate  0.0%->     37.3  (fastfit med     23.7)
+  [ttbar_val | all] n=  7406  NN d0 rmse=   4857.0 med=   26.9  gate  0.3%->   3747.3  (fastfit med    444.2)
+  [ttbar_val | clean] n=  4657  NN d0 rmse=   4275.1 med=   24.4  gate  0.3%->   3185.6  (fastfit med    346.4)
+  [ttbar_val | kinked] n=  2749  NN d0 rmse=   5708.9 med=   31.9  gate  0.2%->   4542.4  (fastfit med    687.2)
+  [pion_all | all] n=  4278  NN d0 rmse=   6219.1 med=   17.3  gate  0.7%->   4011.2  (fastfit med     69.0)
+  [pion_all | clean] n=  3971  NN d0 rmse=   4992.8 med=   15.6  gate  0.4%->   3663.0  (fastfit med     60.3)
+  [pion_all | kinked] n=   307  NN d0 rmse=  14714.6 med= 1347.8  gate  4.9%->   7231.4  (fastfit med   1487.3)
+[done] muon_pion_ttbar (739s)
