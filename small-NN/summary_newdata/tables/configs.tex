@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+training set & \multicolumn{2}{c}{muon holdout [$\mu$m]} & \multicolumn{2}{c}{ttbar [$\mu$m]} & \multicolumn{2}{c}{pion [$\mu$m]} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & med & p99 & med & p99 & med & p99 \\
+\midrule
+muon only (current model) & 5.41 & 24 & 11.94 & 1222 & 10.29 & 438 \\
+muon + ttbar & 8.31 & 52 & 19.62 & 6628 & 13.21 & 3360 \\
+muon + pion + ttbar & 8.03 & 49 & 19.57 & 9496 & 11.98 & 2104 \\
+muon + new (kink-filtered) & 9.17 & 47 & 21.50 & 129082 & 11.54 & 98392 \\
+\bottomrule
+\end{tabular}

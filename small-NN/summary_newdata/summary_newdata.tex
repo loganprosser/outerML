@@ -1,0 +1,308 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{Does the Model Travel?\\}
+\large The frozen muon-trained NN on new pion and \texttt{ttbar} samples}
+\author{Outer-tracker residual-correction study --- \texttt{small-NN}, part 4}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+Two new samples arrived: a 6-pion sample and a \texttt{ttbar} + PU200 sample
+(4{,}278 and 37{,}033 fittable tracks). The NN and all study conclusions so far
+were built on single-muon tracks only. So:
+
+\begin{enumerate}
+  \item Does the frozen model, applied \emph{zero-shot}, still deliver
+        micron-level $d_0$ on these realistic samples --- or does it only
+        work on muons?
+  \item What breaks when it breaks, and can we detect that at inference time
+        (no truth available)?
+  \item Should the new files be folded into the training data?
+\end{enumerate}
+
+Following the study's convention, we judge by \emph{medians and p99} on
+typical tracks (prompt, $|d_0^{\rm truth}|<100\,\si{\micro\meter}$; geometrically
+``clean'' = no z-kink, see below), not by RMSE, which a handful of pathological
+tracks can dominate.
+
+\section*{Headline answers}
+
+\begin{itemize}
+  \item \textbf{Yes --- the model travels.} On clean prompt tracks the frozen
+        NN gives median $d_0$ errors of
+        10.3\,\si{\micro\meter} (6-pion) and 12.1\,\si{\micro\meter} (ttbar)
+        vs.\ 5.4\,\si{\micro\meter} on the muon holdout --- a modest
+        $\sim$2$\times$ degradation, leaving FastFit's 48 / 334\,\si{\micro\meter}
+        far behind. Matched in $p_T$, the gap is closer to 1.4$\times$.
+  \item \textbf{Two distinct failure modes appear, and both are detectable
+        without truth.}
+        \begin{enumerate}
+          \item \emph{Kinked tracks} (decays in flight / hadronic interactions):
+                a hits-only z-kink flag (split hits by radius, compare z-slopes,
+                threshold 0.02) marks 7.2\% (pion) / 36.1\% (ttbar) of tracks and
+                catches 94--95\% of \emph{FastFit} catastrophes
+                ($>1$\,cm $d_0$ or $>10$\,cm $d_z$). The muon control sample has
+                \emph{zero} catastrophes --- these events simply do not occur in
+                single-muon data.
+          \item \emph{Displaced-but-clean tracks} (new discovery): on kink-free
+                tracks with genuine $|d_0^{\rm truth}|>2$\,mm --- absent from
+                muon training, where the largest true displacement is
+                38\,\si{\micro\meter} --- the NN \emph{erases} the displacement
+                ($|$pred$|/|{\rm truth}| \approx 0.01$; 61--63\% end up
+                $>1$\,cm wrong) while FastFit remains accurate
+                (median error 371--542\,\si{\micro\meter}). This is pure
+                extrapolation beyond the training support, not a fit failure.
+        \end{enumerate}
+  \item \textbf{A two-signal veto catches every NN catastrophe.} Veto if
+        $|{\rm FastFit}\ d_0| > 500\,\si{\micro\meter}$ \emph{or}
+        $\sigma_{d_0} > 25\,\si{\micro\meter}$: catches
+        99.8\% / 99.9\% of NN catastrophes at a cost of only
+        2.28\% of muon tracks. The five survivors are 2 $d_z$-only failures
+        ($d_0$ error stays below 150\,\si{\micro\meter}) and 2 displaced
+        tracks that \emph{FastFit also erased} ($|$FastFit\ $d_0|<90\,$\si{\micro\meter}
+        against a $>$1\,cm truth) --- invisible to any $d_0$-based veto by
+        construction. Combined with the kink flag, the kept
+        populations are pristine: medians 5.4 / 10.0 / 10.6\,\si{\micro\meter},
+        p99 23 / 232 / 402\,\si{\micro\meter}, and 0--2 catastrophes survive
+        out of 574 / 3{,}734.
+  \item \textbf{Do not retrain on the new files.} Every combined-training
+        variant --- naive pooling, or kink-filtered pooling with early-stop
+        best-state selection --- is worse than the frozen muon-only model
+        \emph{everywhere}, including on the new samples themselves
+        (e.g.\ ttbar clean-prompt: 11.9\,$\to$\,21.5\,\si{\micro\meter} median,
+        p99 1.2\,mm\,$\to$\,129\,mm). The new samples are valuable as
+        \emph{validation and veto-calibration} data, not as training data.
+  \item \textbf{The part-3 routing verdicts hold on the new samples.} XGB
+        25$\times$3 transfers poorly (median 30.1 / 144\,\si{\micro\meter},
+        inheriting FastFit's meter-scale tail); the NN and hybrid A are
+        3--12$\times$ better. $d_0$ should come from the (vetoed) NN.
+\end{itemize}
+
+\section*{The two new samples}
+
+Converted with the same 35-feature recipe as the muon sample
+(``\texttt{newdata/convert\_new\_samples.py}''):
+
+\begin{center}
+\begin{tabular}{lrrrrl}
+\toprule
+sample & $n$ & $p_T$ [GeV] & median $p_T$ & displaced$^{\dagger}$ & $|\eta|$ \\
+\midrule
+6-pion & 4{,}278 & 1.9--50.0 & 20.3 & 20.5\% & 0--3.9 \\
+ttbar PU200 & 37{,}033 & 1.9--294.9 & 2.48 & 14.8\% & 0--5.3 \\
+muon holdout & 12{,}126 & 1.9--199.3 & --- & 0.3\% & 0--3.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small $^{\dagger}$fraction with $|d_0^{\rm truth}| \geq
+100\,\si{\micro\meter}$. The muon training set's largest true $|d_0|$ is
+38.1\,\si{\micro\meter} --- the new samples live partly outside the training
+support by construction.}
+
+\section*{Zero-shot transfer: the typical track is fine}
+
+$|d_0|$ error median / p99 in \si{\micro\meter} on clean prompt tracks, per
+$p_T$ bin (same bins as part 2, so the muon row is the in-distribution
+reference):
+
+\begin{center}
+\input{tables/transfer.tex}
+\end{center}
+
+\begin{itemize}
+  \item The \emph{medians} degrade gracefully: matched in $p_T$, the new
+        samples sit at $\sim$1.4$\times$ the muon medians everywhere above
+        3\,GeV. The ttbar 1.9--3\,GeV p99 (1380\,\si{\micro\meter}) is
+        dominated by a small number of low-$p_T$ failures, not the typical
+        track.
+  \item The learned correction itself transfers: correlation between
+        predicted and true residual on clean tracks is 0.88 (pion) /
+        0.91 (ttbar), vs.\ 0.997 on muons; on kinked tracks it is still
+        0.98 / 0.99.
+  \item A small signed bias appears ($-6.2$ / $-6.6$\,\si{\micro\meter}
+        vs.\ $-0.07$ on muons): the NN slightly under-corrects on average on
+        the new samples.
+\end{itemize}
+
+Per $\eta$ band (median $|d_0|$ error, clean prompt, \si{\micro\meter}), the
+weak spot is the endcap:
+
+\begin{center}
+\input{tables/bands.tex}
+\end{center}
+
+\section*{Failure mode 1: kinked tracks}
+
+FastFit catastrophes ($|d_0$ err$|>1$\,cm or $|d_z$ err$|>10$\,cm) are
+essentially absent on muons but common on hadronic samples. They are caused by
+tracks whose hit pattern has a kink in z vs.\ radius --- a decay in flight or a
+hadronic interaction mid-track. The z-kink flag (hits only, no truth needed,
+inference-legal) marks them:
+
+\begin{center}
+\input{tables/catastrophes.tex}
+\end{center}
+
+\begin{itemize}
+  \item On \emph{FastFit} catastrophes the flag has 94--95\% recall among
+        tracks with $\geq$4 hits (the flag is undefined below that; 13--17\% of
+        tracks). Only 6 (pion) / 96 (ttbar) catastrophes are genuinely
+        unexplained.
+  \item The NN's own catastrophes are a \emph{superset}: it inherits the
+        kinked tracks (47--66\% recall) and adds the clean-displaced failure
+        below, which no hit-pattern flag can see. Hence the veto of the next
+        section.
+  \item The z-only flag is the right choice: adding a $\phi$-kink test flags
+        74\% of ttbar (low-$p_T$ curling mimics $\phi$ kinks) for little gain.
+\end{itemize}
+
+\section*{Failure mode 2: the NN erases genuine displacement}
+
+On kink-free tracks with real $|d_0^{\rm truth}| \geq
+100\,\si{\micro\meter}$ --- tracks where FastFit is still accurate --- the NN
+pulls the prediction back toward zero:
+
+\begin{center}
+\input{tables/displaced.tex}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/displaced_ratio.png}
+\end{center}
+
+\begin{itemize}
+  \item At $|d_0^{\rm truth}| > 2$\,mm the median \emph{predicted} $|d_0|$ is
+        only $\sim$1\% of the truth, the correlation between true and
+        predicted $d_0$ turns \emph{negative}, and 61--63\% of these tracks
+        become $>1$\,cm catastrophes. FastFit's error stays at
+        370--540\,\si{\micro\meter} median --- the NN is strictly worse than
+        its own input on these tracks.
+  \item Cause: the muon training sample contains essentially no displaced
+        tracks (max 38.1\,\si{\micro\meter}), so ``$d_0 \approx 0$ after
+        correction'' is inside the training support and the network collapses
+        there. This is extrapolation failure, not noise.
+  \item The $\sigma$ head is only partially aware: it flags 46--59\% of clean
+        displaced tracks (71--79\% of the $>1$\,cm ones). A veto built on
+        $\sigma$ alone therefore leaks catastrophes.
+\end{itemize}
+
+\section*{Deployment recipe: kink flag $\cup$ displacement veto}
+
+Escalate a track (to full tracking, \emph{not} to FastFit --- on vetoed kinked
+tracks even FastFit is cm-wrong) if
+\[ |\mathrm{FastFit}\ d_0| > 500\,\si{\micro\meter}
+   \quad\text{or}\quad \sigma_{d_0} > 25\,\si{\micro\meter}
+   \quad\text{or}\quad \text{z-kink flag}. \]
+
+\begin{center}
+\input{tables/recipe.tex}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Why the OR:} the FastFit arm alone already catches
+        99.7--99.9\% of NN catastrophes (a catastrophically-wrong NN output
+        almost always started from a large FastFit $d_0$ or was flagged by
+        $\sigma$). The $\sigma$ arm adds the cases where FastFit looks
+        innocent. An \emph{AND} veto (both arms) drops the catch to 64--70\%
+        --- $\sigma$ is honest on displaced tracks, so requiring it gives away
+        coverage.
+  \item \textbf{Cost on the in-distribution sample:} 2.28\% of muon tracks
+        are vetoed, and those tracks are actually fine (median NN error
+        8.2\,\si{\micro\meter}) --- the veto is conservative there, and the
+        kept muon population is unchanged (5.4\,\si{\micro\meter} median,
+        23\,\si{\micro\meter} p99).
+  \item \textbf{Honest costs on the new samples:} 26.7\% (pion) / 63.9\%
+        (ttbar) of \emph{all} tracks escalate. On the clean-prompt population
+        specifically the veto fires on 5.4\% (pion) / 36.0\% (ttbar), almost
+        entirely the FastFit arm --- at low $p_T$, multiple scattering makes
+        $|{\rm FastFit}\ d_0|$ large even for prompt tracks, so the veto is
+        aggressive exactly where the sample is ttbar-dominated:
+\begin{center}
+\input{tables/recipe_pt.tex}
+\end{center}
+  \item On the clean \emph{displaced} tracks that are vetoed, routing to
+        FastFit would be better than the NN (median error 338 / 514\,
+        vs.\ 9{,}903 / 7{,}791\,\si{\micro\meter}) --- but since vetoed
+        kinked tracks are exactly where FastFit also fails, the safe
+        interpretation of the veto is ``send to full tracking.''
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/escalation.png}
+\end{center}
+
+\section*{Should the new data join the training set? No.}
+
+Four training configurations, each evaluated zero-shot on the same three
+clean-prompt populations (medians / p99 in \si{\micro\meter}). ``New,
+kink-filtered'' pools the muon sample with the new samples after removing
+z-kinked tracks, with early-stop best-state selection:
+
+\begin{center}
+\input{tables/configs.tex}
+\end{center}
+
+\begin{itemize}
+  \item Every combined configuration is worse \emph{everywhere} --- including
+        on the very populations it was trained on. Naive pooling mixes
+        meter-scale kinked-track residuals into the NLL gradients; even
+        kink-filtered pooling degrades the muon holdout by 70\% (5.4\,$\to$\,
+        9.2\,\si{\micro\meter}) and destabilizes the tails (ttbar p99
+        1.2\,mm\,$\to$\,129\,mm).
+  \item The displaced-track failure cannot be fixed by pooling either: it
+        requires the network to \emph{pass large $d_0$ through}, which
+        conflicts with what the prompt-dominated sample teaches. The correct
+        fix is to not ask the NN about displaced tracks at all --- which the
+        500\,\si{\micro\meter} veto arm already implements.
+  \item The new files are the \emph{validation} sample this study was missing
+        (part 3c's caveat): they calibrate the veto thresholds and demonstrate
+        the failure modes. That is their role.
+\end{itemize}
+
+\section*{XGB and hybrid on the new samples}
+
+The part-3 conclusion (``$d_0$ from the NN; trees cannot represent the smooth
+correction'') transfers. Clean prompt $|d_0|$ error, median / p99 in
+\si{\micro\meter}:
+
+\begin{center}
+\input{tables/xgb.tex}
+\end{center}
+
+XGB 25$\times$3 corrects FastFit's median by $\sim$40\% but inherits its
+meter-scale p99; the NN is 3--12$\times$ better on both statistics; hybrid A
+traces the NN (its boost stage has nothing to add, as in part 3d). The NN
+$\sigma$-gate alone on clean prompt tracks flags 1.3\% (pion) / 3.7\% (ttbar)
+with flagged-track medians of 343 / 74\,\si{\micro\meter} --- it transfers as
+designed.
+
+\section*{What more data would buy}
+
+\begin{itemize}
+  \item \textbf{Not better core accuracy:} the muon-only model already
+        delivers 10--12\,\si{\micro\meter} medians on realistic samples, and
+        pooling made it worse.
+  \item \textbf{Endcap statistics:} the endcap is the weakest band
+        (27--36\,\si{\micro\meter} median vs.\ 6--9 in the barrel), and the
+        muon holdout has only 1{,}284 endcap tracks. More endcap \emph{muons}
+        (or equivalently clean prompt tracks) would firm up that number.
+  \item \textbf{A displaced training sample, used deliberately:} if passing
+        through large $d_0$ ever matters, it needs a dedicated sample of
+        displaced-but-clean tracks and a network that sees them at training
+        time --- not mixed in with hadronic kinked tracks. Until then, the
+        veto handles them.
+\end{itemize}
+
+\end{document}
