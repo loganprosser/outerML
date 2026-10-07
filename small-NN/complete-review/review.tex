@@ -1,0 +1,287 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{Complete Review: The Small-NN Project and the Final FPGA Model}\thanks{%
+Reviewed by a four-panel process (final model \& FPGA readiness; statistics;
+generalization \& veto design; claims audit), each panel cross-examined by a
+hostile verifier; all numbers re-verified against raw artifacts this session.
+Panel reports: \texttt{complete-review/panel-notes/}; evidence dossier:
+\texttt{complete-review/EVIDENCE.md}. Two scripts that had never been run
+(\texttt{check\_assumptions.py}, \texttt{xgb\_newdata\_eval.py}) were executed
+for this review.}}
+\author{Outer-tracker residual-correction study --- \texttt{small-NN}, complete review}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+Four parts of work (size/precision study, full-acceptance correction, XGB
+hybrids and gated routing, new-sample validation) converged on a candidate
+final FPGA model: a 43{,}402-parameter heteroscedastic 256/128 MLP (FP16),
+per-parameter sigma-gated routing ($c{\leftarrow}$XGB,
+$\eta{\leftarrow}$FastFit, $\phi{\leftarrow}$gated NN,
+$d_0{\leftarrow}$hybrid A + exclude-gate, $d_z{\leftarrow}$gated NN), and a
+three-arm veto (z-kink $\cup$ $|$FastFit\,$d_0|{>}500$\,µm $\cup$
+$\sigma_{d_0}{>}25$\,µm $\to$ escalate). This review re-evaluates the whole
+chain against every metric available, and asks: \emph{is this the model that
+should go on the FPGA?}
+
+\section*{The verdict}
+
+\textbf{Modify --- keep the safety layer, re-open the $d_0$ mean path, and
+re-frame the headline.} The veto/sigma machinery is the study's genuine,
+OOD-validated asset. The $d_0$ \emph{resolution} headline is not: on the muon
+holdout the zero predictor scores 8.93\,µm RMSE against the deployed NN's
+12.07\,µm (skill score $-0.35$), because the muon population's true-$d_0$ std
+is 8.90\,µm --- there is almost nothing to predict. ``12\,$\to$\,8.6\,µm''
+is a fall to the trivial floor by removing $\sim$6--12 tail tracks, not added
+resolution. Worse, the deployed checkpoint is the best of 3 seeds
+(12.07/56.5/67.3\,µm; $r$ 0.138/0.029/0.014), selected on the same split used
+for every headline. And the one method never benchmarked in parts 1--3 ---
+trees trained \emph{directly} on truth $d_0$ (the predecessor project's
+recipe) --- beats the deployed NN on every metric and every $\eta$ band,
+deterministically. ``FPGA-deployable'' is currently an aspiration: no target
+chip, latency budget, or resource estimate exists, and every number is
+computed on truth-level simhits with zero detector noise.
+
+\section*{Four review-critical findings}
+
+\subsection*{1. The zero floor (re-framing required, not retraction)}
+
+Muon-sample true $d_0$: std 8.90\,µm, median $|d_0|$ 5.85\,µm, p99 23.5\,µm.
+On this population the trivial predictor \emph{defines} the RMSE floor, and
+the persisted baseline exists but was never quoted in the README
+(\texttt{runs\_full/baselines/metrics.json}: 8.93\,µm, $r=0.063$). The
+deployed NN: RMSE 12.07 (worse than zero; the gap is carried by $\sim$3--12
+tail tracks), MAE 6.81 vs 7.05 (a real but 0.24\,µm typical-track win), $r$
+0.138 ($\approx$2\% of variance; optimal rescale recovers exactly the floor,
+8.85\,µm). The exclude-gated hybrid's 8.58\,µm is statistically
+indistinguishable from zero + catastrophe removal. The predecessor project
+discovered this confound in its own log (2026-09-02) and pivoted to
+correlation $r$; parts 1--3 never mention it.
+
+\emph{Refinement from the review's own audit scripts} (union-trimmed paired
+comparison including the zero predictor, worst 1\% by any method dropped):
+on typical tracks the NN and hybrid \emph{do} beat zero --- trimmed RMSE 8.06
+(NN) / 8.03 (hybrid) vs 8.48 (zero), MAE 6.40/6.39 vs 6.80, $r\approx0.34$
+--- and the exclude-gate itself is honest tail-removal, not floor-gaming:
+dropping 6 random tracks changes nothing (11.93\,µm), the gate applied to
+zero changes nothing (8.93), and the 6 flagged tracks (true $|d_0|$ all
+$<$7\,µm, errors 13--869\,µm --- pure fit failures) are caught 5/6 by the
+sigma head. So the precise statement is: \textbf{the NN's $d_0$ value is
+typical-track polish ($\sim$5\% RMSE, $\sim$9\% MAE over zero) plus
+catastrophe removal --- not resolution beyond an 8.9\,µm floor.}
+
+\subsection*{2. The deployed model is a lottery win}
+
+\texttt{export\_for\_xgb.py:68} loads
+\texttt{runs\_full/global\_hetero\_256x128/final.pt} --- seed 42, the best of
+3 trained seeds, evaluated on the split that produced every downstream
+number. Typical seeds of the same architecture carry essentially zero
+$d_0$ information ($r$ 0.01--0.03). Two mitigating facts, both from the
+panel cross-examination: (a) the \emph{barrel-only} 256/128 model is
+seed-stable ($r$ 0.372/0.304/0.363, RMSE 8.92/10.29/8.95) --- the lottery is
+a property of the global joint-domain recipe, not the architecture (though
+``domain mixing causes it'' is not proven either); (b) sigma-gating rescues
+any seed's RMSE to the floor --- but that is regression to the floor, not
+rescue of information. No seed-selection protocol is documented anywhere.
+
+\subsection*{3. Direct-target trees were never benchmarked --- and they win}
+
+Parts 1--3 trained trees only on the FastFit-\emph{residual} target (XGB
+plateaus at 52\,µm; conclusion: ``trees cannot do this job''). The
+predecessor project's recipe --- gradient boosting \emph{directly} on truth
+$d_0$ --- was never tried inside small-NN. This review ran it
+(HistGBM, depth 6, 35 features, identical split):
+
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& RMSE & MAE & $r$ & \multicolumn{2}{c}{zero-shot med / p99 (µm)} & \\
+& (µm) & (µm) & & 6-pion & ttbar & seeds \\
+\midrule
+Deployed NN (resid., seed 42) & 12.07 & 6.81 & 0.138 & 10.3 / 438 & 12.1 / 1154 & 3 (lottery) \\
+HistGBM direct (review) & 8.33 & 6.52 & \textbf{0.362} & \textbf{5.9 / 26} & \textbf{5.8 / 64} & \textbf{1 (det.)} \\
+Zero predictor & 8.93 & 7.05 & 0 & 6.0 / 27 & 5.8 / 65 & --- \\
+FastFit & 177.6 & 72.3 & 0.063 & 48 / 148k & 334 / 180k & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It beats the NN in every $\eta$ band (barrel 7.68/$r$ 0.523, transition
+8.71/0.239, endcap 9.33/0.124 vs NN 8.48/0.403, 14.44/0.058, 9.87/0.047),
+matches the predecessor's $r{\approx}0.55$ barrel claim, and off-distribution
+collapses \emph{safe}ly to the population prior instead of generating a
+20--50$\times$ tail. Its weaknesses, per the cross-examination: it is a
+\emph{shrinker} (pred sd / true sd $= 0.36$) --- Bayes-optimal for an
+information-poor target, but it is a floor-tagger, not a displacement finder;
+it is single-run, un-tuned, and has no FPGA cost story (trees at L1 latency
+are their own project). The honest conclusion is not ``replace the NN with
+trees'' but: \textbf{the $d_0$ mean path must be re-benchmarked against
+direct-target trees (with $\alpha$-rescaling) before the recipe is frozen.}
+
+\begin{center}
+\includegraphics[width=\linewidth]{n_vs_hgb.png}
+\end{center}
+
+\subsection*{4. What genuinely survives: the uncertainty layer}
+
+The sigma head's \emph{rank} ordering is real and transfers: gate AUC 1.000
+vs FastFit catastrophes on every split of both new samples
+(\texttt{check\_assumptions.out}, first run in this review), and the three-arm
+veto catches 99.8/99.9\% of NN catastrophes at 2.28\% muon cost. The
+failure-mode analysis behind it (kinked decays-in-flight vs clean-displaced
+tracks; the NN \emph{erasing} genuine displacement, $|{\rm pred}|/|{\rm
+truth}| \approx 0.01$ where FastFit keeps $r$ 0.60/0.75) is the strongest
+science in the project. Caveats from cross-examination: sigma is not
+calibrated (49\%/79\% coverage at 1/2$\sigma$; rank-use is legitimate,
+probability claims are not); the veto thresholds were tuned and evaluated on
+the same samples; at 63.9\% ttbar escalation (75\% below 3\,GeV) the veto is
+a \emph{population redefinition} --- ``clean-prompt $d_0$ tagger with a
+2.6\%/27\%/64\% escalation cost'', not ``$d_0$ for ttbar''; and if the mean
+path changes, the veto's calibration must be re-proven for the new pipeline
+(sigma was trained on the NN's own residual distribution).
+
+\section*{Routing table, re-adjudicated}
+
+\begin{center}
+\small
+\begin{tabular}{lp{4.2cm}p{3.6cm}p{5.6cm}}
+\toprule
+Param & Source & Numbers & Review verdict \\
+\midrule
+$c$ & XGB & 2.04 vs 2.88 (FF) vs 3.05 (NN) $10^{-3}$ & sound; any method works ($r{\approx}1$) \\
+$\eta$ & FastFit passthrough & 0.82 vs 0.86 (XGB) $10^{-3}$ & sound; correctors don't help \\
+$\phi$ & gated NN, XGB fallback & 0.389 vs 0.493 mrad, CI $[-0.17,-0.05]$ & sound; split-half honest (0.37--0.41 vs XGB 0.45--0.53); prove per-seed (seed1337: 4.17 mrad) \\
+$d_0$ & \textbf{open} & NN+hyb+gate 8.62 = floor; HistGBM-dir 8.33, $r$ 0.362 & re-frame as tagger; benchmark direct trees (after smearing audit); displaced: route FastFit $d_0$ (below) \\
+$d_z$ & gated NN, FF fallback & 60.4 vs 63.0 mm ($r{\approx}1$) & minor; keep or drop, not load-bearing \\
+veto & 3-arm OR & 99.8/99.9\% catch, 2.28/27/64\% cost & keep; re-freeze thresholds on held-out data; report costs as headline \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Per-arm routing fix (cheap, never run):} the current recipe escalates
+everything the veto touches. But the $|$FastFit\,$d_0|{>}500$\,µm arm fires on
+exactly the tracks where FastFit itself is accurate (clean displaced: median
+371--542\,µm, $r$ 0.60/0.75) --- route $d_0$ from FastFit there (guarded by
+$\sim$kink, since on muons this arm is mostly fit failures), and escalate only
+the kink and sigma arms. The summary's own numbers (vetoed clean displaced:
+FastFit 338/514 vs NN 9903/7791\,µm) predict the win. One experiment.
+
+\section*{Precision and FPGA readiness}
+
+\textbf{Precision (persisted, verified):} FP16 is lossless (12.144 vs
+12.153\,µm); weight-only INT12/INT16 per-channel also lossless (12.13/12.15);
+weight-only INT8 costs 5\,µm (17.37); full INT8 is catastrophic (PTQ 124.5,
+QAT 70.9\,µm --- standardized inputs reach $|x|{\sim}134$). Call: FP16, or
+w-INT12 if BRAM-bound. Unmeasured (flagged by cross-exam): sigma-head
+quantization --- the quantize study covers mean-head metrics only, and the
+quantized checkpoint is the part-1 model, not the deployed seed-42 champion.
+
+\textbf{FPGA readiness --- INVALID as stated.} No target part, no latency
+budget, no resource estimate, no HLS export, no I/O plan; the tree models in
+the routing (700-tree XGB for $c$, 25$\times$3 hybrid, XGB fallback for
+$\phi$) have no FPGA story at all; and the preprocessing chain (FastFit,
+rotation, standardization) is uncosted. 43k MACs/track is plausibly a
+sub-µs, few-hundred-DSP design --- but that is a napkin claim. One synthesis
+report (hls4ml or HLS) is a one-day task and is missing. \emph{The deeper
+blocker: all numbers are truth-level simhits.} Real outer-tracker hit
+resolution ($\sim$10--30\,µm) and multiple scattering sit at or above the
+entire $d_0$ signal scale here; the $d_0$ leg must be re-audited under
+smearing before any resolution claim means anything physical.
+
+\section*{Claims ledger (audit panel, verified)}
+
+\begin{center}
+\small
+\begin{tabular}{p{6.3cm}p{9.2cm}}
+\toprule
+Headline & Verdict \\
+\midrule
+43k params beat 415k (12.15 vs 18.90\,µm, $r$ 0.234 vs 0.145) & re-frame: report seed spread + zero-predictor row \\
+``178\,$\to$\,12\,µm, gated 8.6--8.8'' & re-frame: floor + catastrophe removal (retract as resolution) \\
+XGB plateaus at 52\,µm (residual target) & verified --- but the direct target was never tried \\
+Hybrid A best (11.4\,µm; +0.5--1\% typical) & checkpoint-specific; vs wrong competitor; not worth FPGA budget \\
+$\phi$ gated 0.39 mrad, CI excludes 0 & publishable --- but console-only; persist it (the JSON holds the FastFit-fallback variant, 0.4246, unlabeled --- silent divergence) \\
+$d_z$ gated 60.4 vs 63.0 mm & publishable, minor \\
+Do-not-retrain-on-new-files & too strong: pooling never filtered prompt/displaced; one distinguishing experiment pending (clean+prompt pooled retrain) \\
+``The model travels'' & re-frame: conditional on veto; $-6$\,µm bias $\sim$ population width; clean-prompt p99 20--50$\times$ holdout \\
+``FPGA-deployable'' & retract until a spec + synth report + smeared re-audit exist \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Reproducibility grades (audit panel, upheld under cross-examination):
+\textbf{B--} for a scientist re-running the repo (fixed shared split, per-run
+metrics, console numbers reproduce to 0.5\%; deductions: undocumented
+seed-selection, un-persisted recipe numbers, stale logs, a 2.28-vs-2.6\%
+internal inconsistency in \texttt{summary\_newdata}); \textbf{D} for an
+engineer taking this to an FPGA (nothing beyond param counts and a fake-quant
+ladder; no target exists).
+
+\section*{What the study got right}
+
+\begin{itemize}\itemsep2pt
+  \item Part-3d's robust methodology (union-trimmed paired RMSE, Wilcoxon) ---
+        the most statistically careful work in the project, and the reason the
+        hybrid's true gain (0.5--1\%, typical tracks only) is known.
+  \item The failure-mode science of part 4: kinked vs clean-displaced
+        separation, displacement erasure and its training-support cause, the
+        survivors audit, honest escalation tables.
+  \item The sigma head as a rank-ordering gate: AUC 1.0 OOD, seed-robust
+        RMSE rescue, and the veto built on it.
+  \item Quantization honesty (full-INT8 failure correctly diagnosed and
+        published, not buried).
+  \item The per-parameter routing instinct: $c$/$\eta$ legs are correctly
+        assigned; no single model is best everywhere.
+\end{itemize}
+
+\section*{Ordered next steps}
+
+\begin{enumerate}\itemsep2pt
+  \item \textbf{Smearing re-audit} (gates everything else): re-run the $d_0$
+        comparison with 10--30\,µm hit resolution + multiple scattering. If
+        the signal dies, the $d_0$ leg is a tagger, full stop.
+  \item \textbf{Write the model-selection protocol}: $\geq$5 seeds, report
+        median + worst; an untouched final test split (the current holdout is
+        burnt --- it selected the seed, 66 XGB configs, and all gate
+        thresholds); deploy on worst-seed-passes-spec.
+  \item \textbf{Benchmark direct-target trees inside the veto framework}
+        ($\alpha$-rescaled; sigma re-calibrated for the new pipeline). Also
+        try the barrel-only architecture + explicit endcap policy (the
+        barrel recipe is already seed-stable, $r$ 0.30--0.37).
+  \item \textbf{Per-arm veto routing} (FF-$d_0$ arm $\to$ FastFit $d_0$ when
+        $\sim$kink; kink/sigma arms $\to$ escalate) --- one experiment, the
+        summary's own numbers predict the win.
+  \item \textbf{The one retraining experiment}: pooled training with
+        new-sample tracks filtered to clean \emph{and} prompt before
+        concluding ``do not retrain.''
+  \item \textbf{FPGA substance}: target part + latency budget + tracks/BX at
+        PU200; one hls4ml synthesis of the NN; a feasibility note (or
+        replacement) for the tree components; measure sigma-head quantization;
+        persist the final recipe numbers (recipe.json) and add the
+        zero-predictor line to the README.
+\end{enumerate}
+
+\section*{Bottom line}
+
+The study's honest headline is not ``12\,$\to$\,8.6\,µm $d_0$ with an
+FPGA-deployable NN''. It is: \textbf{``a sigma-gated veto package that
+reliably routes catastrophic tracks to full tracking, wrapped around a $d_0$
+predictor that is currently indistinguishable from the trivial floor on
+muons, is best-case-of-3-seeds, loses to a never-benchmarked deterministic
+tree baseline, and is entirely unvalidated against detector noise.''} The
+veto layer is worth building on. The $d_0$ mean path is not settled, and the
+FPGA claim is not yet a claim.
+
+\end{document}
