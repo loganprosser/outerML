@@ -1,0 +1,104 @@
+[queue] waiting for run_tr_sweep.py ...
+[queue] sweep finished at Thu Oct  8 01:25:16 EDT 2026
+[queue] starting reeval_all.py at Thu Oct  8 01:25:16 EDT 2026
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:170: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+sanity max|truth_rot_d0 - truth_raw_d0| = 0.0001 um
+[re-eval] d128_L2_hetero_s1337         d0rmse=   41.71 med=  7.90 p99=    37.7 r= 0.032 sigSp=-0.100
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:170: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+[re-eval] d128_L2_hetero_s42           d0rmse=   35.66 med=  6.14 p99=    29.0 r= 0.039 sigSp=-0.023
+[re-eval] d16_L2_hetero_s1337          d0rmse=   40.49 med=  5.35 p99=    23.7 r= 0.033 sigSp=0.135
+[re-eval] d16_L2_hetero_s42            d0rmse=   36.88 med=  5.39 p99=    23.7 r= 0.037 sigSp=0.142
+[re-eval] d32_L2_hetero_s1337          d0rmse=   41.85 med=  5.51 p99=    26.2 r= 0.035 sigSp=0.097
+[re-eval] d32_L2_hetero_s42            d0rmse=   41.55 med=  5.51 p99=    25.9 r= 0.034 sigSp=0.095
+[re-eval] d64_L2_hetero_s1337          d0rmse=   44.34 med=  6.35 p99=    33.0 r= 0.031 sigSp=-0.056
+[re-eval] d64_L2_hetero_s42            d0rmse=   40.29 med=  6.19 p99=    30.5 r= 0.034 sigSp=-0.046
+[re-eval] d64_L4_hetero_meanpool_s42   d0rmse=   45.87 med=  7.45 p99=    36.2 r= 0.034 sigSp=-0.076
+[re-eval] d64_L4_hetero_nomask_s42     d0rmse=   45.43 med=  7.57 p99=    38.7 r= 0.030 sigSp=-0.035
+[re-eval] d64_L4_hetero_nopos_s42      d0rmse=   45.08 med=  7.49 p99=    37.2 r= 0.033 sigSp=-0.043
+[re-eval] d64_L4_hetero_s1337          d0rmse=   47.38 med=  7.77 p99=    40.3 r= 0.028 sigSp=-0.050
+[re-eval] d64_L4_hetero_s2024          d0rmse=   46.06 med=  7.30 p99=    37.9 r= 0.031 sigSp=-0.165
+[re-eval] d64_L4_hetero_s42            d0rmse=   48.89 med=  7.65 p99=    39.0 r= 0.024 sigSp=-0.079
+[re-eval] d64_L4_hetero_s42_warm1e3    d0rmse=   45.32 med=  7.60 p99=    37.9 r= 0.029 sigSp=-0.163
+[re-eval] d64_L4_hetero_s42_warm3e4    d0rmse=   38.04 med=  6.40 p99=    32.6 r= 0.037 sigSp=-0.065
+[re-eval] d64_L4_hetero_s42_warm3e4wd  d0rmse=   44.11 med=  6.13 p99=    33.0 r= 0.031 sigSp=-0.012
+[re-eval] d64_L4_hetero_s7777          d0rmse=   43.03 med=  6.98 p99=    35.6 r= 0.034 sigSp=-0.096
+[re-eval] d64_L4_mean_s1337            d0rmse=   18.22 med=  6.09 p99=    33.5 r= 0.023 sigSp=--
+[re-eval] d64_L4_mean_s2024            d0rmse=   22.82 med=  5.93 p99=    33.7 r= 0.024 sigSp=--
+[re-eval] d64_L4_mean_s42              d0rmse=   20.71 med=  6.24 p99=    36.9 r= 0.015 sigSp=--
+[re-eval] d64_L4_mean_s7777            d0rmse=   15.90 med=  6.02 p99=    32.4 r= 0.025 sigSp=--
+[re-eval] d64_L4_mean_s7777_warm1e3    d0rmse=   12.31 med=  6.08 p99=    31.7 r= 0.026 sigSp=--
+[re-eval] d64_L4_mean_s7777_warm3e4    d0rmse=   16.03 med=  6.23 p99=    49.4 r= 0.042 sigSp=--
+[re-eval] d64_L4_mean_s7777_warm3e4wd  d0rmse=   19.52 med=  6.45 p99=    43.2 r= 0.022 sigSp=--
+[queue] reeval done at Thu Oct  8 01:25:20 EDT 2026
+[queue] starting run_tr_recipe.py at Thu Oct  8 01:25:20 EDT 2026
+device: mps
+[skip] d64_L4_hetero_s42_warm3e4
+[skip] d64_L4_hetero_s42_warm1e3
+[skip] d64_L4_hetero_s42_warm3e4wd
+[skip] d64_L4_mean_s7777_warm3e4
+[skip] d64_L4_mean_s7777_warm1e3
+[skip] d64_L4_mean_s7777_warm3e4wd
+[queue] recipe done at Thu Oct  8 01:25:21 EDT 2026
+[queue] starting run_two_stage.py at Thu Oct  8 01:25:21 EDT 2026
+device: mps
+best mean-only backbone: d64_L4_mean_s7777_warm1e3 (d0rmse=12.31)
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:170: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+backbone frozen; extracting features
+backbone d64_L4_mean_s7777_warm1e3 frozen
+sigma head params: 8,645
+  [sigma-head] ep 25/100 val NLL -2.00329 (best -2.04002)
+  [sigma-head] ep 50/100 val NLL -2.48712 (best -2.65349)
+  [sigma-head] ep 75/100 val NLL 6.67937 (best -2.65349)
+  [sigma-head] ep 100/100 val NLL 6.92536 (best -2.65349)
+[done] two-stage: d0rmse=12.31 med=6.08 spearman=0.08591306396872776
+[queue] two-stage done at Thu Oct  8 01:25:24 EDT 2026
+[queue] starting export_tr_for_xgb.py at Thu Oct  8 01:25:24 EDT 2026
+best hetero: d128_L2_hetero_s42
+best mean:   d64_L4_mean_s7777_warm1e3
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:170: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+loaded d128_L2_hetero_s42: d0rmse=35.66 med=6.14 p99=29.0 params=400,778
+exported /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/xgb_tr_data.npz
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:170: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+loaded d64_L4_mean_s7777_warm1e3: d0rmse=12.31 med=6.08 p99=31.7 params=201,733
+exported /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/xgb_tr_data_mean.npz
+[queue] export done at Thu Oct  8 01:25:27 EDT 2026
+[queue] starting xgb_tr_eval.py at Thu Oct  8 01:25:27 EDT 2026
+[hetero] training plain XGB 25x3 (5 targets)...
+[hetero] training hybrid-A XGB 25x3 on leftover...
+
+[hetero] val n=12126  clean+prompt n=12033  (run: d128_L2_hetero_s42)
+fastfit         : d0 med=   23.26 p99=    680.3 rmse=    159.9 | dz med=  0.20 | phi med= 0.137 mrad
+                  all-tracks d0 med=   23.68 p99=    808.9
+transformer     : d0 med=    6.11 p99=     28.4 rmse=     31.3 | dz med=  0.05 | phi med= 0.067 mrad
+                  all-tracks d0 med=    6.14 p99=     29.0
+xgb25x3         : d0 med=   10.52 p99=    118.7 rmse=     52.2 | dz med=  0.04 | phi med= 0.071 mrad
+                  all-tracks d0 med=   10.62 p99=    146.1
+hybridA(tr+xgb) : d0 med=    6.14 p99=     31.0 rmse=     28.4 | dz med=  0.05 | phi med= 0.067 mrad
+                  all-tracks d0 med=    6.17 p99=     34.7
+nn_part3        : d0 med=    5.41 p99=     23.7 rmse=     12.1 | dz med=  0.04 | phi med= 0.062 mrad
+                  all-tracks d0 med=    5.43 p99=     23.8
+[mean] training plain XGB 25x3 (5 targets)...
+[mean] training hybrid-A XGB 25x3 on leftover...
+
+[mean] val n=12126  clean+prompt n=12033  (run: d64_L4_mean_s7777_warm1e3)
+fastfit         : d0 med=   23.26 p99=    680.3 rmse=    159.9 | dz med=  0.20 | phi med= 0.137 mrad
+                  all-tracks d0 med=   23.68 p99=    808.9
+transformer     : d0 med=    6.04 p99=     29.2 rmse=     11.3 | dz med=  0.06 | phi med= 0.066 mrad
+                  all-tracks d0 med=    6.08 p99=     31.7
+xgb25x3         : d0 med=   10.52 p99=    118.7 rmse=     52.2 | dz med=  0.04 | phi med= 0.071 mrad
+                  all-tracks d0 med=   10.62 p99=    146.1
+hybridA(tr+xgb) : d0 med=    5.62 p99=     28.2 rmse=     11.0 | dz med=  0.05 | phi med= 0.066 mrad
+                  all-tracks d0 med=    5.66 p99=     32.1
+nn_part3        : d0 med=    5.41 p99=     23.7 rmse=     12.1 | dz med=  0.04 | phi med= 0.062 mrad
+                  all-tracks d0 med=    5.43 p99=     23.8
+saved /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/xgb_tr_results.json
+[queue] xgb done at Thu Oct  8 01:25:29 EDT 2026
+[queue] starting make_tr_tables.py at Thu Oct  8 01:25:29 EDT 2026
+tables + plots written to /Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/summary_tr
+[queue] tables done at Thu Oct  8 01:25:30 EDT 2026
+[queue] ALL DONE at Thu Oct  8 01:25:30 EDT 2026

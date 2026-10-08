@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+model & params & med [$\mu$m] & p99 [$\mu$m] & RMSE [$\mu$m] & $r$ & seed(s) \\
+\midrule
+MLP 256$\times$128 hetero (part 2) & 43,402 & 6.8 & --- & 12.07 & 0.138 & 42 \\
+TR d16$\times$L2 hetero & 7,098 & 5.35 & 23.7 & 40.49 & 0.033 & 1337 \\
+TR d16$\times$L2 hetero & 7,098 & 5.39 & 23.7 & 36.88 & 0.037 & 42 \\
+TR d32$\times$L2 hetero & 26,474 & 5.51 & 26.2 & 41.85 & 0.035 & 1337 \\
+TR d32$\times$L2 hetero & 26,474 & 5.51 & 25.9 & 41.55 & 0.034 & 42 \\
+TR d64$\times$L2 hetero & 102,090 & 6.35 & 33.0 & 44.34 & 0.031 & 1337 \\
+TR d64$\times$L2 hetero & 102,090 & 6.19 & 30.5 & 40.29 & 0.034 & 42 \\
+TR d128$\times$L2 hetero & 400,778 & 7.90 & 37.7 & 41.71 & 0.032 & 1337 \\
+TR d128$\times$L2 hetero & 400,778 & 6.14 & 29.0 & 35.66 & 0.039 & 42 \\
+TR d64$\times$L4 hetero & 202,058 & 7.77 & 40.3 & 47.38 & 0.028 & 1337 \\
+TR d64$\times$L4 hetero & 202,058 & 7.30 & 37.9 & 46.06 & 0.031 & 2024 \\
+TR d64$\times$L4 hetero & 202,058 & 7.65 & 39.0 & 48.89 & 0.024 & 42 \\
+TR d64$\times$L4 hetero & 202,058 & 6.98 & 35.6 & 43.03 & 0.034 & 7777 \\
+\bottomrule
+\end{tabular}

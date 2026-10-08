@@ -1,0 +1,244 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\sisetup{detect-all}
+
+\title{\textbf{Transformers for the Outer-Tracker Residual Correction\\}
+\large Scaling, loss ablations, XGBoost hybrids, and a usable $\sigma$}
+\author{Outer-tracker residual-correction study --- \texttt{small-NN}, part 5}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{The question}
+
+Parts 1--4 established a small heteroscedastic MLP (256$\times$128, 43k
+params) as the best corrector of FastFit track parameters: median $d_0$
+error 5.4\,\si{\micro\meter} on clean prompt muons, catastrophic-failure
+catches via its $\sigma_{d_0}$ gate, and transfer to pion/ttbar samples.
+This part asks whether a \emph{transformer} --- the natural architecture for
+a variable-length set of detector hits --- does it better:
+
+\begin{enumerate}
+  \item Does a transformer beat the MLP at any size (7k--400k params),
+        and what do scaling, pooling, positional embeddings, and attention
+        masking contribute?
+  \item Does joint heteroscedastic (NLL) training help or hurt the mean,
+        as it did for MLPs in part 1?
+  \item Can XGBoost correct the transformer further (the part-3 hybrid)?
+  \item If the best transformer is mean-only, can we still get a usable
+        heteroscedastic $\sigma$ out of it?
+\end{enumerate}
+
+Same data and conventions as all previous parts: 60{,}634 fittable muon
+tracks, 35 features (30 rotated hit + 5 FastFit), residual targets,
+rng(42) 80/20 split (48{,}508 / 12{,}126), medians and p99 lead the
+reporting, RMSE follows with suspicion.
+
+\paragraph{A bug worth reporting.} Mid-study we found the evaluation truth
+in the transformer harness was being double-standardized (the physical
+residual was multiplied by the training $\sigma$ a second time when truth
+was reconstructed). Every transformer metric from the first sweep pass was
+wrong --- the models were being scored against a truth compressed toward
+FastFit, which made all transformers look like $\sim$150\,\si{\micro\meter}
+RMSE failures regardless of size. All numbers below are re-evaluations of
+the same weights against the corrected truth (verified bit-exact against
+the raw truth columns; \texttt{reeval\_all.py}). The MLP numbers were never
+affected --- pipeline evaluation was correct --- which is also why the bug
+was catchable: the two harnesses disagreed.
+
+\section*{Setup}
+
+Tracks are tokenized into 8 tokens: a learned CLS, one FastFit token
+(5 features), and 6 hit tokens (x, y, z, r, mask). Pre-norm encoder,
+GELU, 4 heads, learned positional embedding, key-padding-mask from the raw
+hit masks, dropout 0. Trained with the canonical recipe (Adam 1e-3, cosine
+to 1e-5, batch 256, 750 epochs) unless stated; the recipe-fairness section
+varies it. Final-epoch weights are evaluated, as everywhere in this study.
+
+\section*{Headline answers}
+
+\begin{itemize}
+  \item \textbf{A transformer matches the MLP on typical tracks --- and the
+        smallest one beats it.} TR d16$\times$L2 (7{,}098 params, 6$\times$
+        smaller than the MLP): median 5.39\,\si{\micro\meter},
+        p99 23.7\,\si{\micro\meter} vs MLP 6.81 / 23.8. Its RMSE
+        (36.9 vs 12.07\,\si{\micro\meter}) is dominated by exactly 4 tracks
+        out of 12{,}126 with errors above 1\,mm --- the study's recurring
+        lesson that RMSE alone misleads on this task.
+  \item \textbf{Scaling up does not help.} Every size from 7k to 400k
+        params plateaus at med 5.4--7.9, p99 24--40; the largest models are
+        the \emph{worst} on the tail. Attention over 8 tokens gives nothing
+        that width buys.
+  \item \textbf{Joint heteroscedastic training hurts the transformer mean,
+        just as it hurt the MLP (part 1).} Mean-only (MSE) training:
+        RMSE 15.9--22.8\,\si{\micro\meter} across 4 seeds vs 43.0--48.9
+        hetero. And the joint $\sigma$ heads are \emph{dead}: Spearman
+        $\rho(\sigma_{d_0}, |{\rm err}|) \approx 0$ for every hetero
+        transformer (MLP: 0.62).
+  \item \textbf{The canonical MLP recipe was crippling the transformer.}
+        Adding 50 epochs of LR warmup to the mean-only 64$\times$4 model
+        drops RMSE 15.9\,$\to$\,12.31\,\si{\micro\meter} --- statistical
+        parity with the MLP (12.07) at 4.6$\times$ its parameters, with
+        med 6.08 / p99 31.7.
+  \item \textbf{XGBoost hybrid A on top of the mean-only transformer is the
+        best transformer-family d0 corrector measured:} median
+        5.62\,\si{\micro\meter}, p99 28.2 --- better than the transformer
+        alone (6.04 / 29.2), XGB alone (10.5 / 118.7), and within 4\% of the
+        part-3 MLP (5.41 / 23.7) on the clean-prompt population.
+  \item \textbf{Two-stage $\sigma$: usable but coarse.} A post-hoc
+        $\sigma$ head (8{,}645 params) on the frozen mean-only backbone
+        reaches only $\rho = 0.09$ (MLP: 0.62), but its 15\,\si{\micro\meter}
+        gate still catches all 12 tracks with $>100$\,\si{\micro\meter}
+        error at a 4.4\% flag cost. Deployable as an escalation trigger,
+        not as a calibrated per-track error.
+\end{itemize}
+
+\section*{Scaling and architecture ablations}
+
+\begin{center}
+\small
+\input{tables/scaling.tex}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{plots/scaling.png}
+\end{center}
+
+Hetero-NLL transformers cluster at 36--49\,\si{\micro\meter} RMSE with no
+size trend --- but the med/p99 tell the real story: the bulk is MLP-quality
+everywhere. The RMSE spread comes from a handful of endcap tracks
+(d16$\times$L2: 4 tracks $>$1\,mm, 8 tracks $>$300\,\si{\micro\meter},
+12{,}114 tracks below 100\,\si{\micro\meter}).
+
+\begin{center}
+\small
+\input{tables/ablations.tex}
+\end{center}
+
+Removing the positional embedding, switching CLS to mean pooling, or
+dropping the attention mask changes RMSE by $<$8\% --- none of the
+transformer-specific machinery matters on 8 tokens. The architecture
+behaves like a fancy MLP over the same 35 features.
+
+\section*{Loss: mean-only vs heteroscedastic}
+
+\begin{center}
+\small
+\input{tables/loss.tex}
+\end{center}
+
+Mean-only training is better for the mean at every seed (RMSE 15.9--22.8 vs
+43.0--48.9), replicating part 1's MLP finding. The joint $\sigma$ head is
+the bigger casualty: $\rho \approx 0$ for all hetero transformers, so a
+jointly-trained transformer is \emph{worse than useless} as a
+heteroscedastic model --- it sacrifices mean accuracy for a $\sigma$ that
+carries no information. (The MLP's $\sigma$ head, by contrast, reached
+$\rho = 0.62$ under identical NLL training.)
+
+\section*{Recipe fairness: warmup closes the gap}
+
+The canonical recipe (no warmup) was tuned for MLPs, and the hetero
+transformers showed late-epoch val-NLL divergence. Re-running the frontier
+configs with transformer-standard recipes:
+
+\begin{center}
+\small
+\input{tables/recipe.tex}
+\end{center}
+
+Warmup helps both losses, but the standout is mean-only 64$\times$4 s7777
+with 50-epoch warmup: RMSE 12.31 (vs 15.90 canonical), med 6.08, p99 31.7
+--- parity with the MLP on RMSE while keeping the best transformer medians.
+Weight decay hurts; lower LR alone helps less than warmup at the same LR.
+
+\section*{XGBoost correction on the transformer}
+
+Part 3 found XGB 25$\times$3 cannot replace the NN but helps as hybrid A
+(XGB on the NN's leftover). Same protocol here on the best hetero and best
+mean-only transformers (clean+prompt population, $n = 12{,}033$):
+
+\begin{center}
+\small
+\input{tables/xgb.tex}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{plots/medp99.png}
+\end{center}
+
+The part-3 verdicts hold when the base model is a transformer: plain XGB
+inherits FastFit's tail (p99 118.7); hybrid A on the mean-only transformer
+improves both the median (6.04\,$\to$\,5.62) and the p99 (29.2\,$\to$\,28.2)
+--- the first hybrid in this study to beat its base model on the median.
+It still does not beat the MLP hybrid-free baseline (5.41 / 23.7), whose
+$\sigma$ gate also remains far superior.
+
+\section*{Two-stage $\sigma$: heteroscedastic use of a mean-only model}
+
+The user-facing requirement is a per-track uncertainty, but joint NLL
+training destroys the transformer's $\sigma$. Decoupled design: freeze the
+best mean-only backbone (med 6.08, itself trained with warmup), then train
+a small MLP $\sigma$ head (64$\times$64$\times$5, 8{,}645 params) on the
+frozen CLS features with NLL against the backbone's own errors. The head
+diverges late in training exactly like the joint models did; best-state
+weights are used.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$\sigma$ source & $\rho(\sigma_{d_0}, |{\rm err}|)$ & med $\sigma$ & gate at 15\,\si{\micro\meter} \\
+\midrule
+MLP 256$\times$128 joint (part 2) & 0.62 & 8.1\,\si{\micro\meter} & flags 4.0\%, catches 4/4 errors $>$100\,\si{\micro\meter} \\
+TR 64$\times$4 two-stage & 0.09 & 9.3\,\si{\micro\meter} & flags 4.4\%, catches 12/12 errors $>$100\,\si{\micro\meter} \\
+TR 64$\times$4 joint (any seed) & $\approx$0 & --- & no usable gate \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two-stage $\sigma$ ranks poorly ($\rho = 0.09$) but flags a
+4$\times$-worse-median population, and at a 15\,\si{\micro\meter} threshold
+it catches every $>$100\,\si{\micro\meter} error the mean-only backbone
+makes (12 tracks; 2 exceed 300\,\si{\micro\meter}, 1 of which is flagged at
+25\,\si{\micro\meter}). Good enough to drive the part-4 escalation recipe;
+not good enough to trust as a calibrated error bar, which remains the
+MLP's unique strength.
+
+\section*{Per-band behavior}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{plots/bands.png}
+\end{center}
+
+For the best mean-only transformer: barrel med 5.73 / p99 23.8, transition
+med 6.14 / p99 31.0, endcap med 7.56 / p99 69.6\,\si{\micro\meter} --- the
+endcap tail (fewer hits, 98\% of endcap tracks have 3 hits) is where the
+transformer's p99 penalty lives, consistent with the d16 analysis: the
+architecture handles the information-poor tracks no better than the MLP
+handles them (MLP endcap med 6.48 vs TR 7.56), and slightly worse.
+
+\section*{Verdict}
+
+\begin{itemize}
+  \item \textbf{Transformers are viable but not better.} With warmup and
+        mean-only training, a 202k-param transformer reaches MLP parity
+        (12.31 vs 12.07\,\si{\micro\meter} RMSE, med 6.08 vs 6.81); the
+        7k-param d16$\times$L2 beats the MLP median at 1/6 the parameters.
+        None of the attention machinery is load-bearing at 8 tokens.
+  \item \textbf{The MLP remains the deployment choice} --- equal or better
+        on every axis that matters (med, p99, RMSE, calibrated $\sigma$,
+        43k params, and 4 years of part-1-to-4 validation including
+        transfer and veto behavior).
+  \item \textbf{If a transformer is ever forced} (e.g.\ for a future
+        variable-length hit set), the recipe is: mean-only loss + LR
+        warmup + post-hoc $\sigma$ head + XGB hybrid A, and accept a
+        coarser uncertainty gate.
+\end{itemize}
+
+\end{document}

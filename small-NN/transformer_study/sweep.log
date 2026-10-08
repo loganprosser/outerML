@@ -1,0 +1,96 @@
+device: mps
+train 48,508  val 12,126
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:167: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+  [placeholder] ep 250/750 train -3.71711 val -3.71209
+  [placeholder] ep 500/750 train -3.73584 val -3.72043
+  [placeholder] ep 750/750 train -3.74503 val -3.72931
+[done] d16_L2_hetero_s42: params=7,098 d0rmse=155.12 med=20.99 p99=754.1 r=0.432 (819s)
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:167: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+  [placeholder] ep 250/750 train -3.70827 val -3.72798
+  [placeholder] ep 500/750 train -3.73217 val -3.72190
+  [placeholder] ep 750/750 train -3.74038 val -3.73081
+[done] d16_L2_hetero_s1337: params=7,098 d0rmse=154.27 med=21.02 p99=754.5 r=0.433 (1589s)
+  [placeholder] ep 250/750 train -3.72897 val -3.71024
+  [placeholder] ep 500/750 train -3.78036 val -3.65770
+  [placeholder] ep 750/750 train -3.80449 val -3.61601
+[done] d32_L2_hetero_s42: params=26,474 d0rmse=153.10 med=20.92 p99=757.8 r=0.454 (1161s)
+  [placeholder] ep 250/750 train -3.72299 val -3.69917
+  [placeholder] ep 500/750 train -3.77041 val -3.62635
+  [placeholder] ep 750/750 train -3.79296 val -3.55925
+[done] d32_L2_hetero_s1337: params=26,474 d0rmse=152.89 med=20.96 p99=755.8 r=0.457 (1899s)
+  [placeholder] ep 250/750 train -3.73426 val -3.66014
+  [placeholder] ep 500/750 train -3.89453 val -3.08161
+  [placeholder] ep 750/750 train -3.97804 val -1.56070
+[done] d64_L2_hetero_s42: params=102,090 d0rmse=154.10 med=21.50 p99=756.2 r=0.438 (937s)
+  [placeholder] ep 250/750 train -3.75297 val -3.66497
+  [placeholder] ep 500/750 train -3.94345 val -3.11587
+device: mps
+train 48,508  val 12,126
+[skip] d16_L2_hetero_s42
+[skip] d16_L2_hetero_s1337
+[skip] d32_L2_hetero_s42
+[skip] d32_L2_hetero_s1337
+[skip] d64_L2_hetero_s42
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:167: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+  [placeholder] ep 250/750 train -3.75297 val -3.66497
+  [placeholder] ep 500/750 train -3.94345 val -3.11587
+  [placeholder] ep 750/750 train -4.03160 val -2.42342
+[done] d64_L2_hetero_s1337: params=102,090 d0rmse=152.14 med=21.21 p99=755.2 r=0.461 (869s)
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/transformer_study/tr_common.py:167: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+  [placeholder] ep 250/750 train -3.84897 val -3.46020
+  [placeholder] ep 500/750 train -4.28351 val -0.51671
+  [placeholder] ep 750/750 train -4.49064 val 5.58227
+[done] d64_L4_hetero_s42: params=202,058 d0rmse=149.92 med=22.00 p99=748.1 r=0.485 (1349s)
+  [placeholder] ep 250/750 train -3.80326 val -3.55810
+  [placeholder] ep 500/750 train -4.32442 val 3.10513
+  [placeholder] ep 750/750 train -4.55378 val 14.78838
+[done] d64_L4_hetero_s1337: params=202,058 d0rmse=150.49 med=22.83 p99=763.2 r=0.480 (1314s)
+  [placeholder] ep 250/750 train -3.72482 val -3.69982
+  [placeholder] ep 500/750 train -3.87632 val -3.43244
+  [placeholder] ep 750/750 train -4.00740 val -2.05353
+[done] d128_L2_hetero_s42: params=400,778 d0rmse=155.98 med=21.56 p99=756.4 r=0.417 (915s)
+  [placeholder] ep 250/750 train -3.82905 val -3.51485
+  [placeholder] ep 500/750 train -4.30239 val -1.08716
+  [placeholder] ep 750/750 train -4.46662 val 2.45229
+[done] d128_L2_hetero_s1337: params=400,778 d0rmse=153.65 med=22.30 p99=756.9 r=0.441 (844s)
+  [placeholder] ep 250/750 train 0.00542 val 0.00564
+  [placeholder] ep 500/750 train 0.00262 val 0.00609
+  [placeholder] ep 750/750 train 0.00192 val 0.00627
+[done] d64_L4_mean_s42: params=201,733 d0rmse=166.60 med=23.45 p99=751.4 r=0.093 (1301s)
+  [placeholder] ep 250/750 train 0.00349 val 0.00648
+  [placeholder] ep 500/750 train 0.00193 val 0.00675
+  [placeholder] ep 750/750 train 0.00118 val 0.00769
+[done] d64_L4_mean_s1337: params=201,733 d0rmse=170.94 med=22.74 p99=754.1 r=-0.184 (4221s)
+  [placeholder] ep 250/750 train -3.84310 val -3.43251
+  [placeholder] ep 500/750 train -4.33285 val 9.14477
+  [placeholder] ep 750/750 train -4.53840 val 17.74148
+[done] d64_L4_hetero_s2024: params=202,058 d0rmse=150.94 med=22.10 p99=762.6 r=0.477 (4392s)
+  [placeholder] ep 250/750 train 0.00467 val 0.00590
+  [placeholder] ep 500/750 train 0.00154 val 0.00691
+  [placeholder] ep 750/750 train 0.00101 val 0.00771
+[done] d64_L4_mean_s2024: params=201,733 d0rmse=171.12 med=21.72 p99=761.4 r=-0.121 (1504s)
+  [placeholder] ep 250/750 train -3.76312 val -3.67265
+  [placeholder] ep 500/750 train -4.19032 val -1.44984
+  [placeholder] ep 750/750 train -4.39023 val 3.91500
+[done] d64_L4_hetero_s7777: params=202,058 d0rmse=153.06 med=21.86 p99=758.3 r=0.447 (1548s)
+  [placeholder] ep 250/750 train 0.00370 val 0.00547
+  [placeholder] ep 500/750 train 0.00165 val 0.00630
+  [placeholder] ep 750/750 train 0.00115 val 0.00766
+[done] d64_L4_mean_s7777: params=201,733 d0rmse=167.62 med=22.83 p99=748.2 r=0.013 (1506s)
+  [placeholder] ep 250/750 train -3.86092 val -3.37139
+  [placeholder] ep 500/750 train -4.30929 val 0.33722
+  [placeholder] ep 750/750 train -4.50331 val 15.94473
+[done] d64_L4_hetero_nopos_s42: params=201,546 d0rmse=151.04 med=22.37 p99=749.4 r=0.480 (4146s)
+  [placeholder] ep 250/750 train -3.84708 val -3.52159
+  [placeholder] ep 500/750 train -4.26183 val -1.17820
+  [placeholder] ep 750/750 train -4.45506 val 2.77837
+[done] d64_L4_hetero_meanpool_s42: params=202,058 d0rmse=151.75 med=21.83 p99=760.8 r=0.462 (2480s)
+  [placeholder] ep 250/750 train -3.83761 val -3.52123
+  [placeholder] ep 500/750 train -4.27560 val -0.64846
+  [placeholder] ep 750/750 train -4.47829 val 5.66542
+[done] d64_L4_hetero_nomask_s42: params=202,058 d0rmse=152.25 med=22.38 p99=754.1 r=0.454 (1416s)
+sweep complete

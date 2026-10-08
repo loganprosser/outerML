@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrr}
+\toprule
+recipe (64$\times$4) & loss & med [$\mu$m] & p99 [$\mu$m] & RMSE [$\mu$m] \\
+\midrule
+canonical (no warmup) & hetero & 6.98 & 35.6 & 43.03 \\
+canonical (no warmup) & mean-only & 6.02 & 32.4 & 15.90 \\
+lr 1e-3 + 50-ep warmup & hetero & 7.60 & 37.9 & 45.32 \\
+lr 3e-4 + 50-ep warmup & hetero & 6.40 & 32.6 & 38.04 \\
+lr 3e-4 + warmup + wd 1e-2 & hetero & 6.13 & 33.0 & 44.11 \\
+lr 1e-3 + 50-ep warmup & mean-only & 6.08 & 31.7 & 12.31 \\
+lr 3e-4 + 50-ep warmup & mean-only & 6.23 & 49.4 & 16.03 \\
+lr 3e-4 + warmup + wd 1e-2 & mean-only & 6.45 & 43.2 & 19.52 \\
+\bottomrule
+\end{tabular}

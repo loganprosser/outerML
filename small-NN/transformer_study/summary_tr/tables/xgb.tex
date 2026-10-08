@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrr}
+\toprule
+method & d0 med [$\mu$m] & d0 p99 [$\mu$m] & d0 RMSE & phi med [mrad] \\
+\midrule
+FastFit & 23.26 & 680.3 & 159.86 & 0.137 \\
+XGB 25$\times$3 & 10.52 & 118.7 & 52.19 & 0.071 \\
+NN 256$\times$128 (part 3) & 5.41 & 23.7 & 12.05 & 0.062 \\
+\midrule
+best TR hetero (d128\_L2\_hetero\_s42) & 6.11 & 28.4 & 31.30 & 0.067 \\
+\quad + XGB hybrid A & 6.14 & 31.0 & 28.35 & 0.067 \\
+best TR mean-only (d64\_L4\_mean\_s7777\_warm1e3) & 6.04 & 29.2 & 11.34 & 0.066 \\
+\quad + XGB hybrid A & 5.62 & 28.2 & 11.01 & 0.066 \\
+\bottomrule
+\end{tabular}
