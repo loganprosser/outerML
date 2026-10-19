@@ -1,0 +1,18 @@
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 --seeds 42
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 128 128 --seeds 42
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 256 128 --seeds 42
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 64 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --hidden 128 128 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --hidden 256 128 --seeds 42
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 --seeds 1337
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 128 128 --seeds 1337
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 256 128 --seeds 1337
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 64 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --hidden 128 128 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --hidden 256 128 --seeds 1337
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 --seeds 2024
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 128 128 --seeds 2024
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 256 128 --seeds 2024
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 64 64 64 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --hidden 128 128 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --hidden 256 128 --seeds 2024

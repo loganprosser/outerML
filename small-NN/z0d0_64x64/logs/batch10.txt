@@ -1,0 +1,30 @@
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 4 4 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 4 4 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 4 4 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 32 32 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 32 32 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 32 32 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 128 128 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 128 128 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 128 128 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 256 256 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 256 256 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 256 256 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 64 64 64 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 64 64 64 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_only --params d0 --hidden 64 64 64 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 4 4 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 4 4 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 4 4 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 32 32 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 32 32 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 32 32 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 128 128 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 128 128 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 128 128 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 256 256 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 256 256 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 256 256 --displace 2000 --seeds 2024
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 64 64 64 --displace 2000 --seeds 42
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 64 64 64 --displace 2000 --seeds 1337
+--target direct --loss nll --device cpu --inputs ff_hitfeat --params d0 --hidden 64 64 64 --displace 2000 --seeds 2024

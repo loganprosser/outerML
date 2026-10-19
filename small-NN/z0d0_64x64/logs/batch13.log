@@ -1,0 +1,19 @@
+nll_direct_8x8_hf_geom_d0_disp2000_seed42: d0 rmse 131 med 8.49 | 40s
+nll_direct_16x16_hf_geom_d0_disp2000_seed1337: d0 rmse 46.1 med 6.94 | 40s
+nll_direct_8x8_hf_geom_d0_disp2000_seed2024: d0 rmse 73.8 med 8.7 | 41s
+nll_direct_16x16_hf_geom_d0_disp2000_seed2024: d0 rmse 67.6 med 7.25 | 41s
+nll_direct_16x16_hf_geom_d0_disp2000_seed42: d0 rmse 63.5 med 7.35 | 41s
+nll_direct_8x8_hf_geom_d0_disp2000_seed1337: d0 rmse 123 med 9.8 | 41s
+nll_direct_32x32_hf_geom_d0_disp2000_seed42: d0 rmse 27.7 med 6.23 | 42s
+nll_direct_32x32_hf_geom_d0_disp2000_seed2024: d0 rmse 32.7 med 6.44 | 41s
+nll_direct_32x32_hf_geom_d0_disp2000_seed1337: d0 rmse 35.4 med 6.37 | 43s
+nll_direct_8x8_hf_all_d0_disp2000_seed42: d0 rmse 85.8 med 9.09 | 44s
+nll_direct_8x8_hf_all_d0_disp2000_seed2024: d0 rmse 91.1 med 11.9 | 44s
+nll_direct_16x16_hf_all_d0_disp2000_seed42: d0 rmse 50.9 med 7.31 | 44s
+nll_direct_8x8_hf_all_d0_disp2000_seed1337: d0 rmse 84.5 med 9.86 | 45s
+nll_direct_16x16_hf_all_d0_disp2000_seed1337: d0 rmse 68.5 med 7.96 | 45s
+nll_direct_16x16_hf_all_d0_disp2000_seed2024: d0 rmse 72.4 med 7.54 | 42s
+nll_direct_32x32_hf_all_d0_disp2000_seed42: d0 rmse 34.9 med 6.55 | 43s
+nll_direct_32x32_hf_all_d0_disp2000_seed1337: d0 rmse 24.9 med 6.33 | 43s
+nll_direct_32x32_hf_all_d0_disp2000_seed2024: d0 rmse 28 med 6.37 | 43s
+BATCH13_DONE

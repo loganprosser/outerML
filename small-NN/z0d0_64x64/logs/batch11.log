@@ -1,0 +1,13 @@
+nll_direct_8x8_ff_only_phi_disp2000_seed2024: phi rmse 8.79 med 1 | 44s
+nll_direct_8x8_ff_only_phi_disp2000_seed42: phi rmse 8.79 med 1.01 | 44s
+nll_direct_8x8_ff_only_phi_disp2000_seed1337: phi rmse 8.43 med 1 | 44s
+nll_direct_16x16_ff_only_phi_disp2000_seed42: phi rmse 7.22 med 0.976 | 44s
+nll_direct_16x16_ff_only_phi_disp2000_seed1337: phi rmse 7.55 med 0.981 | 45s
+nll_direct_16x16_ff_only_phi_disp2000_seed2024: phi rmse 6.88 med 0.974 | 46s
+nll_direct_8x8_ff_hitfeat_phi_disp2000_seed42: phi rmse 7.78 med 1.03 | 46s
+nll_direct_8x8_ff_hitfeat_phi_disp2000_seed2024: phi rmse 8.15 med 0.98 | 46s
+nll_direct_8x8_ff_hitfeat_phi_disp2000_seed1337: phi rmse 7.96 med 0.978 | 46s
+nll_direct_16x16_ff_hitfeat_phi_disp2000_seed42: phi rmse 7.22 med 0.938 | 46s
+nll_direct_16x16_ff_hitfeat_phi_disp2000_seed2024: phi rmse 6.86 med 0.967 | 36s
+nll_direct_16x16_ff_hitfeat_phi_disp2000_seed1337: phi rmse 7.4 med 0.951 | 36s
+BATCH11_DONE

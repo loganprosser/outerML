@@ -1,0 +1,3 @@
+--target direct --loss nll --device cpu --band barrel
+--target direct --loss nll --device cpu --band transition
+--target direct --loss nll --device cpu --band endcap

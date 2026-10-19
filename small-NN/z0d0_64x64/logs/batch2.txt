@@ -1,0 +1,11 @@
+--target direct --loss nll --device cpu --inputs ff_only --hidden 32 32
+--target direct --loss nll --device cpu --inputs ff_only --hidden 16 16
+--target direct --loss nll --device cpu --inputs ff_only --hidden 8 8
+--target direct --loss nll --device cpu --inputs ff_only --hidden 32
+--target direct --loss nll --device cpu --inputs ff_only --hidden 16
+--target direct --loss nll --device cpu --inputs ff_only --hidden 8
+--target direct --loss nll --device cpu --inputs ff_only --hidden 32 32 --frame nonant
+--target direct --loss nll --device cpu --inputs ff_only --hidden 16 16 --frame nonant
+--target direct --loss nll --device cpu --inputs ff_no_phi --hidden 32 32
+--target direct --loss nll --device cpu --inputs ff_c_d0_z0 --hidden 32 32
+--target direct --loss nll --device cpu --inputs ff_d0_z0 --hidden 32 32

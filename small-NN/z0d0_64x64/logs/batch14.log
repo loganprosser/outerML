@@ -1,0 +1,10 @@
+nll_direct_8x8_hf_clean_d0_disp2000_seed2024: d0 rmse 94.5 med 14.4 | 42s
+nll_direct_16x16_hf_clean_d0_disp2000_seed42: d0 rmse 92 med 13.7 | 42s
+nll_direct_16x16_hf_clean_d0_disp2000_seed2024: d0 rmse 93 med 14 | 42s
+nll_direct_8x8_hf_clean_d0_disp2000_seed42: d0 rmse 117 med 14.2 | 42s
+nll_direct_16x16_hf_clean_d0_disp2000_seed1337: d0 rmse 89.8 med 14 | 42s
+nll_direct_8x8_hf_clean_d0_disp2000_seed1337: d0 rmse 96.1 med 14.1 | 43s
+nll_direct_32x32_hf_clean_d0_disp2000_seed42: d0 rmse 92.4 med 13.5 | 43s
+nll_direct_32x32_hf_clean_d0_disp2000_seed2024: d0 rmse 91.2 med 13.8 | 38s
+nll_direct_32x32_hf_clean_d0_disp2000_seed1337: d0 rmse 87.7 med 13.6 | 38s
+BATCH14_DONE

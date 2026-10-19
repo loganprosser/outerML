@@ -1,0 +1,3 @@
+nll_resid_64x64_seed42: d0 rmse 20.30 med 5.44 r 0.074 | z0 rmse 1381 med 45.5 | 182s
+nll_resid_64x64_seed1337: d0 rmse 29.41 med 5.46 r 0.049 | z0 rmse 1702 med 44.5 | 180s
+nll_resid_64x64_seed2024: d0 rmse 90.62 med 5.37 r 0.021 | z0 rmse 934 med 45.3 | 673s

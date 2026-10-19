@@ -1,0 +1,9 @@
+nll_direct_64x64_endcap_seed42: d0 rmse 9.42 med 6.49 r 0.038 | z0 rmse 1589 med 376.4 | 9s
+nll_direct_64x64_endcap_seed1337: d0 rmse 9.40 med 6.50 r 0.048 | z0 rmse 1583 med 380.8 | 9s
+nll_direct_64x64_endcap_seed2024: d0 rmse 9.44 med 6.44 r 0.017 | z0 rmse 1532 med 389.0 | 8s
+nll_direct_64x64_barrel_seed42: d0 rmse 7.62 med 4.87 r 0.503 | z0 rmse 107 med 14.4 | 30s
+nll_direct_64x64_transition_seed42: d0 rmse 8.79 med 5.65 r 0.224 | z0 rmse 528 med 80.5 | 40s
+nll_direct_64x64_barrel_seed1337: d0 rmse 7.65 med 4.83 r 0.500 | z0 rmse 109 med 14.5 | 27s
+nll_direct_64x64_transition_seed1337: d0 rmse 8.82 med 5.65 r 0.216 | z0 rmse 523 med 81.3 | 38s
+nll_direct_64x64_barrel_seed2024: d0 rmse 7.57 med 4.88 r 0.512 | z0 rmse 107 med 14.7 | 27s
+nll_direct_64x64_transition_seed2024: d0 rmse 8.84 med 5.67 r 0.216 | z0 rmse 525 med 80.4 | 36s

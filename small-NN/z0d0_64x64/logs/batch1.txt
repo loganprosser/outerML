@@ -1,0 +1,23 @@
+--target direct --loss nll --device cpu --hidden 8 8
+--target direct --loss nll --device cpu --hidden 16 16
+--target direct --loss nll --device cpu --hidden 32 16
+--target direct --loss nll --device cpu --hidden 32 32
+--target direct --loss nll --device cpu --hidden 48 48
+--target direct --loss nll --device cpu --hidden 64
+--target direct --loss nll --device cpu --hidden 128 64
+--target direct --loss nll --device cpu --inputs no_r
+--target direct --loss nll --device cpu --inputs no_mask
+--target direct --loss nll --device cpu --inputs no_ff_c_eta
+--target direct --loss nll --device cpu --inputs hits_only
+--target direct --loss nll --device cpu --inputs ff_only
+--target direct --loss nll --device cpu --inputs inner3_ff
+--target direct --loss nll --device cpu --inputs outer3_ff
+--target direct --loss nll --device cpu --inputs lean
+--target direct --loss nll --device cpu --inputs lean --hidden 32 32
+--target direct --loss nll --device cpu --inputs lean --hidden 16 16
+--target direct --loss nll --device cpu --frame nonant
+--target direct --loss nll --device cpu --frame global
+--target direct --loss nll --device cpu --frame nonant --hidden 32 32
+--target direct --loss nll --device cpu --band barrel
+--target direct --loss nll --device cpu --band transition
+--target direct --loss nll --device cpu --band endcap

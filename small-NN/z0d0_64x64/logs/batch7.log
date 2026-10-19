@@ -1,0 +1,9 @@
+nll_ff_d0_64x64_hits_only_d0_seed42: d0 rmse 165 med 14.2 | 59s
+nll_ff_d0_256x128_hits_only_d0_seed42: d0 rmse 208 med 14.3 | 104s
+nll_direct_64x64_hits_only_d0_seed42: d0 rmse 9.26 med 6.08 | 62s
+nll_direct_256x128_hits_only_d0_seed42: d0 rmse 9.55 med 6.3 | 112s
+nll_ff_d0_512x512x256_hits_only_d0_seed42: d0 rmse 159 med 15.9 | 321s
+nll_direct_512x512x256_hits_only_d0_seed42: d0 rmse 10.2 med 6.69 | 380s
+nll_ff_d0_1024x1024x512_hits_only_d0_seed42: d0 rmse 158 med 15.5 | 679s
+nll_direct_1024x1024x512_hits_only_d0_seed42: d0 rmse 9.67 med 6.34 | 1257s
+BATCH7_DONE

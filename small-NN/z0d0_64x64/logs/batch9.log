@@ -1,0 +1,19 @@
+nll_direct_8x8_ff_only_d0_disp2000_seed42: d0 rmse 112 med 16.9 | 45s
+nll_direct_16x16_ff_hitfeat_d0_disp2000_seed42: d0 rmse 96 med 14.3 | 46s
+nll_direct_8x8_ff_only_d0_disp2000_seed1337: d0 rmse 120 med 18.3 | 46s
+nll_direct_8x8_ff_hitfeat_d0_disp2000_seed42: d0 rmse 101 med 14.8 | 46s
+nll_direct_16x16_ff_only_d0_disp2000_seed42: d0 rmse 99.2 med 15.8 | 46s
+nll_direct_64x64_ff_only_d0_disp2000_seed42: d0 rmse 94.4 med 15.6 | 49s
+nll_direct_64x64_ff_hitfeat_d0_disp2000_seed42: d0 rmse 91.5 med 13.6 | 50s
+nll_direct_8x8_ff_hitfeat_d0_disp2000_seed1337: d0 rmse 108 med 15.1 | 38s
+nll_direct_16x16_ff_only_d0_disp2000_seed1337: d0 rmse 99.2 med 15.8 | 38s
+nll_direct_16x16_ff_hitfeat_d0_disp2000_seed1337: d0 rmse 95.3 med 14.1 | 38s
+nll_direct_8x8_ff_only_d0_disp2000_seed2024: d0 rmse 111 med 19.5 | 37s
+nll_direct_64x64_ff_only_d0_disp2000_seed1337: d0 rmse 96.8 med 15.7 | 41s
+nll_direct_16x16_ff_only_d0_disp2000_seed2024: d0 rmse 102 med 15.6 | 38s
+nll_direct_64x64_ff_hitfeat_d0_disp2000_seed1337: d0 rmse 93.9 med 13.6 | 42s
+nll_direct_8x8_ff_hitfeat_d0_disp2000_seed2024: d0 rmse 113 med 15 | 38s
+nll_direct_16x16_ff_hitfeat_d0_disp2000_seed2024: d0 rmse 96.5 med 14.4 | 38s
+nll_direct_64x64_ff_only_d0_disp2000_seed2024: d0 rmse 95.1 med 15.5 | 41s
+nll_direct_64x64_ff_hitfeat_d0_disp2000_seed2024: d0 rmse 98.1 med 13.9 | 42s
+BATCH9_DONE

@@ -1,0 +1,19 @@
+nll_direct_128x128_ff_only_seed42: d0 rmse 8.32 med 5.31 r 0.365 | z0 rmse 597 med 45.0 | 65s
+nll_direct_128x128_ff_only_seed1337: d0 rmse 8.33 med 5.35 r 0.364 | z0 rmse 638 med 44.9 | 66s
+nll_direct_256x128_ff_only_seed42: d0 rmse 8.34 med 5.31 r 0.360 | z0 rmse 607 med 45.4 | 76s
+nll_direct_64x64_ff_only_split_seed42: d0 rmse 8.32 med 5.31 r 0.366 | z0 rmse 592 med 45.2 | 92s
+nll_direct_64x64_ff_only_split_seed1337: d0 rmse 8.31 med 5.30 r 0.368 | z0 rmse 592 med 45.1 | 93s
+nll_direct_64x64x64_ff_only_split_seed42: d0 rmse 8.46 med 5.39 r 0.337 | z0 rmse 596 med 45.3 | 104s
+nll_direct_128x128_ff_only_split_seed42: d0 rmse 8.36 med 5.29 r 0.358 | z0 rmse 605 med 45.0 | 113s
+nll_direct_128x128_ff_only_split_seed1337: d0 rmse 8.38 med 5.38 r 0.354 | z0 rmse 665 med 45.4 | 114s
+nll_direct_64x64x64_ff_only_split_seed1337: d0 rmse 8.41 med 5.33 r 0.348 | z0 rmse 670 med 45.8 | 115s
+nll_direct_256x128_ff_only_split_seed1337: d0 rmse 8.36 med 5.34 r 0.359 | z0 rmse 591 med 45.3 | 133s
+nll_direct_256x128_ff_only_split_seed42: d0 rmse 8.39 med 5.35 r 0.352 | z0 rmse 593 med 46.4 | 134s
+nll_direct_256x128_ff_only_seed1337: d0 rmse 8.32 med 5.31 r 0.366 | z0 rmse 584 med 45.3 | 73s
+nll_direct_64x64_ff_only_split_seed2024: d0 rmse 8.32 med 5.33 r 0.366 | z0 rmse 610 med 45.9 | 88s
+nll_direct_128x128_ff_only_seed2024: d0 rmse 8.32 med 5.35 r 0.365 | z0 rmse 602 med 45.7 | 59s
+nll_direct_256x128_ff_only_seed2024: d0 rmse 8.32 med 5.31 r 0.364 | z0 rmse 603 med 45.5 | 65s
+nll_direct_128x128_ff_only_split_seed2024: d0 rmse 8.34 med 5.33 r 0.361 | z0 rmse 596 med 45.0 | 103s
+nll_direct_64x64x64_ff_only_split_seed2024: d0 rmse 8.40 med 5.39 r 0.350 | z0 rmse 597 med 45.2 | 101s
+nll_direct_256x128_ff_only_split_seed2024: d0 rmse 8.39 med 5.32 r 0.353 | z0 rmse 607 med 45.8 | 115s
+NN_DONE

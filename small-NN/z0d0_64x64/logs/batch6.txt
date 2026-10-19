@@ -1,0 +1,3 @@
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 8 8 --params c eta phi d0 z0 --seeds 42
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 8 8 --params c eta phi d0 z0 --seeds 1337
+--target direct --loss nll --device cpu --split --inputs ff_only --hidden 8 8 --params c eta phi d0 z0 --seeds 2024

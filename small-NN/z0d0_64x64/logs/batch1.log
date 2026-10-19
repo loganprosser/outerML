@@ -1,0 +1,169 @@
+nll_direct_64_seed42: d0 rmse 8.44 med 5.40 r 0.332 | z0 rmse 605 med 45.1 | 58s
+nll_direct_8x8_seed42: d0 rmse 8.93 med 5.84 r 0.004 | z0 rmse 646 med 44.7 | 65s
+nll_direct_16x16_seed42: d0 rmse 8.93 med 5.87 r 0.023 | z0 rmse 1037 med 44.7 | 67s
+nll_direct_32x16_seed42: d0 rmse 8.55 med 5.54 r 0.290 | z0 rmse 600 med 44.7 | 68s
+nll_direct_64x64_ff_only_seed42: d0 rmse 8.31 med 5.32 r 0.366 | z0 rmse 592 med 45.2 | 68s
+nll_direct_64x64_no_r_seed42: d0 rmse 8.53 med 5.35 r 0.318 | z0 rmse 607 med 45.3 | 71s
+nll_direct_64x64_no_mask_seed42: d0 rmse 8.38 med 5.39 r 0.352 | z0 rmse 650 med 45.3 | 71s
+nll_direct_64x64_hits_only_seed42: d0 rmse 8.96 med 5.87 r 0.005 | z0 rmse 619 med 45.3 | 71s
+nll_direct_64x64_no_ff_c_eta_seed42: d0 rmse 8.36 med 5.35 r 0.356 | z0 rmse 611 med 45.0 | 72s
+nll_direct_32x32_seed42: d0 rmse 8.39 med 5.35 r 0.345 | z0 rmse 610 med 44.6 | 72s
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py:129: RuntimeWarning: overflow encountered in multiply
+  sigma_um = (torch.exp(0.5 * logvar) * y_std).numpy() * 1e4
+nll_direct_128x64_seed42: d0 rmse 9.37 med 5.40 r 0.221 | z0 rmse 1901 med 46.5 | 77s
+nll_direct_48x48_seed42: d0 rmse 8.36 med 5.36 r 0.354 | z0 rmse 616 med 45.3 | 80s
+/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py:129: RuntimeWarning: overflow encountered in multiply
+  sigma_um = (torch.exp(0.5 * logvar) * y_std).numpy() * 1e4
+nll_direct_64_seed1337: d0 rmse 8.49 med 5.49 r 0.311 | z0 rmse 656 med 44.8 | 56s
+nll_direct_8x8_seed1337: d0 rmse 8.93 med 5.85 r 0.001 | z0 rmse 616 med 44.6 | 63s
+nll_direct_16x16_seed1337: d0 rmse 8.93 med 5.85 r 0.018 | z0 rmse 601 med 44.6 | 64s
+nll_direct_64x64_ff_only_seed1337: d0 rmse 8.33 med 5.39 r 0.361 | z0 rmse 603 med 45.2 | 64s
+nll_direct_32x16_seed1337: d0 rmse 8.92 med 5.85 r 0.049 | z0 rmse 606 med 44.8 | 64s
+nll_direct_64x64_no_r_seed1337: d0 rmse 8.38 med 5.36 r 0.350 | z0 rmse 1040 med 45.0 | 65s
+nll_direct_64x64_hits_only_seed1337: d0 rmse 9.00 med 5.87 r 0.002 | z0 rmse 845 med 45.9 | 66s
+nll_direct_64x64_no_mask_seed1337: d0 rmse 8.40 med 5.33 r 0.346 | z0 rmse 648 med 46.2 | 66s
+nll_direct_64x64_no_ff_c_eta_seed1337: d0 rmse 8.37 med 5.36 r 0.351 | z0 rmse 885 med 45.3 | 66s
+nll_direct_32x32_seed1337: d0 rmse 8.63 med 5.63 r 0.259 | z0 rmse 607 med 44.8 | 66s
+nll_direct_128x64_seed1337: d0 rmse 8.41 med 5.37 r 0.346 | z0 rmse 1337 med 46.2 | 69s
+nll_direct_48x48_seed1337: d0 rmse 8.36 med 5.37 r 0.354 | z0 rmse 785 med 45.6 | 69s
+nll_direct_64_seed2024: d0 rmse 8.44 med 5.45 r 0.328 | z0 rmse 639 med 45.0 | 49s
+nll_direct_8x8_seed2024: d0 rmse 8.93 med 5.85 r 0.006 | z0 rmse 672 med 44.7 | 55s
+nll_direct_16x16_seed2024: d0 rmse 8.92 med 5.87 r 0.041 | z0 rmse 629 med 45.3 | 57s
+nll_direct_64x64_ff_only_seed2024: d0 rmse 8.33 med 5.33 r 0.363 | z0 rmse 591 med 44.9 | 57s
+nll_direct_32x16_seed2024: d0 rmse 8.89 med 5.83 r 0.096 | z0 rmse 624 med 44.8 | 57s
+nll_direct_64x64_no_r_seed2024: d0 rmse 8.64 med 5.37 r 0.304 | z0 rmse 2752 med 46.1 | 59s
+nll_direct_64x64_no_mask_seed2024: d0 rmse 8.35 med 5.33 r 0.359 | z0 rmse 621 med 46.2 | 59s
+nll_direct_64x64_hits_only_seed2024: d0 rmse 8.94 med 5.84 r 0.005 | z0 rmse 700 med 45.2 | 59s
+nll_direct_64x64_no_ff_c_eta_seed2024: d0 rmse 8.40 med 5.40 r 0.348 | z0 rmse 637 med 46.8 | 60s
+nll_direct_32x32_seed2024: d0 rmse 8.93 med 5.87 r 0.024 | z0 rmse 609 med 44.4 | 61s
+nll_direct_128x64_seed2024: d0 rmse 8.40 med 5.37 r 0.348 | z0 rmse 616 med 46.3 | 64s
+nll_direct_48x48_seed2024: d0 rmse 8.39 med 5.39 r 0.345 | z0 rmse 885 med 45.0 | 66s
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 195, in <module>
+    main()
+    ~~~~^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 178, in main
+    metrics, pred, sigma = evaluate(model, bundle, arrays, val_pool, args.loss)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 144, in evaluate
+    row[f"{nm}_p99"] = float(np.percentile(np.abs(e), 99))
+                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4246, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4510, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3880, in _ureduce
+    r = func(a, **kwargs)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4669, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4793, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 195, in <module>
+    main()
+    ~~~~^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 178, in main
+    metrics, pred, sigma = evaluate(model, bundle, arrays, val_pool, args.loss)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 144, in evaluate
+    row[f"{nm}_p99"] = float(np.percentile(np.abs(e), 99))
+                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4246, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4510, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3880, in _ureduce
+    r = func(a, **kwargs)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4669, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4793, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+nll_direct_64x64_inner3_ff_seed42: d0 rmse 8.36 med 5.33 r 0.357 | z0 rmse 606 med 45.5 | 58s
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 195, in <module>
+    main()
+    ~~~~^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 178, in main
+    metrics, pred, sigma = evaluate(model, bundle, arrays, val_pool, args.loss)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/outerML/small-NN/z0d0_64x64/train.py", line 144, in evaluate
+    row[f"{nm}_p99"] = float(np.percentile(np.abs(e), 99))
+                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4246, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4510, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3880, in _ureduce
+    r = func(a, **kwargs)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4669, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/Users/logan/Documents/dev/classe/trackDL/SimToRecoDL/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4793, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+nll_direct_64x64_outer3_ff_seed42: d0 rmse 8.34 med 5.35 r 0.359 | z0 rmse 602 med 45.2 | 55s
+nll_direct_16x16_lean_seed42: d0 rmse 8.93 med 5.86 r 0.019 | z0 rmse 618 med 45.0 | 52s
+nll_direct_64x64_lean_seed42: d0 rmse 8.36 med 5.35 r 0.356 | z0 rmse 615 med 46.0 | 54s
+nll_direct_32x32_lean_seed42: d0 rmse 8.37 med 5.35 r 0.350 | z0 rmse 622 med 44.7 | 55s
+nll_direct_64x64_nonant_seed42: d0 rmse 8.41 med 5.39 r 0.340 | z0 rmse 625 med 46.4 | 55s
+nll_direct_64x64_global_seed42: d0 rmse 8.46 med 5.32 r 0.336 | z0 rmse 861 med 45.9 | 55s
+nll_direct_32x32_nonant_seed42: d0 rmse 8.36 med 5.37 r 0.355 | z0 rmse 606 med 44.7 | 55s
+nll_direct_64x64_inner3_ff_seed1337: d0 rmse 8.35 med 5.35 r 0.358 | z0 rmse 799 med 45.8 | 48s
+nll_direct_16x16_lean_seed1337: d0 rmse 8.93 med 5.86 r 0.004 | z0 rmse 601 med 44.6 | 46s
+nll_direct_64x64_outer3_ff_seed1337: d0 rmse 8.34 med 5.31 r 0.360 | z0 rmse 607 med 45.1 | 49s
+nll_direct_64x64_lean_seed1337: d0 rmse 8.37 med 5.33 r 0.353 | z0 rmse 596 med 45.4 | 49s
+nll_direct_32x32_lean_seed1337: d0 rmse 8.38 med 5.38 r 0.349 | z0 rmse 602 med 45.4 | 50s
+nll_direct_64x64_nonant_seed1337: d0 rmse 8.42 med 5.39 r 0.341 | z0 rmse 615 med 45.3 | 53s
+nll_direct_64x64_global_seed1337: d0 rmse 8.44 med 5.54 r 0.327 | z0 rmse 1401 med 46.0 | 53s
+nll_direct_32x32_nonant_seed1337: d0 rmse 8.36 med 5.36 r 0.354 | z0 rmse 610 med 44.9 | 53s
+nll_direct_64x64_inner3_ff_seed2024: d0 rmse 8.41 med 5.33 r 0.345 | z0 rmse 861 med 45.6 | 54s
+nll_direct_16x16_lean_seed2024: d0 rmse 8.93 med 5.86 r 0.017 | z0 rmse 608 med 45.1 | 52s
+nll_direct_64x64_outer3_ff_seed2024: d0 rmse 8.35 med 5.36 r 0.358 | z0 rmse 597 med 44.9 | 55s
+nll_direct_64x64_lean_seed2024: d0 rmse 8.38 med 5.34 r 0.351 | z0 rmse 606 med 45.4 | 55s
+nll_direct_32x32_lean_seed2024: d0 rmse 8.80 med 5.76 r 0.170 | z0 rmse 620 med 44.4 | 55s
+nll_direct_64x64_nonant_seed2024: d0 rmse 8.36 med 5.38 r 0.356 | z0 rmse 883 med 46.2 | 55s
+nll_direct_64x64_global_seed2024: d0 rmse 8.36 med 5.32 r 0.358 | z0 rmse 739 med 46.0 | 55s
+nll_direct_32x32_nonant_seed2024: d0 rmse 8.39 med 5.37 r 0.345 | z0 rmse 630 med 44.9 | 55s

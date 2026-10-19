@@ -1,0 +1,3 @@
+nll_direct_8x8_ff_only_split_c-eta-phi-d0-z0_seed2024: c rmse 22.5 med 1.41 | eta rmse 8.15 med 1.12 | phi rmse 4.17 med 0.637 | d0 rmse 8.35 med 5.35 | z0 rmse 600 med 44.6 | 118s
+nll_direct_8x8_ff_only_split_c-eta-phi-d0-z0_seed42: c rmse 22.8 med 1.45 | eta rmse 8.17 med 1.12 | phi rmse 4.12 med 0.637 | d0 rmse 8.32 med 5.32 | z0 rmse 605 med 44.7 | 118s
+nll_direct_8x8_ff_only_split_c-eta-phi-d0-z0_seed1337: c rmse 21.2 med 1.41 | eta rmse 8.1 med 1.12 | phi rmse 4.3 med 0.676 | d0 rmse 8.35 med 5.4 | z0 rmse 599 med 44.3 | 118s

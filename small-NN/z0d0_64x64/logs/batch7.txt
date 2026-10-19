@@ -1,0 +1,8 @@
+--target ff_d0 --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 64 64 --seeds 42
+--target ff_d0 --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 256 128 --seeds 42
+--target ff_d0 --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 512 512 256 --seeds 42
+--target ff_d0 --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 1024 1024 512 --seeds 42
+--target direct --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 64 64 --seeds 42
+--target direct --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 256 128 --seeds 42
+--target direct --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 512 512 256 --seeds 42
+--target direct --loss nll --device cpu --threads 4 --inputs hits_only --params d0 --hidden 1024 1024 512 --seeds 42
