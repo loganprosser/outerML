@@ -1,0 +1,307 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{$d_0$ and $z_0$ on a sliver of one VU13P}\\[2pt]
+\large Inputs, network size, $\phi$ frame, and BDTs, for the CMS L1 track trigger on Apollo}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (updated: Sec.\,3c--3d supersede the prompt-trained recommendation)
+\begin{itemize}
+\item \textbf{Prompt-trained nets mostly exploit ``$d_0\approx0$'', for $d_0$ \emph{and} $\phi$} (Sec.\,3b, 3d). True $d_0$ is 9\um\ wide, FastFit's error 51\um, so the
+  $d_0$ net shrinks to 0 (slope 0.14). $d_0$ and $\phi$ errors are $-0.9$ correlated, so the old 2--3$\times$ $\phi$ gain is the same prior:
+  on displaced tracks the prompt-trained $\phi$ net is 6.5\,mrad vs.\ FastFit's 0.30.
+\item \textbf{Fix: train on a flat $d_0$ prior} ($\pm$2\,mm synthetic shift, Sec.\,3c). The nets then measure (slope 0.99) and still beat FastFit:
+  $d_0$ core 51$\to$28\um\ (barrel 16.3$\to$12.1) with a $32\times32$ on FastFit + hit features, $\sigma$ calibrated on displaced tracks (66\% / 94\% inside $\pm1\sigma/\pm2\sigma$);
+  $\phi$ 0.30$\to$0.19\,mrad with a $16\times16$.
+\item \textbf{Raw hits: no; hits through FastFit-style algebra: yes.} No hits-only MLP (6k--1.6M parameters) learns the circle fit (Sec.\,2).
+  13 hit features (residuals to FastFit's circle, 3 triplet sub-fits, hit count) give 10--15\% on top of FastFit.
+\item \textbf{More inputs} (Sec.\,3e): kernel maps, fit quality, leave-one-out, Taubin add $\leq$1\um\ at $32\times32$; kernel maps let an $8\times8$ match a $16\times16$. Hit radii leak the synthetic shift.
+\item \textbf{Size and bits} (Sec.\,3d): $d_0$ improves up to $32\times32$, flat to $64\times64$, slightly worse beyond. $\geq$16 bits = float, 14 bits +5--10\%, $\leq$12 bits breaks.
+\item \textbf{Recommended:} $d_0$ $32\times32$ (339 DSP) + $\phi$ $16\times16$ (118 DSP), both on FastFit + hit features and trained flat;
+  $z_0$ = FastFit $-$ 196\um; $p_T$ = $\eta$-indexed bias table (untested); $\eta$ as is. $\approx$460 DSP (4\% of a VU13P) plus the hit features (not costed).
+\item \textbf{Correction (Sec.\,5): the $z_0$ ``gain'' is a constant offset} ($+196$\um\ at every $\eta$, 4 samples). One adder, not a net; the $z_0$ spread is unchanged by every model.
+\item \textbf{Sec.\,1--2 are prompt-trained} (8.3\um\ $d_0$ floor, BDT ties at 0 DSP, 5 inputs = 35, shared vs.\ separate nets): they measure how well each model uses the 9\um\ prior, not resolution.
+\item \textbf{The nonant-local $\phi$ frame the boards already use is fine} (no per-track rotation needed).
+\end{itemize}
+\end{minipage}}
+
+\section*{Setup (unchanged from the 64$\times$64 study)}
+60{,}634 single-muon tracks with $\ge3$ outer-tracker truth hits, $|\eta|<2.8$; fixed 80/20 split (12{,}126 test tracks); 3 training seeds per model.
+Targets: true $d_0$ directly, and the FastFit $z_0$ correction. Uncertainty-aware loss (Gaussian NLL), so each net also gives a $\sigma$;
+the 1\% of tracks with the largest $z_0$ $\sigma$ fall back to FastFit $z_0$.
+All NN numbers are \textbf{fixed point} (inputs \texttt{ap\_fixed<18,10>}, weights \texttt{<18,4>}, activations \texttt{<20,10>}); BDTs are trained and run on the same 18-bit inputs.
+
+\textbf{Cost model.} One DSP48E2 does one multiply-add ($a+b\cdot c$) per clock. At 240\,MHz with TMUX\,18 a board has 108 clocks per event and
+$\approx$22 tracks per nonant, so DSPs $=\lceil\text{multiplies per track}\times22/108\rceil$. BDTs use no DSPs; their LUT counts are a rough
+estimate ($\pm2\times$), not synthesis. VU13P: 12{,}288 DSPs, 1.73M LUTs. We assume the NN gets $\lesssim$2k DSPs of the 50\% left for track finding.
+
+\section*{1. Cost vs.\ accuracy}
+\includegraphics[width=\linewidth]{plots/cost_vs_accuracy.pdf}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & FPGA cost & $d_0$ RMSE [\um] & $d_0$ $r$ & $z_0$ median [\um] & $z_0$ RMSE [\um] \\
+\midrule
+Predict $d_0=0$ / FastFit $z_0$ & -- & 8.93 & 0 & 201.7 & 630 \\
+\midrule
+\csname @@input\endcsname tables/main.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Mean of 3 seeds. NN $z_0$ RMSE is with the 1\% $\sigma$ fallback. $^\dagger$BDT has no $\sigma$, so no fallback.}
+\end{center}
+
+\begin{itemize}
+\item $z_0$: every model gets a median of 44--49\um\ vs.\ FastFit's 202\um, but FastFit minus a constant 196\um\ already gets 44.3\um\ (Sec.\,5).
+\item $d_0$ is the hard output and sets the size. Below the knee, shared nets fail (blue/red points at 8.9\um); split nets do not (purple).
+\item Every NN and BDT point sits far left of the $\approx$2k-DSP budget line. Size is no longer the problem.
+\end{itemize}
+
+\section*{1b. Does spending more of the chip help? (FastFit inputs only)}
+\includegraphics[width=\linewidth]{plots/scaling_ff.pdf}
+
+Same 5 FastFit inputs, both model types grown well past the $\approx$2k-DSP budget and up to (and beyond) a whole VU13P.
+\begin{itemize}
+\item \textbf{No.} $d_0$ is flat at 8.30--8.35\um\ from $\sim$0.4\% of the chip upward. Two $64\times64$ nets (1{,}852 DSP, 15\%): 8.32\um;
+  one $256\times128$ (7{,}040 DSP, 57\%): 8.33\um; 1{,}600 trees of depth 4 ($\approx$22\% of LUTs): 8.31\um.
+\item \textbf{Very large models get slightly worse} (probably overfitting the 48k training tracks; not checked): two $256\times128$ nets (114\% of the DSPs) 8.38\um,
+  a 3-layer $64\times64\times64$ pair 8.43\um, 1{,}600 depth-8 trees 8.40\um.
+\item $z_0$ median stays at 44--49\um\ at every size (all of it is the constant-offset fix, Sec.\,5).
+\item The limit is the information in the 5 FastFit numbers (and this sample), not model size. Extra chip area is better spent elsewhere.
+\end{itemize}
+
+\section*{2. What inputs matter}
+\includegraphics[width=\linewidth]{plots/importance.pdf}
+
+Permutation importance: scramble one input across tracks and measure how much worse the answer gets (scaled to the largest bar).
+\begin{itemize}
+\item \textbf{$d_0$ comes from FastFit's $d_0$ and $\phi$.} The 35-input NN also leans on hit 2, but the 5-input nets are just as good,
+  so that is the same information seen twice (correlated inputs share the credit).
+\item \textbf{$z_0$:} the models that see hits read the middle and outer hits' $z$; again, dropping all hits costs nothing.
+\item \textbf{Inner vs.\ outer hits:} neither half adds anything beyond FastFit (next figure: hits 1--3 + FastFit and hits 4--6 + FastFit both match ``all 35'').
+\end{itemize}
+
+\includegraphics[width=\linewidth]{plots/variants.pdf}
+
+\begin{itemize}
+\item \textbf{Dropping $\eta$ and $p_T$:} as \emph{outputs}, already done (only $d_0,z_0$ are predicted). As \emph{inputs}, $\eta$ can go; $c$ (i.e.\ $p_T$) should stay
+  ($d_0,z_0$ alone: 8.63\um\ vs.\ 8.40\um\ with $c$ added).
+\item \textbf{$\phi$ frame:} the CMS track word stores $\phi$ relative to the sector centre (CMSSW \texttt{TTTrack\_TrackWord::localPhi}), and each board sees its nonant
+  in that local frame. Training in that frame matches the per-track rotation we used before; the fully global frame is slightly worse.
+  So the NN can run in the nonant frame for free, with no per-track rotation.
+\item \textbf{$\eta$ slicing:} three band-specific nets are no better than one, and cost 3$\times$.
+\end{itemize}
+
+\subsection*{Can a bigger hits-only net learn the circle fit itself? No, at any size tested}
+\includegraphics[width=\linewidth]{plots/hits_circle_fit.pdf}
+
+Hits-only MLPs (30 inputs, float, seed 42) from 6k to 1.6M parameters (64$\times$64 to 1024$\times$1024$\times$512).
+\begin{itemize}
+\item \textbf{Task 1, copy FastFit's $d_0$:} the copy is off by $\approx$30\um\ (barrel 12--13\um) at \emph{every} size; correlation with FastFit's $d_0$ only 0.36--0.51.
+  That copy error is as large as FastFit's own error vs.\ truth (51 / 16\um), so whatever the net learned carries no $d_0$ information (its correlation with true $d_0$: 0.04--0.08).
+\item \textbf{Task 2, true $d_0$:} correlation 0.00--0.02 at every size; RMSE 9.3--10.2\um, worse than predict-0 (8.9). Bigger only overfits.
+\item \textbf{Why:} $d_0$ is a micron-level quantity hidden in hit positions of 20--110\,cm (1 part in $10^6$).
+  FastFit gets it exactly with a linear solve and a square root; a ReLU MLP would have to approximate that algebra to $10^{-6}$ relative precision, and does not, even at 1.6M parameters.
+\item \textbf{So the hits are needed, but through FastFit} (exact algebra, $\sim$100--150 multiplies), then a tiny NN. Feeding raw hits to the NN as well adds nothing (Sec.\,2).
+  Hit-\emph{derived} features (triplet sub-fits, per-hit residuals) are the open option.
+\end{itemize}
+
+\section*{3. Where the resolution goes}
+\includegraphics[width=\linewidth]{plots/bands.pdf}
+
+\begin{itemize}
+\item $d_0$: real gain in the barrel (7.5 vs.\ 8.8\um), nothing in the endcap ($\approx$ predict 0). Endcap tracks often have only 3 hits.
+\item $z_0$: $\approx$16--19\um\ in the barrel, $\approx$355--360\um\ in the endcap. FastFit minus the constant offset: 13.8 and 351\um, i.e.\ no better from the NN.
+\end{itemize}
+
+\section*{3b. Is the NN just predicting $d_0=0$? Mostly, yes}
+\textbf{Predicted vs.\ true, every parameter} (top row FastFit, bottom row one $8\times8$ net per parameter; 12{,}126 test tracks, global frame, fixed point):
+
+\includegraphics[width=\linewidth]{plots/pred_vs_true.pdf}
+
+$p_T,\phi,\eta,z_0$ are real outputs (slope 1.00, $r\geq0.9998$; their errors are far smaller than the axis range). Only $d_0$ is squashed flat (slope 0.14):
+its true spread (9\um) is smaller than FastFit's error, so the loss is minimised by staying near 0. Zoom on $d_0$:
+
+\includegraphics[width=\linewidth]{plots/d0_scatter.pdf}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Tracks & Method & $r$ & slope & SD(pred)/SD(true) & RMSE [\um] & sign right \\
+\midrule
+\csname @@input\endcsname tables/d0_scatter.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Seed-42 $8\times8$ $d_0$ net, fixed point, 12{,}126 test tracks. slope = fitted d(pred)/d(true): 1 = follows the truth, 0 = a constant. sign right: 50\% = coin flip.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Overall the NN moves only 14\% as much as the true $d_0$} (slope 0.14) and its predictions are 2.7$\times$ narrower than the truth.
+  It explains 13\% of the true-$d_0$ variance. Not exactly zero, but close.
+\item \textbf{Barrel: some real information} (slope 0.28, $r=0.53$, 28\% of the variance, sign right 67\%).
+  \textbf{Endcap: effectively predict 0} (slope 0.02, $r=0.10$).
+\item This is the expected behaviour, not a bug: FastFit's $d_0$ error (14--19\um\ core in the barrel, $>$100\um\ forward) is larger than the 9\um\ true spread,
+  so the best guess is shrunk towards 0. More shrinkage where FastFit is worse.
+\item $z_0$ is not like this (bottom right): true $z_0$ spans $\pm$15\,cm and the NN follows it one to one (slope 1.000).
+\item Consequence: trained on prompt tracks, the $d_0$ output cannot flag a displaced track. Sec.\,3c fixes this.
+\end{itemize}
+
+\section*{3c. A real $d_0$ output: train on a flat $d_0$ prior}
+Every training track is copied with its hits translated rigidly in $x$--$y$ so its true $d_0$ moves by $\delta\sim U(-2,2)$\,mm
+(\texttt{small-NN/z0d0\_64x64/displace.py}). That is an exact helix with the track's real hit scatter kept; FastFit's $d_0$ moves by exactly $\delta$
+(checked against a refit, $<$0.1\um). With a flat prior, ``predict 0'' no longer pays, so the net has to \emph{measure} $d_0$.
+Hit features: per-hit residuals to FastFit's circle, $d_0$/$c$ of three 3-hit sub-fits, hit count (\texttt{hitfeat.py}).
+
+\includegraphics[width=\linewidth]{plots/displaced_scatter.pdf}
+
+\includegraphics[width=\linewidth]{plots/displaced_resolution.pdf}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Test tracks & Model & slope & $r$ & core width [\um] & barrel core [\um] \\
+\midrule
+\csname @@input\endcsname tables/displaced.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Mean of 3 seeds, fixed point, 12{,}126 test tracks. Displaced = same tracks shifted by a fresh $\delta$. On prompt tracks slope/$r$ are meaningless
+(error $\gg$ the 9\um\ true spread); the core width is the number that matters and it is the same on both, as it should be for a real measurement.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Real output:} slope 0.99, $r=0.997$ on displaced tracks (FastFit: 1.00, 0.989).
+\item \textbf{Better than FastFit:} core width 51$\to$31\um\ (16$\times$16, 5 FastFit inputs), 29\um\ with hit features; barrel 16.3, 14.7 and 12.8\um\ respectively.
+  Biggest gains forward ($|\eta|>1.5$, $\sim$2$\times$).
+\item \textbf{Here the hits help:} hit features give 10--15\% on top of FastFit. An 8$\times$8 with hit features matches a 16$\times$16 without; 8$\times$8 on FastFit alone is too small (barrel 19.8\um, worse than FastFit).
+\item \textbf{Cost:} 16$\times$16 $d_0$ net on 18 inputs $\approx$576 multiplies $\to$ $\approx$118 DSP; plus the features (6 residuals with a square root each, three 3-hit fits), not yet costed.
+\item \textbf{Honest number on prompt tracks:} $\approx$10\um\ core in the central barrel, rising to $\sim$100\um\ forward. The 7\um\ of the prompt-trained net (red) is the ``predict 0'' effect, not resolution.
+\item Caveats: synthetic displacement, $|\delta|\le$2\,mm, no extra material crossed; real displaced tracks also lose inner hits.
+\end{itemize}
+
+\section*{3d. Size, bits, and $\phi$ in measuring mode}
+Flat-prior $d_0$ nets from $4\times4$ to $256\times256$ (and $64\times64\times64$), 3 seeds each, on 5 FastFit inputs or FastFit + hit features; then post-training
+quantization of each one to ap\_fixed$\langle W,I\rangle$, one of inputs / weights / activations at a time and all together (\texttt{size\_quant.py}).
+
+\noindent\includegraphics[width=0.5\linewidth]{../deck/plots/size_scan.png}\includegraphics[width=0.5\linewidth]{../deck/plots/quant_scan.png}
+
+\begin{itemize}
+\item \textbf{Size:} with hit features, core 33.4 ($4\times4$) $\to$ 30.0 ($8\times8$) $\to$ 28.8 ($16\times16$) $\to$ 27.7 ($32\times32$) $\to$ 27.2\um\ ($64\times64$, 1{,}096 DSP); 128 and 256 wide are
+  slightly worse (same 750-epoch recipe, not retuned). On 5 FastFit inputs it flattens at $16\times16$ ($\approx$30.9\um). Barrel: 12.1\um\ at $32\times32$ vs.\ FastFit 16.3.
+\item \textbf{Bits:} $\geq$16 bits equals float for every size; the current 18/18/20 costs $\leq$0.3\um. 14 bits: +5--10\%. 12 bits: 1.5--3$\times$ worse, $\leq$10 bits unusable.
+  Activations are the most sensitive, bigger nets degrade earlier. Reason: $d_0$ spans $\pm$2\,mm and needs $\sim$1\um\ steps.
+\item \textbf{Fewer bits do not save DSPs here:} a DSP48E2 multiplies 27$\times$18 bits, so 16--18 bits is still one DSP per multiply; LUT multipliers only pay below $\sim$10 bits
+  (rule of thumb, not checked in Vivado). Quantization-aware training was not tried; it could buy a couple of bits but not the $\pm$2\,mm/1\um\ range.
+\item \textbf{$\phi$:} prompt-trained $8\times8$: 0.12\,mrad on prompt tracks but 6.5\,mrad on displaced ones (FastFit 0.30 on both). Flat-trained: $8\times8$ on FastFit 0.21\,mrad
+  (barrel 0.089, = FastFit), $16\times16$ + hit features 0.19\,mrad (barrel 0.076), the same on prompt and displaced tracks.
+\end{itemize}
+
+\section*{3e. More track information as inputs}
+On top of FastFit + hit features, one group at a time (\texttt{trackfeat.py}; 3 seeds, flat-trained, displaced test):
+kernel maps of FastFit ($|c|,c^2,\cot\theta,\cosh\eta,c\cosh\eta$, 7 Gaussian bumps in $|\eta|$), fit quality (rms/max circle and $z$ residuals) + per-hit $z$ residuals,
+leave-one-out FastFit $d_0$ per hit, Taubin $-$ Kasa circle fit. All are translation invariant, so the synthetic shift cannot leak into them (checked: unchanged to $<0.01$\um).
+
+\noindent\includegraphics[width=0.62\linewidth]{../deck/plots/features_scan.png}
+
+\begin{itemize}
+\item \textbf{No group adds real information at full size.} $32\times32$: 27.7\um\ (FastFit + hit features) $\to$ 26.7\um\ with everything, barrel unchanged at $\approx$12.3\um.
+  Each group alone moves it by $\leq$1\um, about the seed spread.
+\item \textbf{Kernel maps help small nets only:} $8\times8$ on FastFit 34.9 $\to$ 31.9\um; $8\times8$ on all features (97 DSP) $\approx$ $16\times16$ on FastFit + hit features (118 DSP).
+  A $32\times32$ learns them itself. The Taubin fit differs from Kasa by only 0.04\um\ (median) on truth hits.
+\item \textbf{Hit radii leak the synthetic shift.} They gave 27.7 $\to$ 10.4\um, but the net then predicts $\approx$0 on prompt tracks (slope 0.10, honest nets 0.6--0.75).
+  Shifted radii leave the barrel layers; unshifted radii + the circle fit give back the original $d_0$ (slope 0.30). \texttt{train.py} now refuses radii with \texttt{--displace},
+  and \texttt{features\_eval.py} asserts the prompt slope. Radii can only be judged on a real displaced sample.
+\item The barrel $\approx$12\um\ looks like the floor of what these inputs carry; nothing tried moves it.
+\end{itemize}
+
+\section*{4. Your notes, answered}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+\toprule
+Note & Answer \\
+\midrule
+FastFit + NN get $\sim$50\% of one VU13P & The recommended NN is 0.4\% of the DSPs. FastFit itself (circle fit; our rough guess is 100--150 multiplies plus a few divides and \texttt{atan2} per track) is now probably the larger cost, and is not yet ported. \\
+DSPs do $a+b\cdot c$ natively & That is the cost model above: one multiply-add per DSP per clock. \\
+Drop $\eta$ and $p_T$ & Outputs: done. Inputs: $\eta$ yes, $p_T$ (curvature) no. \\
+Inner vs.\ outer hit importance & Neither matters once FastFit has run (Sec.\,2). \\
+Smaller with fewer inputs & Yes: 5 inputs, two $8\times8$ nets, $\sim$27$\times$ fewer DSPs than $64\times64$. \\
+CLB combinational logic & The BDT runs entirely in CLB LUTs (no DSPs). A net this small could also be built from LUT multipliers if DSPs are scarce (not tested). \\
+240\,MHz or faster & Assumed 240\,MHz. A faster clock gives more clocks per event, so fewer DSPs. Estimated latency of a net this size is tens of ns, negligible against the $\sim$4\,$\mu$s budget. \\
+DSPs ``spaghettified'' & Can only be checked by place-and-route in Vivado (not done). Mitigation: the design is tiny; one VU13P die (SLR) has 3{,}072 DSPs, so the NN fits in a corner of one SLR. \\
+BDTs & Match the NN at every size; zero DSPs; $\approx$0.2--0.4\% of LUTs for 25--50 trees. \\
+9 local $\phi$ sectors vs.\ global & Track word $\phi$ is sector-local; nonant-local training works as well as anything (Sec.\,2). \\
+``Finish scattering too'' & \textbf{Not done; unclear to us.} Do you mean multiple scattering / hit smearing in the training data? \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{5. All five parameters, one $8\times8$ net each, vs.\ FastFit}
+Five independent $8\times8$ nets on the 5 FastFit inputs ($\approx$123 DSP), fixed point, 12{,}126 test tracks, 3 seeds (spread $<$3\%).
+Top row: per-bin SD (the slides' definition). Bottom row: core width $\sigma_{68}$ (half the 16--84\% spread; equals $\sigma$ for a Gaussian, ignores the few outlier tracks that dominate SD for $z_0$).
+Both are blind to a constant bias, which is where the $z_0$ and $p_T$ ``gains'' hide.
+
+\includegraphics[width=\linewidth]{plots/all_params_vs_eta.pdf}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccp{9.2cm}@{}}
+\toprule
+Parameter & FastFit core $\sigma_{68}$ & + NN core $\sigma_{68}$ & What the NN actually does \\
+\midrule
+$\phi$ & 0.30 mrad & 0.12 mrad & mostly the $d_0\approx0$ prior (6.5\,mrad on displaced tracks); flat-trained: 0.19\,mrad (Sec.\,3d) \\
+$d_0$ & 51\um & 8.0\um & \textbf{real} vs.\ FastFit, but predict-0 is 8.8\um: barrel 7.1 vs.\ 8.7, forward $\approx$ predict-0 \\
+$p_T$ & 1.9\% & 1.1\% & removes an $\eta$-dependent bias (0 to $+3.8$\%); per-bin width unchanged (barrel 0.66$\to$0.77\%) \\
+$z_0$ & 112\um & 113\um & removes a constant $+196$\um\ offset; width unchanged \\
+$\cot\theta$ & $5.7\times10^{-4}$ & $5.7\times10^{-4}$ & nothing \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Inclusive over all tracks; $p_T$ and $z_0$ inclusive widths include the bias spread across $\eta$. Per-bin numbers: \texttt{eta-vs-param/plot\_small\_nn\_vs\_eta.py}.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{FPGA consequence:} keep $d_0$ and $\phi$ nets, but flat-trained (Sec.\,3c--3d, $\approx$460 DSP); replace the $z_0$ net by one constant (below) and the $p_T$ net by a small $\eta$-indexed bias table (LUTs, 0 DSP; not yet tested); drop $\eta$.
+\item \textbf{The offset is probably a reference-point convention} (truth \texttt{pca\_dz} likely relative to the beamspot, FastFit to $z=0$), not verified.
+  It would be worth fixing inside FastFit itself.
+\item \textbf{vs.\ CERN tkLayout} (figure below): not a like-for-like benchmark. tkLayout includes hit resolution, pixels and material; we use truth outer-tracker hits only.
+  FastFit at 100\,GeV is already $\approx$10--15\um\ (tkLayout $\approx$40\um), and the NN lands on the 9\um\ predict-0 line, because prompt truth $d_0$ is that narrow.
+\end{itemize}
+\includegraphics[width=\linewidth]{plots/d0_fixed_pt_vs_cern.png}
+
+\subsection*{$z_0$: what to use}
+\textbf{Use FastFit $z_0$ minus a constant 195.5\um} (median FastFit offset on the training tracks): one adder, 0 DSP, no $z_0$ net.
+It matches the NN in every $\eta$ bin, and in the barrel it is slightly better (10 vs.\ 11\um\ median). No method narrows the core width.
+
+\includegraphics[width=\linewidth]{plots/z0_offset_vs_eta.pdf}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr|rrr|rrr@{}}
+\toprule
+& \multicolumn{3}{c|}{tracks} & \multicolumn{3}{c|}{median $|\delta z_0|$ [\um]} & \multicolumn{3}{c}{core $\sigma_{68}$ [\um]} \\
+True $|\eta|$ & all & 10\,GeV & 100\,GeV & FastFit & $-$const & NN & FastFit & $-$const & NN \\
+\midrule
+\csname @@input\endcsname tables/z0.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize 12{,}126 test tracks; 10/100\,GeV = true $p_T$ within $\pm$10\%. This sample has no 100\,GeV tracks beyond $|\eta|\approx1.4$.
+NN = $8\times8$ $z_0$ net, fixed point, seed 42, with the 1\% $\sigma$ fallback. Files: \texttt{eta-vs-param/plots/small\_nn/z0\_by\_eta.csv, .md}.}
+\end{center}
+
+\section*{6. Caveats and what was not done}
+\begin{itemize}
+\item \textbf{Truth hits, prompt muons.} No detector smearing or stub digitization. Real resolution will be worse and the $d_0$ floor will move.
+\item \textbf{Predicting $d_0$ directly bounds it to the prompt range} (training $|d_0|\lesssim40$\um): displaced tracks get pulled to $\sim$0. A large-$|d_0|$ veto must sit in front.
+\item \textbf{The output word is coarser than the result.} The L1 track word has $d_0$ steps of 39\um\ and $z_0$ steps of 100\um\ (CMSSW), larger than our 8.3\um\ and 45\um.
+  Rounding alone adds 11\um\ ($d_0$) and 29\um\ ($z_0$) RMS. The improvement is only usable downstream if the format allows it.
+\item \textbf{No hls4ml, conifer, or Vivado run.} Fixed point is a numpy emulation; DSP/LUT numbers are estimates.
+\end{itemize}
+
+{\footnotesize Code: \texttt{small-NN/z0d0\_64x64/} (\texttt{train.py}, \texttt{bdt.py}, \texttt{analyze.py}); plots: \texttt{hls4ml/summary/make\_plots.py}.}
+\end{document}
