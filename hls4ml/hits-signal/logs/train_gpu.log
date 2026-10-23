@@ -1,0 +1,112 @@
+step 20000: 2.5 min, best holdout NLL median -0.8027
+step 40000: 6.2 min, best holdout NLL median -0.9805
+step 60000: 9.6 min, best holdout NLL median -0.9805
+step 80000: 12.7 min, best holdout NLL median -0.9805
+step 100000: 15.4 min, best holdout NLL median -0.9805
+step 120000: 18.1 min, best holdout NLL median -0.9805
+step 140000: 23.3 min, best holdout NLL median -0.9805
+step 160000: 26.7 min, best holdout NLL median -0.9805
+step 180000: 31.0 min, best holdout NLL median -0.9805
+step 200000: 34.7 min, best holdout NLL median -0.9805
+step 220000: 38.7 min, best holdout NLL median -0.9805
+step 240000: 42.9 min, best holdout NLL median -0.9805
+step 260000: 47.2 min, best holdout NLL median -0.9805
+step 280000: 53.0 min, best holdout NLL median -0.9805
+step 300000: 56.8 min, best holdout NLL median -0.9805
+step 320000: 60.2 min, best holdout NLL median -0.9805
+step 340000: 64.0 min, best holdout NLL median -0.9805
+step 360000: 67.7 min, best holdout NLL median -0.9805
+step 380000: 70.7 min, best holdout NLL median -0.9805
+step 400000: 74.4 min, best holdout NLL median -0.9805
+disp_ff_lr0.003_seed42: hold nll -2.8247 (step 352000), test core 40.18 um
+disp_ff_lr0.003_seed1337: hold nll -2.8188 (step 308000), test core 40.24 um
+disp_ff_lr0.003_seed2024: hold nll -2.8193 (step 242000), test core 40.37 um
+/Users/logan/Documents/dev/classe/trackDL/outerML/hls4ml/hits-signal/train_batched.py:138: RuntimeWarning: overflow encountered in exp
+  out[f"{tag}_sigma_um"] = 1e4 * np.exp(0.5 * lv[0, :, 0].double().numpy()) * ys
+disp_ff_raw_lr0.003_seed42: hold nll -2.7840 (step 62000), test core 39.32 um
+disp_ff_raw_lr0.003_seed1337: hold nll -2.8538 (step 366000), test core 37.42 um
+disp_ff_raw_lr0.003_seed2024: hold nll -2.5939 (step 14000), test core 44.52 um
+disp_ff_local_lr0.003_seed42: hold nll -2.9298 (step 50000), test core 36.35 um
+disp_ff_local_lr0.003_seed1337: hold nll -2.8425 (step 10000), test core 39.70 um
+disp_ff_local_lr0.003_seed2024: hold nll -2.8301 (step 10000), test core 38.74 um
+disp_ff_raw_local_lr0.003_seed42: hold nll -2.9225 (step 244000), test core 36.07 um
+disp_ff_raw_local_lr0.003_seed1337: hold nll -2.9069 (step 244000), test core 35.76 um
+disp_ff_raw_local_lr0.003_seed2024: hold nll -2.7863 (step 8000), test core 39.95 um
+disp_raw_lr0.003_seed42: hold nll -2.3638 (step 34000), test core 64.91 um
+disp_raw_lr0.003_seed1337: hold nll -2.7872 (step 304000), test core 41.68 um
+disp_raw_lr0.003_seed2024: hold nll -2.6142 (step 56000), test core 48.98 um
+prompt_ff_lr0.003_seed42: hold nll 0.4241 (step 12000), test core 7.99 um
+prompt_ff_lr0.003_seed1337: hold nll 0.4228 (step 16000), test core 8.00 um
+prompt_ff_lr0.003_seed2024: hold nll 0.4227 (step 16000), test core 8.04 um
+prompt_ff_raw_lr0.003_seed42: hold nll 0.4377 (step 10000), test core 8.14 um
+prompt_ff_raw_lr0.003_seed1337: hold nll 0.4428 (step 10000), test core 8.09 um
+prompt_ff_raw_lr0.003_seed2024: hold nll 0.4449 (step 8000), test core 8.05 um
+prompt_ff_local_lr0.003_seed42: hold nll 0.4029 (step 8000), test core 7.81 um
+prompt_ff_local_lr0.003_seed1337: hold nll 0.4076 (step 16000), test core 7.85 um
+prompt_ff_local_lr0.003_seed2024: hold nll 0.4123 (step 8000), test core 7.78 um
+prompt_ff_raw_local_lr0.003_seed42: hold nll 0.4177 (step 10000), test core 7.88 um
+prompt_ff_raw_local_lr0.003_seed1337: hold nll 0.4165 (step 8000), test core 7.85 um
+prompt_ff_raw_local_lr0.003_seed2024: hold nll 0.4203 (step 8000), test core 7.89 um
+prompt_raw_lr0.003_seed42: hold nll 0.5118 (step 2000), test core 8.76 um
+prompt_raw_lr0.003_seed1337: hold nll 0.5120 (step 2000), test core 8.74 um
+prompt_raw_lr0.003_seed2024: hold nll 0.5111 (step 2000), test core 8.76 um
+disp_ff_lr0.001_seed42: hold nll -2.8199 (step 352000), test core 39.96 um
+disp_ff_lr0.001_seed1337: hold nll -2.8231 (step 120000), test core 40.44 um
+disp_ff_lr0.001_seed2024: hold nll -2.8208 (step 314000), test core 40.23 um
+disp_ff_raw_lr0.001_seed42: hold nll -2.8539 (step 298000), test core 37.43 um
+disp_ff_raw_lr0.001_seed1337: hold nll -2.8355 (step 274000), test core 37.21 um
+disp_ff_raw_lr0.001_seed2024: hold nll -2.8441 (step 318000), test core 37.26 um
+disp_ff_local_lr0.001_seed42: hold nll -2.9300 (step 70000), test core 35.21 um
+disp_ff_local_lr0.001_seed1337: hold nll -2.9393 (step 286000), test core 35.54 um
+disp_ff_local_lr0.001_seed2024: hold nll -2.8999 (step 74000), test core 36.14 um
+disp_ff_raw_local_lr0.001_seed42: hold nll -2.8851 (step 36000), test core 37.43 um
+disp_ff_raw_local_lr0.001_seed1337: hold nll -2.9015 (step 72000), test core 37.18 um
+disp_ff_raw_local_lr0.001_seed2024: hold nll -2.9077 (step 98000), test core 36.71 um
+disp_raw_lr0.001_seed42: hold nll -2.7856 (step 278000), test core 40.20 um
+disp_raw_lr0.001_seed1337: hold nll -2.7994 (step 244000), test core 40.85 um
+disp_raw_lr0.001_seed2024: hold nll -2.8064 (step 276000), test core 41.76 um
+prompt_ff_lr0.001_seed42: hold nll 0.4235 (step 22000), test core 8.00 um
+prompt_ff_lr0.001_seed1337: hold nll 0.4236 (step 20000), test core 8.02 um
+prompt_ff_lr0.001_seed2024: hold nll 0.4242 (step 32000), test core 8.02 um
+prompt_ff_raw_lr0.001_seed42: hold nll 0.4468 (step 12000), test core 8.00 um
+prompt_ff_raw_lr0.001_seed1337: hold nll 0.4419 (step 14000), test core 8.05 um
+prompt_ff_raw_lr0.001_seed2024: hold nll 0.4419 (step 10000), test core 8.05 um
+prompt_ff_local_lr0.001_seed42: hold nll 0.4044 (step 12000), test core 7.80 um
+prompt_ff_local_lr0.001_seed1337: hold nll 0.4077 (step 12000), test core 7.81 um
+prompt_ff_local_lr0.001_seed2024: hold nll 0.4113 (step 10000), test core 7.82 um
+prompt_ff_raw_local_lr0.001_seed42: hold nll 0.4156 (step 14000), test core 7.82 um
+prompt_ff_raw_local_lr0.001_seed1337: hold nll 0.4257 (step 10000), test core 7.91 um
+prompt_ff_raw_local_lr0.001_seed2024: hold nll 0.4110 (step 10000), test core 7.87 um
+prompt_raw_lr0.001_seed42: hold nll 0.5115 (step 2000), test core 8.76 um
+prompt_raw_lr0.001_seed1337: hold nll 0.5126 (step 2000), test core 8.74 um
+prompt_raw_lr0.001_seed2024: hold nll 0.5110 (step 2000), test core 8.78 um
+disp_ff_lr0.0003_seed42: hold nll -2.8191 (step 134000), test core 40.57 um
+disp_ff_lr0.0003_seed1337: hold nll -2.8204 (step 302000), test core 39.92 um
+disp_ff_lr0.0003_seed2024: hold nll -2.8220 (step 158000), test core 40.37 um
+disp_ff_raw_lr0.0003_seed42: hold nll -2.8388 (step 180000), test core 38.06 um
+disp_ff_raw_lr0.0003_seed1337: hold nll -2.8611 (step 204000), test core 37.41 um
+disp_ff_raw_lr0.0003_seed2024: hold nll -2.8444 (step 174000), test core 37.55 um
+disp_ff_local_lr0.0003_seed42: hold nll -2.9295 (step 60000), test core 35.79 um
+disp_ff_local_lr0.0003_seed1337: hold nll -2.9352 (step 30000), test core 36.23 um
+disp_ff_local_lr0.0003_seed2024: hold nll -2.9232 (step 44000), test core 35.93 um
+disp_ff_raw_local_lr0.0003_seed42: hold nll -2.9244 (step 84000), test core 35.57 um
+disp_ff_raw_local_lr0.0003_seed1337: hold nll -2.9127 (step 52000), test core 35.40 um
+disp_ff_raw_local_lr0.0003_seed2024: hold nll -2.8893 (step 64000), test core 36.34 um
+disp_raw_lr0.0003_seed42: hold nll -2.8131 (step 326000), test core 40.00 um
+disp_raw_lr0.0003_seed1337: hold nll -2.7847 (step 360000), test core 40.78 um
+disp_raw_lr0.0003_seed2024: hold nll -2.7871 (step 326000), test core 40.64 um
+prompt_ff_lr0.0003_seed42: hold nll 0.4247 (step 30000), test core 8.01 um
+prompt_ff_lr0.0003_seed1337: hold nll 0.4237 (step 48000), test core 8.01 um
+prompt_ff_lr0.0003_seed2024: hold nll 0.4242 (step 48000), test core 8.01 um
+prompt_ff_raw_lr0.0003_seed42: hold nll 0.4517 (step 20000), test core 8.09 um
+prompt_ff_raw_lr0.0003_seed1337: hold nll 0.4418 (step 16000), test core 8.11 um
+prompt_ff_raw_lr0.0003_seed2024: hold nll 0.4430 (step 20000), test core 8.03 um
+prompt_ff_local_lr0.0003_seed42: hold nll 0.4193 (step 16000), test core 7.78 um
+prompt_ff_local_lr0.0003_seed1337: hold nll 0.4447 (step 12000), test core 8.14 um
+prompt_ff_local_lr0.0003_seed2024: hold nll 0.4117 (step 18000), test core 7.77 um
+prompt_ff_raw_local_lr0.0003_seed42: hold nll 0.4179 (step 20000), test core 7.83 um
+prompt_ff_raw_local_lr0.0003_seed1337: hold nll 0.4140 (step 18000), test core 7.90 um
+prompt_ff_raw_local_lr0.0003_seed2024: hold nll 0.4220 (step 16000), test core 7.87 um
+prompt_raw_lr0.0003_seed42: hold nll 0.5110 (step 4000), test core 8.75 um
+prompt_raw_lr0.0003_seed1337: hold nll 0.5107 (step 4000), test core 8.79 um
+prompt_raw_lr0.0003_seed2024: hold nll 0.5111 (step 4000), test core 8.75 um

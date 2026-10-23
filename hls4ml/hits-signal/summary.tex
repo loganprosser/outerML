@@ -1,0 +1,157 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Do the hits add $d_0$ signal beyond FastFit?}\\[2pt]
+\large Equal-size $256\times128$ nets with and without hits, trained hard, two regimes}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Yes, the hits carry $d_0$ signal that FastFit's five numbers do not.} Same $256\times128$ net, same training budget and tuning:
+  when the net has to measure $d_0$ (flat $\pm$2\,mm prior), adding the hits improves the core width 40.2$\to$36.0\um\ and the
+  \textbf{barrel 16.3$\to$13.4\um\ (18\%)}. Paired bootstrap: $-4.5$\um\ [$-5.8$, $-3.5$], barrel $-3.2$\um\ [$-4.0$, $-2.6$]. Better in every $p_T$ bin.
+\item \textbf{In the barrel, all of the net's gain over FastFit comes from the hits.} A FastFit-only $256\times128$ gets 16.27\um\ in the barrel,
+  the same as FastFit itself (16.30).
+\item \textbf{How the hits are presented matters.} As raw $x,y,z,r$ they help less in the measuring regime (barrel 14.6\um) and slightly
+  \emph{hurt} on prompt tracks ($+0.14$\um\ RMSE). The same information as per-hit offsets from the FastFit helix, in \um\ (``local hits'', lossless),
+  gives the full gain, and also helps on prompt tracks (barrel RMSE 7.42$\to$7.17\um, $-0.31$\um\ [$-0.38$, $-0.23$]).
+\item \textbf{The old ``hits add nothing'' came from prompt-trained nets with raw hits}, where every net is pinned near the $d_0\approx0$ prior (slope 0.14) and raw hits overfit.
+\item \textbf{The earlier flat-prior numbers were flattered by a leak, now fixed.} The old displacement (\texttt{displace.py}) did not redo the
+  first-hit $\phi$ rotation, so the FastFit $\phi$ input kept its prompt value. Leak-free, FastFit-only is 40.2\um\ (not 31), FastFit + hits 36.0\um\ (not 27.7).
+  The deck's flat-prior $d_0$ and $\phi$ numbers need redoing on the new data.
+\item \textbf{The nets are data-limited, not training-limited.} With hits they reach their best holdout loss after 10k--100k of the 400k steps, then start
+  memorising individual tracks; we keep the best-holdout checkpoint. More independent tracks should increase the hit gain.
+\end{itemize}
+\end{minipage}}
+
+\section*{Setup}
+\textbf{Data.} The 60{,}634 truth-hit tracks of the earlier studies, same test tracks (12{,}126). Of the 48{,}508 training tracks, 10\% are held out for checkpoint selection.
+
+\textbf{Two regimes.}
+\begin{itemize}
+\item \emph{Prompt}: the real tracks, true $d_0$ about 9\um\ wide. Training also uses a $z$-mirrored copy of each track ($z\to-z$, $\eta\to-\eta$, $z_0\to-z_0$, an exact symmetry): 87k rows.
+  Here a net is mostly rewarded for shrinking towards 0; hits help only if they narrow that.
+\item \emph{Flat prior (measuring)}: every track re-made with true $d_0\to d_0+\delta$, $\delta\sim U(\pm2\,\text{mm})$, 32 fresh $\delta$ per training track (1.4M rows); the net has to measure $d_0$.
+\end{itemize}
+
+\textbf{Leak-free displacement} (\texttt{data.py}). The old rigid shift moved barrel hits off their layer radius, and did not redo the first-hit $\phi$ rotation.
+Now each hit follows the displaced helix: a barrel hit ($|z|<120$\,cm) keeps its radius exactly, rotated about the beam axis by the change in the helix's
+azimuth at that radius and moved in $z$ by the change in the helix's $z$ there; a disk hit keeps its $z$ and moves with the circle. Each hit keeps its
+scatter off the helix ($r\phi$ offset preserved to $5\times10^{-8}$\um). All inputs, FastFit included, are recomputed from the moved hits. Checks: $\delta=0$
+returns the hits unchanged; barrel radii unchanged to $3\times10^{-10}$\um; FastFit $d_0$ moves by exactly $\delta$ (to 0.002\um); 0 failures in 1.5M tracks.
+\textbf{Leak test on every net}: on the real prompt tracks a measuring net must have slope $\approx1$ (it has no way to know the track is prompt). All flat-prior nets here: 1.00--1.12.
+
+\textbf{Inputs} (canonical frame: innermost hit at $\phi=0$):
+\begin{itemize}
+\item \emph{FastFit only} (5): $c$, $\eta$, $\phi$, $d_0$, $z_0$.
+\item \emph{+ raw hits} (35): per hit slot $x$, $y$, $z$, $r$, mask, the small-NN hits block.
+\item \emph{+ local hits} (29): per hit slot $r$, distance to the FastFit circle [\um], $z$ residual to FastFit's $z(s)$ line [\um], mask.
+  With FastFit's five numbers every hit is recoverable from these, so no information is lost or added; it only puts the \um-scale deviations on a \um\ scale.
+\item \emph{+ raw + local} (59), and \emph{raw hits only} (30).
+\end{itemize}
+
+\textbf{Training} (\texttt{train\_batched.py}). Every net is $256\times128$ ReLU with a mean and a log-variance head (Gaussian NLL, direct true-$d_0$ target), float32.
+400k AdamW steps of batch 512, OneCycle schedule, weight decay $10^{-5}$; learning rates $3\times10^{-3}$, $10^{-3}$, $3\times10^{-4}$, 3 seeds each.
+Per (regime, inputs) the learning rate with the best mean holdout NLL is reported (3-seed mean $\pm$ sd). Each net keeps its best-holdout checkpoint.
+All 90 nets were trained at once on the GPU as one batched program (unused input columns multiplied by 0, exactly a net without them); 74 minutes.
+
+\section*{Result 1: measuring regime (flat $\pm$2\,mm prior)}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Inputs & lr & core [\um] & barrel core [\um] & endcap & slope & prompt slope \\
+\midrule
+\csname @@input\endcsname tables/main_disp.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Core = half the 16--84\% spread of the $d_0$ error on the displaced test tracks. Prompt slope: same net on the real prompt tracks (leak test, $\approx1$ = honest).}
+\end{center}
+
+\includegraphics[width=\linewidth]{plots/vs_eta.pdf}
+{\footnotesize Left: measuring regime, core width vs.\ $|\eta|$. Right: prompt regime, RMSE vs.\ $|\eta|$ (dotted: predict 0). 3-seed mean predictions.}
+
+\textbf{Barrel core [\um] by true $p_T$} (measuring regime): the hits help at every momentum.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+$p_T$ [GeV] & tracks & FastFit & FF only & + raw & + local & + raw + local & raw only \\
+\midrule
+\csname @@input\endcsname tables/by_pt.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Result 2: prompt regime}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Inputs & lr & RMSE [\um] & barrel RMSE [\um] & core & $r$ & slope \\
+\midrule
+\csname @@input\endcsname tables/main_prompt.tex
+\bottomrule
+\end{tabular}
+\end{center}
+All prompt-trained nets lean on the 9\um\ prior (slope 0.13--0.17; raw hits only: 0). Local hits still narrow it (barrel 7.42$\to$7.17\um); raw hits make it slightly worse,
+and raw hits alone learn nothing (= predict 0).
+
+\section*{Is the difference real?}
+Paired bootstrap over test tracks (1000 resamples), 3-seed mean predictions, \emph{with hits minus FastFit only}; negative = hits help; [95\% interval].
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{measuring: core [\um]} & \multicolumn{2}{c}{prompt: RMSE [\um]} \\
+Inputs & all & barrel & all & barrel \\
+\midrule
+\csname @@input\endcsname tables/delta.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The seed spread is small next to the gains (core $\pm$0.2\um, barrel $\pm$0.05--0.2\um).
+
+\section*{Did we train hard enough?}
+\begin{center}
+\includegraphics[width=\linewidth]{plots/curves.pdf}\\
+{\footnotesize Holdout NLL vs.\ step (chosen learning rate, median of 3 seeds); dot = kept checkpoint.}
+\end{center}
+FastFit only and raw hits keep improving to $\sim$300k steps. Nets with local hits reach a much lower holdout loss by 30k--60k steps and then overfit:
+the 32 displaced copies of a track share its scatter pattern, so the net can memorise each training track's FastFit error. On prompt tracks every net
+peaks within 2k--50k steps. So the comparison is at each net's best point, and the limit is the 43k independent tracks, not the optimisation.
+Each set got the same tuning; for every set the best two learning rates agree to within 0.02 in holdout NLL (\texttt{tables/lr.tex}). For the hit sets in the
+measuring regime the best one is the lowest tried ($3\times10^{-4}$), so a lower rate might help them further; that would only widen the gap.
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{plots/scatter.pdf}\\
+{\footnotesize Barrel, predicted vs.\ true. Top: prompt regime ($\pm$40\um). Bottom: measuring regime, tracks with $|d_0|<300$\um.}
+\end{center}
+
+\section*{What this changes}
+\begin{itemize}
+\item \textbf{Use the hits, as local residuals.} FastFit + local hits is the best set in both regimes; raw coordinates are a poor way to give a net \um-scale information.
+\item \textbf{Earlier flat-prior results need redoing on the leak-free data}: the $d_0$ size scan, the quantisation scan, the feature study, the $\phi$ nets,
+  and the deck's ``what to build''. They used the old displacement, whose unchanged $\phi$ input told the net where the track started.
+  The old prompt slopes of 0.6--0.76 were the symptom (honest: $\approx1$).
+\item \textbf{More simulated tracks} should pay off: the hit nets are limited by the 43k independent training tracks.
+\end{itemize}
+
+\section*{What was not tested}
+Real stubs (truth hits only); regularisation beyond weight decay and early stopping (dropout, noise); smaller nets on the new data (FPGA sizes);
+fixed point (all numbers here are float32).
+
+\section*{Files}
+\texttt{hls4ml/hits-signal/}: \texttt{data.py} (datasets, leak-free displacement; \texttt{--check}), \texttt{train\_batched.py} (all 90 nets on the GPU),
+\texttt{train.py} (one net at a time; same recipe but epoch-ordered batches; not used for the numbers here), \texttt{analysis.py}, \texttt{runs/}, \texttt{tables/}, \texttt{plots/}, \texttt{logs/}. From \texttt{outerML}:\\
+{\footnotesize\texttt{PYTHONPATH=small-NN:small-NN/z0d0\_64x64 ../SimToRecoDL/venv/bin/python hls4ml/hits-signal/data.py}\\
+\texttt{../SimToRecoDL/venv/bin/python hls4ml/hits-signal/train\_batched.py}\\
+\texttt{../SimToRecoDL/venv/bin/python hls4ml/hits-signal/analysis.py}}
+
+\end{document}

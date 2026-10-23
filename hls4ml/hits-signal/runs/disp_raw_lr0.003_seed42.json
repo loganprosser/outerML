@@ -1,0 +1,19 @@
+{
+ "regime": "disp",
+ "inputs": "raw",
+ "lr": 0.003,
+ "seed": 42,
+ "steps": 400000,
+ "batch": 512,
+ "name": "disp_raw_lr0.003_seed42",
+ "n_in": 30,
+ "hidden": [
+  256,
+  128
+ ],
+ "best_hold_nll": -2.3638439178466797,
+ "seconds": 4465.067215204239,
+ "batched": 90,
+ "n_params": 41090,
+ "best_step": 34000
+}

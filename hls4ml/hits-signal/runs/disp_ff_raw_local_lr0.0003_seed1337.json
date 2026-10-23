@@ -1,0 +1,19 @@
+{
+ "regime": "disp",
+ "inputs": "ff_raw_local",
+ "lr": 0.0003,
+ "seed": 1337,
+ "steps": 400000,
+ "batch": 512,
+ "name": "disp_ff_raw_local_lr0.0003_seed1337",
+ "n_in": 59,
+ "hidden": [
+  256,
+  128
+ ],
+ "best_hold_nll": -2.9126741886138916,
+ "seconds": 4467.221545934677,
+ "batched": 90,
+ "n_params": 48514,
+ "best_step": 52000
+}

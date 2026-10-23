@@ -1,0 +1,19 @@
+{
+ "regime": "prompt",
+ "inputs": "raw",
+ "lr": 0.0003,
+ "seed": 1337,
+ "steps": 400000,
+ "batch": 512,
+ "name": "prompt_raw_lr0.0003_seed1337",
+ "n_in": 30,
+ "hidden": [
+  256,
+  128
+ ],
+ "best_hold_nll": 0.5107327699661255,
+ "seconds": 4467.8447642326355,
+ "batched": 90,
+ "n_params": 41090,
+ "best_step": 4000
+}

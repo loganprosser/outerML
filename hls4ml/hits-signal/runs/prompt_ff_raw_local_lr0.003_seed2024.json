@@ -1,0 +1,19 @@
+{
+ "regime": "prompt",
+ "inputs": "ff_raw_local",
+ "lr": 0.003,
+ "seed": 2024,
+ "steps": 400000,
+ "batch": 512,
+ "name": "prompt_ff_raw_local_lr0.003_seed2024",
+ "n_in": 59,
+ "hidden": [
+  256,
+  128
+ ],
+ "best_hold_nll": 0.4203304350376129,
+ "seconds": 4465.5825781822205,
+ "batched": 90,
+ "n_params": 48514,
+ "best_step": 8000
+}
