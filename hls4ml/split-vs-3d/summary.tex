@@ -1,0 +1,123 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Split vs.\ joint 3D helix fit}\\[2pt]
+\large Does fitting $r$--$\phi$ and $r$--$z$ separately cost accuracy? (outer-tracker truth hits)}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Ignoring the correlation between the two planes costs nothing measurable.} A joint 3D helix fit and the split fit agree track by track:
+  the median $|$joint $-$ split$|$ is 0.017\um\ in $d_0$ (90th percentile 0.38\um) against a 51\um\ resolution, and $\leq3\times10^{-4}$ of the
+  resolution for every other parameter. All five core widths agree to $<$0.2\%.
+\item \textbf{There is little correlation to ignore.} Errors in the $r$--$\phi$ parameters ($p_T$, $\phi$, $d_0$) and the $r$--$z$ parameters ($\eta$, $z_0$)
+  are correlated at $|r|\leq0.07$, and the joint fit does not change that.
+\item \textbf{Kasa vs.\ geometric circle does not matter either} ($d_0$ 51.07 vs.\ 51.16\um; FastFit's algebraic fit is, if anything, marginally better).
+\item \textbf{Why:} the truth hits sit 2.5\um\ (median RMS) from the best helix, yet $d_0$ is off by 51\um. The error is not in the fit; it is
+  scattering before and between the layers, so the helix through the hits is not the helix at the beamline. No fitting choice recovers that.
+\item \textbf{For the FPGA:} keep the split fit. It is cheaper and loses nothing on this sample; the NN inputs stay as they are.
+\item \textbf{Side result:} the $+196$\um\ $z_0$ offset and the $+0.9\%$ $p_T$ bias appear identically in all three fits, so they come from the hits or
+  the truth definition, not from FastFit's algebra.
+\end{itemize}
+\end{minipage}}
+
+\section*{Question}
+FastFit fits the two projections in sequence: a circle in $x$--$y$ gives $c=q/p_T$, $\phi$ and $d_0$; then a straight line $z = z_0 + \tan\lambda\, s$
+in the arc length $s$ along that circle gives $\eta$ and $z_0$. The $r$--$z$ step uses the circle but cannot move it, so any information the
+$z$ coordinates carry about the circle is thrown away. A joint fit of all five parameters to the 3D hits keeps it. How much does that matter?
+
+\section*{Method}
+Three fits on the same hits (\texttt{fit3d.py}):
+\begin{itemize}
+\item \textbf{FastFit}: as deployed (Kasa algebraic circle, then $z(s)$). Re-run here; it reproduces the cached FastFit exactly.
+\item \textbf{Split, geometric}: the same two steps, but with an orthogonal-distance circle fit. Separates ``Kasa vs.\ geometric'' from ``split vs.\ joint''.
+\item \textbf{Joint 3D}: one orthogonal-distance fit of a helix to the hits in $x$, $y$, $z$ with equal weights. The unknowns are the five
+  helix parameters (perigee form, smooth as curvature $\to0$) plus one arc length per hit; the residual is hit $-$ helix$(s_i)$.
+  Seeded from the split fit; Levenberg--Marquardt. Equal weights are right for truth hits, which have no measurement error and scatter
+  about equally in both planes.
+\end{itemize}
+Sample: the 12{,}126 test tracks of the NN studies (same rng-42 split), prompt and the $\pm$2\,mm displaced copies.
+Parameters are converted to FastFit's sign and angle conventions in one shared function, so all three fits are compared like for like.
+
+\textbf{Checks.} (1) 200 exact synthetic helices (3--7 hits, $p_T$ 2--200\,GeV, $|\eta|<2.5$): all three fits recover the generating parameters
+to $<$0.1\um\ in $d_0$ and $z_0$. (2) 0 failed fits out of 12{,}126 in each sample. (3) On 1{,}500 tracks, the joint fit's 3D residual is $\leq$ the
+split solution's on every track (median relative reduction $1.3\times10^{-6}$), so the optimizer converged and the joint fit is not worse by construction.
+(4) The displaced copies give the same errors as prompt ($d_0$ core 51.069 vs.\ 51.069\um), as a rigid shift must.
+
+\section*{Result}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Parameter & Fit & core, all & barrel ($|\eta|<0.9$) & endcap & median \\
+\midrule
+\csname @@input\endcsname tables/methods.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Core width = half the 16--84\% spread of the error (prompt test tracks). Median $\neq0$ is a bias.}
+\end{center}
+
+\includegraphics[width=\linewidth]{plots/core_vs_eta.pdf}
+{\footnotesize Core width vs.\ $|\eta|$: the three fits lie on top of each other for every parameter.}
+
+\begin{center}
+\includegraphics[width=0.72\linewidth]{plots/joint_minus_split.pdf}\\
+{\footnotesize Per-track $|$joint $-$ split$|$ in units of the split fit's core width at that $|\eta|$. Everything sits below $10^{-2}$.}
+\end{center}
+
+\textbf{By $p_T$.} Low-$p_T$ tracks curve most, so that is where coupling the planes could matter. It does not:
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr cc cc cc cc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$\delta p_T/p_T$ [\%]} & \multicolumn{2}{c}{$\delta\phi$ [mrad]} & \multicolumn{2}{c}{$\delta d_0$ [\um]} & \multicolumn{2}{c}{$\delta z_0$ [\um]} \\
+true $p_T$ [GeV] & tracks & core & $|$j$-$s$|$ & core & $|$j$-$s$|$ & core & $|$j$-$s$|$ & core & $|$j$-$s$|$ \\
+\midrule
+\csname @@input\endcsname tables/by_pt.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize core = split-fit core width; $|$j$-$s$|$ = median per-track $|$joint $-$ split$|$.}
+\end{center}
+
+\textbf{Cross-plane error correlations} (errors clipped at 5 core widths):
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Fit & $p_T$--$\eta$ & $p_T$--$z_0$ & $\phi$--$\eta$ & $\phi$--$z_0$ & $d_0$--$\eta$ & $d_0$--$z_0$ \\
+\midrule
+\csname @@input\endcsname tables/corr.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Why the joint fit cannot help here}
+The $x$--$y$ projection of a helix is exactly a circle, whatever $z$ does. In the joint fit the planes talk only through where each hit sits along
+the helix ($s_i$). With hits 2.5\um\ from the helix, moving $s_i$ changes nothing, so the circle the joint fit finds is the split fit's circle.
+The 51\um\ $d_0$ error is far larger than the 2.5\um\ hit residuals: it comes from extrapolating inward from $r\gtrsim20$\,cm through material
+that has already kicked the track. This matches the older codex study (\texttt{codex/REPORT.md}, ``Circle fit versus EKF''), where an iterated
+5-parameter fit gave 9.20\um\ median $d_0$ error against 9.22\um\ for the algebraic circle, on its own barrel sample.
+
+\section*{What was not tested}
+\begin{itemize}
+\item \textbf{Real stubs.} Truth hits have no measurement error. Real outer-tracker stubs measure $r\phi$ to $\sim$25--30\um\ but $z$ only to
+  $\sim$0.4\,mm (PS) or $\sim$1.4\,cm (2S), and the tilted barrel modules mix $r$ and $z$. With errors that unequal and correlated, a weighted
+  joint fit could differ from the split fit. That needs a stub-level sample and an error model.
+\item \textbf{Weighted fits.} Only equal weights were tried; no per-layer material model.
+\item \textbf{Feeding the joint-fit parameters to the NN.} Not tried; with per-track differences this small it would change nothing.
+\end{itemize}
+
+\section*{Files}
+\texttt{hls4ml/split-vs-3d/}: \texttt{fit3d.py} (the three fits; \texttt{--check} runs the exact-helix test), \texttt{analysis.py} (tables, plots),
+\texttt{results/fits\_\{prompt,disp\}.npz}, \texttt{tables/}, \texttt{plots/}. Run from \texttt{outerML}:\\
+{\footnotesize\texttt{PYTHONPATH=small-NN:small-NN/z0d0\_64x64 ../SimToRecoDL/venv/bin/python hls4ml/split-vs-3d/fit3d.py}\\
+\texttt{../SimToRecoDL/venv/bin/python hls4ml/split-vs-3d/analysis.py}}
+
+\end{document}
