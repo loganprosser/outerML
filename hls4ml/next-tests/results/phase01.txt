@@ -1,0 +1,66 @@
+
+PHASE 1, d0, displaced test  (1σ resolution [um], tails = |error| > 153 um)
+  FastFit                                                  51.1  tails  11.2%
+  2 innermost hits, FastFit radius (classic.py)            42.5  tails   9.5%
+  16x16 net, FastFit + xy offsets                          35.0  tails   7.5%
+  16x16 net, FastFit + inner-hit fits (the pick)           35.2  tails   7.5%
+  best linear per bin, xy offsets                          39.7  tails   8.9%
+  best linear per bin, xy offsets + inner fits             39.4  tails   9.0%
+    (same, on its own training tracks)                     38.7  tails   8.9%
+  barrel: FastFit 16.3, 2 innermost hits 13.4, 16x16 net 13.0, 16x16 net 13.1, best linear per bin 13.1, best linear per bin 13.1
+
+PHASE 1, z0, prompt test  (1σ resolution [um], tails = |error| > 337 um)
+  FastFit                                                 112.3  tails  18.7%
+  2 innermost hits line (classic.py)                       74.5  tails  14.0%
+  16x16 net, FastFit + z offsets                           75.5  tails  10.5%
+  16x16 net, FastFit + inner-hit fits (the pick)           72.8  tails  10.3%
+  best linear per bin, z offsets                           76.1  tails  10.3%
+  best linear per bin, z offsets + inner fits              74.0  tails  10.3%
+    (same, on its own training tracks)                     76.5  tails  10.6%
+
+PHASE 0.1, d0 (displaced test): 1σ resolution [um] / tails [%] by population
+  population      tracks            FastFit       2-hit circle         net (pick)        best linear
+  pT 0-30           4141     153.9 /  31.9%     133.2 /  27.3%     104.2 /  21.7%     127.5 /  25.9%
+  pT 30-65          3735      43.8 /   0.9%      35.4 /   0.6%      30.1 /   0.4%      34.0 /   0.6%
+  pT 65-100         1971      17.5 /   0.1%      14.1 /   0.1%      13.1 /   0.0%      13.9 /   0.0%
+  pT 100-135        1213       9.8 /   0.0%       8.0 /   0.0%       7.7 /   0.0%       8.0 /   0.0%
+  pT 135-inf        1066       6.8 /   0.0%       5.8 /   0.0%       5.7 /   0.0%       5.8 /   0.0%
+  barrel            4533      16.3 /   2.8%      13.4 /   2.1%      13.1 /   2.1%      13.1 /   1.9%
+  overlap           3465      39.1 /   7.2%      31.4 /   5.7%      29.1 /   4.6%      30.1 /   5.3%
+  endcap            4128     116.3 /  23.7%     104.8 /  20.9%      79.5 /  15.9%      98.1 /  20.0%
+  3 hits            1292     150.8 /  31.7%     150.8 /  31.7%     119.4 /  25.2%     152.5 /  32.0%
+  4 hits            1303     114.3 /  22.7%     101.8 /  19.3%      74.0 /  15.1%      96.8 /  18.3%
+  5 hits            3178      58.8 /  11.3%      48.0 /   9.1%      38.0 /   6.4%      43.9 /   8.0%
+  6 hits            6353      23.8 /   4.6%      18.5 /   3.2%      17.4 /   3.0%      17.8 /   3.0%
+
+PHASE 0.1, z0 (prompt test): 1σ resolution [um] / tails [%] by population
+  population      tracks            FastFit         2-hit line         net (pick)        best linear
+  pT 0-30           4141     404.2 /  44.3%     290.2 /  35.6%     294.2 /  28.5%     295.1 /  28.5%
+  pT 30-65          3735      96.2 /  11.2%      61.9 /   5.9%      61.1 /   1.9%      63.2 /   1.9%
+  pT 65-100         1971      30.9 /   0.4%      18.5 /   0.1%      18.7 /   0.0%      18.3 /   0.0%
+  pT 100-135        1213      16.2 /   0.0%       9.6 /   0.0%      10.2 /   0.0%       9.7 /   0.0%
+  pT 135-inf        1066       9.7 /   0.1%       5.5 /   0.1%       6.1 /   0.0%       5.6 /   0.0%
+  barrel            4533      24.5 /   2.7%      13.6 /   1.4%      13.8 /   0.4%      13.6 /   0.4%
+  overlap           3465      81.1 /  11.3%      50.4 /   5.8%      50.7 /   4.0%      50.6 /   4.0%
+  endcap            4128     352.6 /  42.4%     272.0 /  34.6%     272.9 /  26.5%     272.7 /  26.5%
+  3 hits            1292     642.6 /  58.0%     553.9 /  55.3%     548.5 /  48.6%     559.1 /  48.5%
+  4 hits            1303     319.7 /  40.9%     246.3 /  34.0%     253.5 /  23.8%     249.9 /  23.6%
+  5 hits            3178     134.3 /  19.0%      85.2 /  11.0%      84.4 /   7.0%      86.8 /   6.7%
+  6 hits            6353      39.3 /   5.9%      21.9 /   2.9%      22.1 /   1.4%      21.7 /   1.6%
+
+PHASE 0.2, correlation of d0 and z0 errors per track (prompt test)
+  all      FastFit +0.021   nets -0.004   (12126 tracks)
+  barrel   FastFit +0.029   nets -0.016   (4533 tracks)
+  overlap  FastFit +0.013   nets -0.060   (3465 tracks)
+  endcap   FastFit +0.030   nets -0.008   (4128 tracks)
+
+PHASE 0.3, d0 floors on real prompt tracks (true helix)
+  true-helix residual per slot, 1σ [um]: 25.6, 46.4, 79.3, 99.2, 119.4, 115.2
+
+  d0 on real prompt tracks  (1σ resolution [um], tails = |error| > 153 um)
+  FastFit                                                  51.1  tails  11.2%
+  2 innermost hits, FastFit radius                         42.5  tails   9.5%
+  2 innermost hits, TRUE radius                            31.6  tails   6.8%
+  innermost hit alone, true radius and phi                 25.5  tails   5.4%
+  net (pick), prompt test                                  35.5  tails   7.7%
+  barrel: FastFit 16.3, 2 innermost hits, FastFit radius 13.4, 2 innermost hits, TRUE radius 11.8, innermost hit alone, true radius and phi 8.7, net (pick), prompt test 13.1
