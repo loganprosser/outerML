@@ -1,0 +1,139 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Recovering the track parameters from reco hits}\\[2pt]
+\large Classical fits, lookup tables, FPGA nets and BDTs on the reconstructed outer-tracker hits of the 93{,}359 muon tracks}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (1$\sigma$ resolution, all tracks, barrel $|\eta|<0.9$ in brackets; $d_0$, $\phi$, $p_T$, $\eta$ on displaced, $z_0$ on prompt test tracks)
+\begin{itemize}
+\item \textbf{The fit is the lever, not the learner.} Weighting each hit by its own error matrix takes FastFit's $d_0$ from 383 to 147\um,
+  $z_0$ from 10.4 to 1.65\,mm and $\eta$ from 157 to $21.8\times10^{-4}$. Dropping the one hit that spoils $\chi^2$ (by $>$11) and using both
+  sensors of each module bring $d_0$ to 111\um\ (barrel 45), $\phi$ to 0.51\,mrad, $p_T$ to 3.0\%. Modelling multiple scattering adds nothing
+  ($\pm2\%$ for any material scale from $0.25\times$ to $4\times$): hit resolution dominates.
+\item \textbf{Recommended: that robust fit + a lookup-table correction (0 DSP).} $d_0$ 103\um\ (45), $z_0$ 1.48\,mm (0.93), $\phi$ 0.457\,mrad
+  (0.172), $p_T$ 2.44\% (1.48), $\eta$ $20.0\times10^{-4}$ (21.1): within 1--5\% of the best net or BDT for every parameter. The first reco nets
+  (on FastFit) had $d_0$ 198\um\ and $z_0$ 1.91\,mm.
+\item \textbf{Decision trees do not help more than nets.} On the robust fit the best BDT and the best net agree within 2\% for $d_0$, $\phi$, $p_T$;
+  nets are 1--2\% better for $z_0$, $\eta$. But the best BDTs take 0.1--1.5\,M LUTs (a VU13P has 1.7\,M); within 25k LUTs (about the chip share
+  of a 100--200 DSP net) they are 0.5--3.5\% behind the best nets, within 5k LUTs about as good as the lookup table.
+\item \textbf{Net size barely matters:} the best $8\times8$ (71--100 DSP) is 1--3\% behind the best of any size up to $64\times64$. The best inputs add each hit's error-ellipse size (which
+  coordinate is coarse) and the fit's $\chi^2$ to the fit parameters and hit residuals.
+\item \textbf{The garbage gate still works} on the robust fit: from the hit residuals, flagging 10\% of tracks catches 58--63\% of the
+  estimates that miss by more than 3 expected widths (AUC 0.84), fewer than before because the robust fit already removes most wrong hits.
+\end{itemize}
+\end{minipage}}
+
+\section*{Method}
+\textbf{Hits.} The reco (\texttt{ph2}) hits of \texttt{reco-hits/} (lower sensor, first cluster of each chosen simhit) and, new here, the hit of the
+module's other sensor (\texttt{extract\_upper.py}; 99.9\% of the used modules have one). Same tracks, train/holdout/test split and leak-free $\pm$2\,mm
+displacement as all earlier studies.
+
+\textbf{Classical fits} (\texttt{fits.py}, \texttt{extras.py}, \texttt{fits2.py}). \emph{W}: the maximum-likelihood helix for Gaussian hit
+errors, five helix parameters + one arc length per hit, each 3D residual whitened with the hit's error matrix. \emph{W + scattering}: plus two
+kink angles per layer with a Highland prior (material from \texttt{ph2\_radL}); a broken-lines fit, equivalent to a linear Kalman filter.
+\emph{Drop worst hit}: with $\geq$5 hits, refit without each hit in turn and keep the subset whose $\chi^2$ is lower by more than 11.
+Checks: exact helices are recovered; on synthetic 5\,GeV barrel tracks with PS/2S-like errors and Highland kinks, W cuts the equal-weight
+$z_0$ error 6$\times$ (1849 $\to$ 300\um) and the scattering fit cuts W's $d_0$ by 11\%; the refitted FastFit equals the stored one on every row; no fit failed.
+
+\textbf{On top of a base fit} (W + scattering in round 1, the robust two-sensor fit in round 2). \emph{Lookup table}: the median correction
+per (charge, $|\eta|$ bin of 0.2, curvature octile) from the training tracks. \emph{Nets}: \texttt{fpga-config/train.py} unchanged, targets =
+corrections to the base fit ($d_0$ itself), 8$\times$8 to 64$\times$64 $\times$ 4 input sets $\times$ 5 targets $\times$ 3 learning rates $\times$ 3 seeds,
+fixed point with holdout-calibrated bits, 3-seed mean. \emph{BDTs}: \texttt{fpga-config/bdt.py}, absolute-error loss, depth 3--8, up to 400
+trees, conifer-style fixed point; chosen on the holdout. The $z_0$ target clip is 75 robust widths.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/ladder.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} Classical fits only (log scale). Circles: all tracks; diamonds: barrel.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/ml.png}\\[-2pt]
+{\footnotesize\textbf{Figure 2.} What a lookup table, nets and BDTs add on top of each base fit. Nets: best input set per size; BDTs: picked on the holdout, any inputs.}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & all & barrel & \multicolumn{5}{c}{$p_T$ [GeV]: 0--30 / 30--65 / 65--100 / 100--135 / $\geq$135}\\
+\midrule
+$d_0$ [$\mu$m]          & FastFit                  & 383   & 66    & 653   & 433   & 206  & 80   & 56\\
+                        & robust fit + table       & 103   & 45    & 235   & 97    & 58   & 45   & 34\\
+                        & best net ($32\times32$, 489 DSP) & 98 & 44 & 206  & 95    & 58   & 45   & 34\\
+$z_0$ [mm]              & FastFit                  & 10.4  & 7.04  & 12.3  & 14.1  & 9.35 & 7.52 & 6.99\\
+                        & robust fit + table       & 1.48  & 0.93  & 2.42  & 1.60  & 1.06 & 0.97 & 0.88\\
+                        & best net ($16\times16$, 225 DSP) & 1.46 & 0.92 & 2.35 & 1.62 & 1.05 & 0.95 & 0.88\\
+$\phi$ [mrad]           & FastFit                  & 1.93  & 0.244 & 3.41  & 2.13  & 0.875 & 0.273 & 0.180\\
+                        & robust fit + table       & 0.457 & 0.172 & 1.26  & 0.408 & 0.217 & 0.152 & 0.119\\
+                        & best net ($32\times32$, 255 DSP) & 0.443 & 0.172 & 1.16 & 0.402 & 0.217 & 0.148 & 0.121\\
+$p_T$ [\%]              & FastFit                  & 10.5  & 2.27  & 9.28  & 17.1  & 14.4 & 4.56 & 3.56\\
+                        & robust fit + table       & 2.44  & 1.48  & 2.51  & 2.78  & 2.22 & 2.21 & 2.28\\
+                        & best net ($32\times32$, 555 DSP) & 2.36 & 1.46 & 2.41 & 2.65 & 2.19 & 2.12 & 2.26\\
+$\eta$ [$10^{-4}$]      & FastFit                  & 157   & 143   & 155   & 172   & 150  & 142  & 145\\
+                        & robust fit + table       & 20.0  & 21.1  & 23.3  & 18.1  & 17.1 & 20.3 & 20.9\\
+                        & best net ($32\times32$, 555 DSP) & 19.4 & 19.9 & 22.7 & 17.9 & 16.1 & 18.9 & 19.5\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $p_T$: $p_T^\text{pred}/p_T^\text{true}-1$. On truth hits the best $d_0$ net reached 6\um\ above 135\,GeV; on reco hits 34\um: hit resolution sets the floor.
+\end{center}
+
+\section*{Why dropping one hit helps}
+It drops a hit on 8.3\% of tracks with the lower sensor (15.4\% with both sensors). 68--85\% of the dropped hits come from a simhit that made
+more than one cluster (1.3--4.2\% of kept hits), and in the PS layers they sit 3--4$\times$ farther from the true position (median 1.2--1.6\,mm
+vs.\ 0.37\,mm). The extraction takes the first of those clusters, so part of this gain repairs that arbitrary choice; real track finding
+can attach a wrong cluster the same way, and pileup will do it more often.
+
+\section*{Can the FPGA do the robust fit?}
+The fit above iterates to convergence and searches every leave-one-out subset. An FPGA runs a fixed recipe (\texttt{lin.py}): from the FastFit
+seed (both of its steps are closed form), a fixed number of Gauss-Newton steps on the same model (each hit's full error matrix; the per-hit
+arc lengths drop out, so a step is a $5\times5$ solve), then remove the hit with the largest $\chi^2$ if above 11, and take one more step.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & $d_0$ [$\mu$m] & $z_0$ [mm] & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$] & rough DSP\\
+\midrule
+lower sensor, 1 step                         & 155 (63) & 1.71 (0.97) & 0.736 (0.235) & 4.03 (2.09) & 22.5 (22.0) & 196\\
+lower sensor, 2 steps                        & 147 (63) & 1.65 (0.96) & 0.671 (0.234) & 3.72 (2.09) & 21.9 (22.0) & 392\\
+lower sensor, 2 steps + removal + 1 step     & 134 (58) & 1.60 (0.95) & 0.601 (0.214) & 3.52 (1.93) & 21.3 (21.6) & 587\\
+both sensors, 2 steps + removal + 1 step     & 112 (45) & 1.49 (0.93) & 0.519 (0.174) & 3.02 (1.49) & 20.1 (21.1) & 1137\\
+\midrule
+converged robust fit, both sensors (above)   & 111 (45) & 1.48 (0.93) & 0.510 (0.172) & 2.99 (1.47) & 20.0 (21.1) & \\
+both sensors, simplified 2D hit model        & 492 (58) & 2.73 (1.02) & 1.85 (0.218)  & 8.48 (1.77) & 32.9 (23.2) & \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize 1$\sigma$ resolution, all tracks (barrel). DSP: $\sim$150 multiplies per hit per step + 60 for the $5\times5$ solve, at 22 tracks per 108 clocks
+(the formula of the net DSP counts); 6 or 12 hits per track. Not synthesis.
+\end{center}
+\begin{itemize}
+\item \textbf{Two steps from the FastFit seed reach the converged fit} (within 0.5\% for every parameter). On both sensors one $\chi^2$-based removal + one
+  step recovers the full leave-one-out robust fit to 0.5--2\%; on the lower sensor alone it gets $d_0$ 134 vs.\ 123\um\ (the full search finds
+  more). The FPGA recipe is fixed-length: 3 steps, one removal.
+\item \textbf{The full error matrix is needed.} A simpler model in which each hit measures exactly $r\phi$ and $z$ (barrel) or $r\phi$ and $r$
+  (disk) loses 11--31\% on the lower sensor and fails on both sensors, where tilted modules and the second sensor's error orientation matter.
+\item \textbf{Cost:} roughly 600 DSP on the lower sensor, 1100 on both: more than the nets (84--555 DSP), but this fit replaces FastFit,
+  and with the 0-DSP lookup table it is within 1--5\% of every net and BDT. An analytic Jacobian or sharing multipliers across the 108 clocks
+  would lower it; synthesis is the next check.
+\end{itemize}
+
+\section*{Caveats}
+\begin{itemize}
+\item \textbf{The fit's FPGA cost is only a multiply count} (previous section), not synthesis; it is $\pm2\times$ and assumes full pipelining.
+\item \textbf{Muon gun, no pileup;} the two sensors enter as two hits, not as stubs (no bend, no stub-finding efficiency).
+\item The lookup table and every net or BDT are trained on this sample; on another sample (ttbar PU200 is on lnx4555) they need retraining.
+\end{itemize}
+
+{\raggedright\footnotesize Code in \texttt{hls4ml/reco/reco-study}: \texttt{fits.py}, \texttt{extract\_upper.py}, \texttt{extras.py}, \texttt{dropped.py}, \texttt{fits2.py},
+\texttt{swap.py}, \texttt{train\_g.py}, \texttt{quant\_g.py}, \texttt{bdt\_g.py}, \texttt{analyze.py}, \texttt{make\_plots.py}, \texttt{run\_g.sh},
+\texttt{run\_r2.sh}, \texttt{lin.py}; numbers in \texttt{numbers.json}, \texttt{study\_data\_recog.json}, \texttt{study\_data\_recor2.json}, \texttt{extras.json},
+\texttt{tables/}. Datasets and runs on lnx4555 (\texttt{fpga-config/data\_reco\{fit,g,r2\}}, \texttt{runs\_reco\{g,r2\}}).\par}
+\end{document}

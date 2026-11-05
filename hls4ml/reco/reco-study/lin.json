@@ -1,0 +1,542 @@
+{
+ "cost": {
+  "lower": {
+   "odr 1 step": 196,
+   "odr 2 steps": 392,
+   "odr 3 steps": 587,
+   "odr 2 steps + removal": 587,
+   "proj 2 steps + removal": 587
+  },
+  "both": {
+   "odr 1 step": 379,
+   "odr 2 steps": 758,
+   "odr 3 steps": 1137,
+   "odr 2 steps + removal": 1137,
+   "proj 2 steps + removal": 1137
+  }
+ },
+ "test_prompt": {
+  "d0": {
+   "lower, odr 1 step": {
+    "all": 155.2975892293915,
+    "barrel": 63.21588364563445,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 147.07870870803674,
+    "barrel": 63.357307287522374,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 146.79129685043785,
+    "barrel": 63.281740923955425,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 133.8353014805093,
+    "barrel": 57.749288853934104,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 154.81559235758266,
+    "barrel": 57.689143375229136,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 161.46856364192527,
+    "barrel": 54.560825161414414,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 141.08688327493712,
+    "barrel": 54.55877385178926,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 140.7855456305782,
+    "barrel": 54.48925450503907,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 112.26065052974829,
+    "barrel": 45.38723024466549,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 494.2428811898055,
+    "barrel": 58.11749709347936,
+    "failed": 0
+   }
+  },
+  "z0": {
+   "lower, odr 1 step": {
+    "all": 1713.0593414830523,
+    "barrel": 966.2939407185006,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 1649.7139875945977,
+    "barrel": 963.9734710898862,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 1647.2111892095886,
+    "barrel": 963.1288599670825,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 1594.9337727948366,
+    "barrel": 945.371618434868,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 2096.3024023462085,
+    "barrel": 969.3151993515696,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 1779.6113927050235,
+    "barrel": 963.7781361025109,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 1633.0404618494765,
+    "barrel": 960.8101363040939,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 1632.7640889102463,
+    "barrel": 959.2605326144267,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 1486.170030715627,
+    "barrel": 928.2387039374971,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 2736.474322552759,
+    "barrel": 1016.4148164015969,
+    "failed": 0
+   }
+  },
+  "phi": {
+   "lower, odr 1 step": {
+    "all": 0.7363713739918114,
+    "barrel": 0.23459553877247286,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 0.6708563284188278,
+    "barrel": 0.2345571118777154,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 0.6694092338600546,
+    "barrel": 0.2346917860500382,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 0.6011184143488958,
+    "barrel": 0.21381539642877542,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 0.6930305909717422,
+    "barrel": 0.2127915992160891,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 0.7607982016714477,
+    "barrel": 0.21317961795026918,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 0.6777812145236872,
+    "barrel": 0.2144987304832206,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 0.6775037415843694,
+    "barrel": 0.2143447816692374,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 0.5191813721107421,
+    "barrel": 0.17350969957435047,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 1.8453693186232814,
+    "barrel": 0.21656742401568607,
+    "failed": 0
+   }
+  },
+  "pt": {
+   "lower, odr 1 step": {
+    "all": 4.025426808925481,
+    "barrel": 2.0910981152814974,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 3.7231470893365097,
+    "barrel": 2.0878209192379487,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 3.722233873494089,
+    "barrel": 2.0856561518144483,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 3.5164944856659224,
+    "barrel": 1.9303027391009366,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 3.8888606919385627,
+    "barrel": 1.934037814845508,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 3.8207836864618994,
+    "barrel": 1.8070666013693346,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 3.4978198123583937,
+    "barrel": 1.7932474191698424,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 3.495217850897535,
+    "barrel": 1.7935401344134316,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 3.02411461044769,
+    "barrel": 1.485883681597506,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 8.37099121255493,
+    "barrel": 1.777847970139537,
+    "failed": 0
+   }
+  },
+  "eta": {
+   "lower, odr 1 step": {
+    "all": 22.455593175513652,
+    "barrel": 21.990851936503354,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 21.85597199989888,
+    "barrel": 22.006390345181767,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 21.833091017276242,
+    "barrel": 21.990520758985674,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 21.2899145315679,
+    "barrel": 21.556217329598535,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 26.13318986235009,
+    "barrel": 22.079360163770755,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 23.546682786783393,
+    "barrel": 22.078561498751434,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 21.6185655232932,
+    "barrel": 21.908924245196808,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 21.59361618699473,
+    "barrel": 21.903977933557925,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 20.128040807682176,
+    "barrel": 21.070105767668146,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 32.8119394928533,
+    "barrel": 23.21598965624876,
+    "failed": 0
+   }
+  }
+ },
+ "test_disp": {
+  "d0": {
+   "lower, odr 1 step": {
+    "all": 155.2899218017434,
+    "barrel": 63.213107699822615,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 147.08136543021837,
+    "barrel": 63.35619854429026,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 146.7555694102236,
+    "barrel": 63.279522426084434,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 133.83898565945802,
+    "barrel": 57.748366729951265,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 155.35668606646365,
+    "barrel": 57.66774981569476,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 161.45038079839514,
+    "barrel": 54.560501196253384,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 141.11479150831565,
+    "barrel": 54.553371632783566,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 140.75203488742525,
+    "barrel": 54.484029095842246,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 112.21779703215601,
+    "barrel": 45.333395273880114,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 492.4899874015088,
+    "barrel": 57.5500614680779,
+    "failed": 0
+   }
+  },
+  "z0": {
+   "lower, odr 1 step": {
+    "all": 1711.5331812361255,
+    "barrel": 966.6940946025447,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 1648.7421529724588,
+    "barrel": 964.0760183350876,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 1646.4716269735698,
+    "barrel": 963.1374678513995,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 1595.5275219831697,
+    "barrel": 946.0532954387274,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 2104.1976833849144,
+    "barrel": 968.9180987254921,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 1780.6218686021803,
+    "barrel": 963.0228540338246,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 1633.6915857102854,
+    "barrel": 960.6238787169361,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 1632.8205344251005,
+    "barrel": 958.7954666732196,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 1485.0102692324726,
+    "barrel": 928.205865744349,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 2727.153858452345,
+    "barrel": 1016.7171963188357,
+    "failed": 0
+   }
+  },
+  "phi": {
+   "lower, odr 1 step": {
+    "all": 0.7358557821067162,
+    "barrel": 0.23451783990830216,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 0.6709830014408783,
+    "barrel": 0.23448600710327971,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 0.6694501498108025,
+    "barrel": 0.23464034190125505,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 0.6010571369822957,
+    "barrel": 0.2138543185071388,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 0.6935579453980488,
+    "barrel": 0.21266478290098284,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 0.7602205051036979,
+    "barrel": 0.21321090691425698,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 0.67740209907646,
+    "barrel": 0.21456422137426467,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 0.6772599005733677,
+    "barrel": 0.21433576286188022,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 0.5193222360525644,
+    "barrel": 0.17361294799083235,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 1.8534413282525666,
+    "barrel": 0.21818196490778674,
+    "failed": 0
+   }
+  },
+  "pt": {
+   "lower, odr 1 step": {
+    "all": 4.025174167984908,
+    "barrel": 2.091087355897607,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 3.722281177041657,
+    "barrel": 2.088321004055106,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 3.7223039610294464,
+    "barrel": 2.085620614720858,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 3.5160293482266636,
+    "barrel": 1.9303138360725467,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 3.8952540103948667,
+    "barrel": 1.9375289561454974,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 3.8215654201045353,
+    "barrel": 1.807050875520485,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 3.4983047691239384,
+    "barrel": 1.7938114445083013,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 3.4963008511482814,
+    "barrel": 1.7937615469443204,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 3.023787048681193,
+    "barrel": 1.4857182631341437,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 8.482198943609168,
+    "barrel": 1.770352044061411,
+    "failed": 0
+   }
+  },
+  "eta": {
+   "lower, odr 1 step": {
+    "all": 22.460976000167825,
+    "barrel": 21.99118014598249,
+    "failed": 0
+   },
+   "lower, odr 2 steps": {
+    "all": 21.85083181625739,
+    "barrel": 22.00490371610143,
+    "failed": 0
+   },
+   "lower, odr 3 steps": {
+    "all": 21.841519446632567,
+    "barrel": 21.990769638191388,
+    "failed": 0
+   },
+   "lower, odr 2 steps + removal": {
+    "all": 21.289610042606597,
+    "barrel": 21.5521954166499,
+    "failed": 0
+   },
+   "lower, proj 2 steps + removal": {
+    "all": 26.119621858132554,
+    "barrel": 22.06691523370262,
+    "failed": 0
+   },
+   "both, odr 1 step": {
+    "all": 23.545440148782447,
+    "barrel": 22.07972157892461,
+    "failed": 0
+   },
+   "both, odr 2 steps": {
+    "all": 21.61910134855346,
+    "barrel": 21.908984054515734,
+    "failed": 0
+   },
+   "both, odr 3 steps": {
+    "all": 21.60636789112184,
+    "barrel": 21.903321793117314,
+    "failed": 0
+   },
+   "both, odr 2 steps + removal": {
+    "all": 20.13578121864262,
+    "barrel": 21.06528277959657,
+    "failed": 0
+   },
+   "both, proj 2 steps + removal": {
+    "all": 32.887960670548765,
+    "barrel": 23.162002821694923,
+    "failed": 0
+   }
+  }
+ }
+}
