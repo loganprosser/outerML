@@ -1,0 +1,132 @@
+{
+ "n": 93359,
+ "secondary_fraction": 1.071134009575938e-05,
+ "secondary_among_unfitted": 3.049152335650689e-05,
+ "fitted_by_input": {
+  "lower": 0.6494713953662743,
+  "both": 0.6494713953662743,
+  "stubs": 0.64539037478979,
+  "road": 0.6487108902194754
+ },
+ "prompt": {
+  "all": {
+   "n": 93358,
+   "fitted": 0.6487178388568735,
+   "few layers": 0.32888450909402517,
+   "slot scheme": 0.02154073566271771,
+   "stub window": 8.569163863835986e-05,
+   "road": 0.0007712247477452387,
+   "fit failed": 0.0
+  },
+  "pT 2-3": {
+   "n": 3424,
+   "fitted": 0.21641355140186916,
+   "few layers": 0.7613901869158879,
+   "slot scheme": 0.018399532710280372,
+   "stub window": 0.0002920560747663551,
+   "road": 0.0035046728971962616,
+   "fit failed": 0.0
+  },
+  "pT 3-5": {
+   "n": 6898,
+   "fitted": 0.21209046100318932,
+   "few layers": 0.7639895621919397,
+   "slot scheme": 0.022180342128153088,
+   "stub window": 0.0,
+   "road": 0.0017396346767178893,
+   "fit failed": 0.0
+  },
+  "pT 5-10": {
+   "n": 15404,
+   "fitted": 0.23422487665541417,
+   "few layers": 0.744417034536484,
+   "slot scheme": 0.0207089067774604,
+   "stub window": 6.491820306413918e-05,
+   "road": 0.0005842638275772526,
+   "fit failed": 0.0
+  },
+  "pT 10-inf": {
+   "n": 67286,
+   "fitted": 0.8127396486639122,
+   "few layers": 0.16490800463692298,
+   "slot scheme": 0.02174300746069019,
+   "stub window": 8.917159587432749e-05,
+   "road": 0.0005201676426002437,
+   "fit failed": 0.0
+  },
+  "|eta| 0-0.9": {
+   "n": 22512,
+   "fitted": 0.999955579246624,
+   "few layers": 0.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 4.4420753375977256e-05,
+   "fit failed": 0.0
+  },
+  "|eta| 0.9-1.6": {
+   "n": 17194,
+   "fitted": 0.999592881237641,
+   "few layers": 0.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 0.0004071187623589624,
+   "fit failed": 0.0
+  },
+  "|eta| 1.6-2.4": {
+   "n": 19002,
+   "fitted": 0.9991053573308073,
+   "few layers": 0.0,
+   "slot scheme": 0.0,
+   "stub window": 0.00010525207872855489,
+   "road": 0.0007893905904641617,
+   "fit failed": 0.0
+  },
+  "mu": {
+   "n": 93358,
+   "fitted": 0.6487178388568735,
+   "few layers": 0.32888450909402517,
+   "slot scheme": 0.02154073566271771,
+   "stub window": 8.569163863835986e-05,
+   "road": 0.0007712247477452387,
+   "fit failed": 0.0
+  }
+ },
+ "secondary": {
+  "all": {
+   "n": 1,
+   "fitted": 0.0,
+   "few layers": 1.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 0.0,
+   "fit failed": 0.0
+  },
+  "pT 3-5": {
+   "n": 1,
+   "fitted": 0.0,
+   "few layers": 1.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 0.0,
+   "fit failed": 0.0
+  },
+  "|eta| 0-0.9": {
+   "n": 1,
+   "fitted": 0.0,
+   "few layers": 1.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 0.0,
+   "fit failed": 0.0
+  },
+  "mu": {
+   "n": 1,
+   "fitted": 0.0,
+   "few layers": 1.0,
+   "slot scheme": 0.0,
+   "stub window": 0.0,
+   "road": 0.0,
+   "fit failed": 0.0
+  }
+ }
+}

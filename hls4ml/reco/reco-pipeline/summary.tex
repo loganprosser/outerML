@@ -1,0 +1,192 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Reco-hit pipeline: stubs and 200 pileup}\\[2pt]
+\large One pipeline from the CMSSW trackingNtuple to the track parameters, on the muon gun and on $t\bar t$ with 200 pileup}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (1$\sigma$ resolution = half the 15.87--84.13\% interval of predicted $-$ true; on the 26{,}157 prompt $t\bar t$ PU200
+tracks, $|d_{xy}|<1$\,mm, that every input fits)
+\begin{itemize}
+\item \textbf{The pipeline reproduces the reco study.} On the muon-gun test tracks the lower-sensor fit equals \texttt{reco-study/lin.py} to four
+  digits in every parameter; the two-sensor fit is within 1\% ($d_0$ 113.1 vs.\ 112.3\um), since its seed now uses every hit.
+\item \textbf{The robust fit is still what matters on $t\bar t$.} FastFit $\to$ robust fit on the lower clusters: $d_0$ 1451 $\to$ 645\um,
+  $z_0$ 10.6 $\to$ 2.26\,mm, $\phi$ 7.56 $\to$ 3.72\,mrad, $p_T$ 4.42 $\to$ 2.01\%, $\eta$ 169 $\to$ $39.1\times10^{-4}$. The tracks are soft
+  (65\% at 2--3\,GeV), so scattering sets $d_0$: 774\um\ at 2--3\,GeV, 93\um\ at $p_T\geq30$\,GeV (road stubs).
+\item \textbf{Pileup costs 2--4\% below 5\,GeV and nothing consistent above.} The road picks 3.86 stubs per track, 94.2\% of them the track's
+  own; 17.8\% of tracks get at least one stub of another particle. Road vs.\ own stubs: $d_0$ 774 vs.\ 743\um\ at 2--3\,GeV, 516 vs.\
+  501\um\ at 3--5\,GeV; $\phi$ and $p_T$ +2--4\%. A lower bound: the road follows the true trajectory.
+\item \textbf{Stubs match raw clusters in $d_0$ and $\phi$ but not in $z_0$ below 5\,GeV.} Own stubs vs.\ lower clusters: $d_0$ 630 vs.\
+  645\um, $\phi$ 3.55 vs.\ 3.72\,mrad, $z_0$ 2.49 vs.\ 2.26\,mm. Adding the upper sensor (own stubs or both sensors) costs 6--19\% in
+  $z_0$ at 2--5\,GeV here and 7--12\% in the muon gun below 5\,GeV; above 5\,GeV it helps $d_0$ (up to 11\%). Likely cause, not yet tested: the fit has
+  no scattering term, and the two sensors of a module share one scattering offset but are weighted as independent.
+\item \textbf{23.7\% of the tracks get no fit} (fewer than 3 road stubs); 37.6\% of those are secondaries ($|d_{xy}|\geq1$\,mm; 17.0\% of
+  all tracks). Of the prompt tracks, 11.5\% leave lower clusters in fewer than 3 layers, which no input can fix; the pipeline loses another
+  6.3\% (road 3.5\%, stub window 2.2\%, hit slots 0.6\%).
+\item \textbf{Reco vs.\ the best sim-hit results} (muon gun, same test tracks): the robust fit on reco stubs is 2--3$\times$ the best sim-hit
+  nets in $d_0$, $\phi$, $p_T$ (34.8 $\to$ 112\um, 0.232 $\to$ 0.493\,mrad, 0.99 $\to$ 3.03\%) and 10--20$\times$ in $z_0$, $\eta$ (73\um\ $\to$
+  1.48\,mm, $1.9\to20.2\times10^{-4}$). The gap grows with $p_T$ ($d_0$ 6.8$\times$ above 135\,GeV): the sim-hit numbers are a floor set by exact hits.
+\end{itemize}
+\end{minipage}}
+
+\section*{Pipeline}
+\textbf{Samples.} Muon gun (\texttt{trackingNtuple\_10mu\_pt\_0p5\_50}, the sample of every earlier study: 93{,}359 muons with $p_T\geq1.9$\,GeV,
+no $\eta$ cut, so 37\% have $|\eta|\geq2.4$). $t\bar t$ PU200: 175 events, 41.0\,M outer-tracker clusters; every in-time charged tracking
+particle with $p_T\geq2$\,GeV and $|\eta|<2.4$ (39{,}240 tracks). Stages (\texttt{run.sh}, one config in \texttt{config.py}):
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Extract} (\texttt{extract.py}): per track, the clusters of its first lower- and upper-sensor simhit in each of 6 radius slots; per
+  event, every cluster with its error matrix, module and owner. Check: identical tracks and cluster positions to \texttt{reco-hits/} and
+  \texttt{stubs/extract\_upper.py}.
+\item \textbf{Stubs} (\texttt{../stubs/build.py}): each lower cluster is paired with the upper cluster of the same module that has the smallest
+  bend. Bend = offset along the measuring direction from where the line from the origin through the lower cluster crosses the upper
+  sensor (removes the parallax of flat modules). Kept if within the window of its layer: the 95th percentile of the true muon-gun pairs at
+  2--3\,GeV (200--608\um). Bend quantised to half a strip pitch (PS 100\um, 2S 90\um). On $t\bar t$: 21.1\,M lower clusters, 99.8\% with
+  a partner, 19.6\% kept.
+\item \textbf{Associate} (\texttt{associate.py}): \emph{own stubs} = the kept stubs of the track's own lower clusters. \emph{Road}: the true helix
+  crossed with each layer or disk; the kept stub nearest the crossing wins if inside the road, whoever made it. Road widths: 99th
+  percentile of the own stubs' offsets for 2--4\,GeV muons (r$\phi$ 1.5--7.4\,mm; $z$ 0.6--2.6\,cm in the barrel, $r$ 2.3--2.6\,cm in the disks).
+\item \textbf{Fit} (\texttt{fit.py}, \texttt{fitlib.py}): FastFit and the FPGA recipe of \texttt{reco-study/lin.py} (2 Gauss-Newton steps of
+  the hit-error-weighted helix fit, drop the hit with the largest $\chi^2$ if above 11, 1 more step) on four inputs: lower clusters, both
+  sensors, own stubs, road stubs. A stub enters as its lower cluster plus the upper point implied by the quantised bend (upper cluster
+  error + quantisation variance along the measuring direction). At least 3 points are required.
+\item \textbf{Evaluate, plots} (\texttt{evaluate.py}, \texttt{plots.py}, \texttt{table.py}, \texttt{unfitted.py}, \texttt{vs\_sim.py}): \texttt{numbers/},
+  \texttt{plots/} (the deck's per-$|\eta|$ resolution, predicted-vs-true and error plots, every parameter, both samples).
+\end{enumerate}
+Not run yet: the datasets and learning stages of \texttt{PLAN.md} (lookup table, nets, BDTs on $t\bar t$). All numbers here are classical fits.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{$p_T$ [GeV]}\\
+\cmidrule(l){5-9}
+ & & all & barrel & 2--3 & 3--5 & 5--10 & 10--30 & $\geq$30\\
+\midrule
+\csname @@input\endcsname numbers/table_ttbar_pu200.tex
+\midrule
+ & tracks & 26{,}157 & 10{,}782 & 17{,}049 & 6{,}280 & 1{,}859 & 792 & 177\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 1.} 1$\sigma$ resolution on the same prompt $t\bar t$ PU200 tracks for every input (\texttt{table.py}); barrel = true
+$|\eta|<0.9$; $p_T$: $p_T^\text{pred}/p_T^\text{true}-1$. \texttt{numbers/numbers\_ttbar\_pu200.json} scores each input on the tracks it fits, which
+differ: on those, own stubs look 9\% better than lower clusters in $d_0$, mostly because of the different tracks.
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/res_d0_ttbar_pu200.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} $d_0$ 1$\sigma$ resolution per true $|\eta|$ bin of 0.2 and $p_T$ group, all $t\bar t$ PU200 tracks (prompt and
+secondary) that each fit reaches, bins with at least 20 tracks. FastFit's step above $|\eta|\approx1$ is absent from the weighted fits: FastFit
+weights every hit equally, and the 2S strips of the disks (5\,cm, radial) give $r$ only to about 1.4\,cm.}
+\end{center}
+
+\section*{Reco hits vs.\ the best sim-hit results}
+Every study before the reco study used the simulated hit positions, which are exact. \texttt{vs\_sim.py} compares the deck's chosen sim-hit
+FPGA nets ($d_0$ 16$\times$16 and $z_0$, $\phi$, $\eta$ 8$\times$8 on FastFit + inner-hit fits; $p_T$ 8$\times$8 on FastFit + hit offsets; fixed point,
+3-seed mean prediction) with the robust fit on reco stubs, on the same 12{,}053 muon-gun test tracks (the 99.4\% that keep at least 3 own
+stubs), both as the 1$\sigma$ resolution. On all 12{,}126 test tracks the sim-hit side reproduces the deck's numbers within 2\% ($d_0$
+35.2 vs.\ 35.7\um; the deck averages the three seeds' resolutions, not their predictions).
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{$p_T$ [GeV]}\\
+\cmidrule(l){5-9}
+ & & all & barrel & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135\\
+\midrule
+\csname @@input\endcsname numbers/vs_sim_table.tex
+\midrule
+ & tracks & 12{,}053 & & 4{,}090 & 3{,}713 & 1{,}971 & 1{,}213 & 1{,}066\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 2.} 1$\sigma$ resolution; sim-hit $d_0$, $\phi$, $p_T$, $\eta$ on the displaced ($\pm$2\,mm) test tracks and $z_0$ on the prompt
+ones, as in the deck; the reco fit on the prompt ones (a fit's error does not depend on the true $d_0$). The deck's per-bin plots show
+the residual SD instead, which the tails make larger.
+\end{center}
+\begin{itemize}
+\item \textbf{The gap grows with $p_T$ because the reco resolution stops improving.} From 0--30 to $\geq$135\,GeV the sim-hit $d_0$ falls
+  18$\times$ (104 $\to$ 5.7\um), the reco $d_0$ 6.5$\times$ (256 $\to$ 39\um). Above 65\,GeV the reco $z_0$ (0.89--1.07\,mm) and $\eta$
+  ($17$--$21\times10^{-4}$) are flat: hit resolution sets them (PS macro-pixels 1.5\,mm long, 2S strips 5\,cm), not scattering.
+\item \textbf{Learning does not close it.} On reco hits the lookup table and the best nets of \texttt{reco-study} improve the robust fit by
+  1--21\% ($d_0$ 111 $\to$ 98\um, $p_T$ 2.99 $\to$ 2.36\%), against factors of 2--20 to the sim-hit results.
+\end{itemize}
+
+\begin{center}
+{\footnotesize (a) $d_0$}\\*\includegraphics[width=\linewidth]{plots/vs_sim_d0.png}\\[4pt]
+{\footnotesize (b) $z_0$}\\*\includegraphics[width=\linewidth]{plots/vs_sim_z0.png}\\[4pt]
+{\footnotesize (c) $\phi$}\\*\includegraphics[width=\linewidth]{plots/vs_sim_phi.png}\\[4pt]
+{\footnotesize (d) $p_T$}\\*\includegraphics[width=\linewidth]{plots/vs_sim_pt.png}\\[4pt]
+{\footnotesize (e) $\eta$}\\*\includegraphics[width=\linewidth]{plots/vs_sim_eta.png}\\[-2pt]
+{\footnotesize\textbf{Figure 2.} 1$\sigma$ resolution per true $|\eta|$ bin of 0.2 and $p_T$ group (bins with at least 20 tracks), same 12{,}053
+muon-gun test tracks: best sim-hit net (left), robust fit on reco stubs (middle), and their ratio (right).}
+\end{center}
+
+\section*{Why tracks get no fit}
+\texttt{unfitted.py} gives each track without a road fit the first reason that applies: its lower clusters span fewer than 3 layer groups
+(barrel layer, or disk and side); fewer than 3 of its 6 radius slots are filled (a slot keeps only its first simhit, so two disks in one
+radius bin give one point); fewer than 3 of its own stubs pass the window; the road picked fewer than 3.
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & tracks & fitted & $<$3 layers & hit slots & stub window & road\\
+\midrule
+prompt     & all                    & 32,562 & 82.2 & 11.5 & 0.6 & 2.2 & 3.5\\
+           & $p_T$ 2--3 GeV         & 21,516 & 81.0 & 11.8 & 0.6 & 2.4 & 4.3\\
+           & $p_T\geq10$ GeV        & 1,102 & 91.4 & 6.0 & 0.5 & 0.9 & 1.3\\
+           & $|\eta|<0.9$           & 12,721 & 85.6 & 9.4 & 0.2 & 1.9 & 2.8\\
+           & $|\eta|$ 1.6--2.4      & 10,132 & 78.4 & 14.0 & 1.1 & 2.8 & 3.7\\
+           & electrons              & 413 & 60.3 & 1.5 & 2.4 & 9.4 & 26.4\\
+           & pions                  & 20,041 & 87.4 & 6.4 & 0.6 & 2.1 & 3.5\\
+           & protons                & 4,187 & 81.3 & 9.5 & 0.8 & 3.4 & 4.9\\
+           & not $e,\mu,\pi,K,p$    & 1,684 & 4.8 & 94.5 & 0.3 & 0.5 & 0.0\\
+\addlinespace[2pt]
+secondary  & all                    & 6,678 & 47.6 & 45.8 & 1.2 & 2.7 & 2.8\\
+           & $p_T$ 2--3 GeV         & 4,083 & 50.7 & 40.8 & 1.4 & 3.8 & 3.3\\
+           & $p_T\geq10$ GeV        & 250 & 36.8 & 62.4 & 0.4 & 0.0 & 0.4\\
+           & electrons              & 3,061 & 25.9 & 66.9 & 1.1 & 2.2 & 4.0\\
+           & pions                  & 1,907 & 66.8 & 27.1 & 1.5 & 3.1 & 1.6\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 3.} Percent of the tracks in each row; prompt: $|d_{xy}|<1$\,mm. Muons (188 prompt) are all fitted. Muon gun: 99.9--100\% of
+the muons with $|\eta|<2.4$ are fitted, in every $|\eta|$ bin.
+\end{center}
+\begin{itemize}
+\item \textbf{Fewer than 3 layers} is the particle, not the pipeline: 94.5\% of the prompt tracks that are not $e,\mu,\pi,K,p$ (presumably
+  short-lived hyperons) and 6--10\% of prompt pions and protons (presumably nuclear interactions) leave clusters in fewer than 3 layers.
+  Secondaries are often produced too far out: 45.8\% of them, 67\% of the secondary electrons.
+\item \textbf{The road loses 26\% of prompt electrons}, presumably because bremsstrahlung bends them off the true helix of their production
+  point; a road that follows the stubs it has already found might keep them.
+\item \textbf{Hit slots:} 0.6\% of prompt tracks (1.1\% at $|\eta|$ 1.6--2.4). Small, but a slot per layer instead of per radius bin removes it.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.75\linewidth]{plots/err_ttbar_pu200.png}\\[-2pt]
+{\footnotesize\textbf{Figure 3.} Error distributions, all $t\bar t$ PU200 tracks that each fit reaches; entries beyond the range are in the edge bins.
+Tails: fraction beyond 3 resolutions from the median.}
+\end{center}
+
+\section*{Caveats and next steps}
+\begin{itemize}
+\item \textbf{The road is truth-seeded.} On the muon gun (no pileup, 10 muons per event) it beats the track's own stubs (same 60{,}181 tracks:
+  $d_0$ 108.4 vs.\ 111.8\um, $z_0$ 1.42 vs.\ 1.51\,mm), because it takes the stub nearest the true trajectory. The pileup cost above is a lower
+  bound; a tracklet-style finder (seed from stub pairs, then a road from the seed) would give the real one.
+\item \textbf{Scattering at 2--5\,GeV.} The $\chi^2$ removal fires on 31--50\% of the $t\bar t$ tracks below 5\,GeV (14--30\% above; 13--29\% and
+  3--19\% in the muon gun); median $\chi^2$/ndf 1.1--1.8 on $t\bar t$, 0.6--0.8 on the muon gun. Next: add the scattering term
+  (broken lines, \texttt{reco-study/fits.py}; no gain on the muon gun, which is mostly above 10\,GeV) and check whether the upper sensor then
+  helps $z_0$.
+\item \textbf{Fixed by the sample:} stub windows from muon-gun truth pairs, not the CMS stub-window tune; no stub-rate truncation at the front end;
+  3 points minimum (the L1 track finder asks for 4). 175 events: the $p_T\geq30$\,GeV column has 177 tracks.
+\item The lookup table, nets and BDTs of \texttt{reco-study} are trained on the muon gun; on $t\bar t$ they need the pipeline's learning stage.
+  The fit's FPGA cost (600--1100 DSP) is still a multiply count, not synthesis.
+\end{itemize}
+
+{\raggedright\footnotesize Code in \texttt{hls4ml/reco/reco-pipeline} (\texttt{PLAN.md}, \texttt{run.sh}, stages above) and \texttt{hls4ml/reco/stubs};
+outputs on lnx4555 in \texttt{claude\_autorun/outerML/hls4ml/reco/reco-pipeline/out}; numbers copied to \texttt{numbers/}, plots to \texttt{plots/}.\par}
+\end{document}
