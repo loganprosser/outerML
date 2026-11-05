@@ -1,0 +1,209 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Two-Gaussian model of the $d_0$ and $z_0$ error distributions}\\[2pt]
+\large Is the narrow/wide split barrel vs.\ $|\eta|\geq0.9$? (the histograms of the deck's ``Error distributions'' slide)}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Two Gaussians describe the shape but do not fit it.} $\chi^2/\text{ndf}=12.6$--17.2 for the four histograms (one Gaussian: 98--167).
+  Three Gaussians give 1.9--2.5 and four give 1.00--1.18 ($p=0.10$--0.47). The theorem behind the idea is that a mixture of $K$ Gaussians
+  approximates any smooth density as $K$ grows; it does not fix $K=2$. With 12k tracks, four are enough here.
+\item \textbf{The four fitted widths are spaced by 3--4$\times$} (FastFit $d_0$: 10, 36, 91, 284\um). The distribution is a continuous spread
+  of per-track widths, not two populations; two Gaussians are its coarsest summary.
+\item \textbf{Barrel vs.\ $|\eta|\geq0.9$ is not the split.} One Gaussian per region gives $\chi^2/\text{ndf}=71$--99, barely better than one
+  Gaussian for all tracks. Each region needs two Gaussians of its own (barrel: 83--89\% in a narrow Gaussian of $\sigma=11$--21\um). The wide
+  Gaussian is 82--90\% endcap tracks (all tracks: 63\%), but the narrow Gaussian is still about half endcap.
+\item \textbf{$p_T$ is the main driver.} One Gaussian per $p_T$ group gives $\chi^2/\text{ndf}=6.6$--15.6. The probability of the wide Gaussian
+  falls from 0.36--0.81 below 30\,GeV to 0.04--0.14 above 65\,GeV, as multiple scattering ($\propto1/p$) predicts. $|\eta|$ raises it
+  smoothly, most below 65\,GeV and above $|\eta|\approx1.3$, with no particular step at 0.9.
+\item \textbf{The tails are shared between $d_0$ and $z_0$.} 71--72\% of the tracks in the wide $d_0$ Gaussian are also in the wide $z_0$
+  Gaussian (32--36\% of all tracks are); the correlation of the two probabilities is 0.55--0.58, and 0.23--0.43 within one $p_T$ group.
+\item \textbf{The nets' own $\sigma$ absorbs most of the spread.} Error divided by the predicted $\sigma$ is fitted by two Gaussians at
+  $\chi^2/\text{ndf}=1.3$ (one Gaussian: 6.8--6.9): 90\% with width 0.79--0.84 and 10\% with width 1.77--1.88. A single-Gaussian loss
+  widens $\sigma$ for 90\% of the tracks to cover the other 10\%, consistent with the slightly conservative $\sigma$ heads
+  (73--76\% of these nets' errors inside $\pm1\sigma$, 68\% for an exact Gaussian $\sigma$).
+\end{itemize}
+\end{minipage}}
+
+\section*{Method}
+\textbf{Histograms.} Those of the deck's ``Error distributions'' slide (\texttt{p11c\_err.png} in \texttt{hits-deck/plots}; the runs of \texttt{make\_plots.py}, part 8):
+$d_0$ error on the 12{,}126 displaced test tracks (FastFit; the $256\times128$ net on FastFit + hit offsets) and $z_0$ error on the same tracks,
+prompt copy (FastFit; the $128\times128$ net). Float, 3-seed mean prediction. Error $=x_\text{pred}-x_\text{true}$; barrel $=|\eta_\text{true}|<0.9$
+(37\% of tracks); $p_T$ groups as in the deck (0--30, 30--65, 65--100, 100--135, $\geq$135\,GeV).
+
+\textbf{Fit.} $K=1$--4 Gaussians with free fractions, means and widths, fitted by binned Poisson maximum likelihood to 120 bins over the plotted
+window ($\pm600$\um\ for $d_0$, $\pm1500$\um\ for $z_0$; 0.9--2.4\% of tracks lie outside and are not fitted). Goodness of fit is the
+Baker--Cousins deviance $\chi^2=2\sum_i\left[\mu_i-n_i+n_i\ln(n_i/\mu_i)\right]$, $\text{ndf}=120-3K$, valid at low counts. Each track's
+probability of belonging to the wide Gaussian of the two-Gaussian fit is
+\[
+P_\text{wide}(x)=\frac{f_2\,\mathcal N(x;\mu_2,\sigma_2)}{f_1\,\mathcal N(x;\mu_1,\sigma_1)+f_2\,\mathcal N(x;\mu_2,\sigma_2)}.
+\]
+\textbf{Split test.} To ask whether a known track property makes the two Gaussians, each group of tracks (barrel/endcap, $p_T$ group, or both)
+is fitted with one Gaussian of its own, and the sum is compared with the histogram of all tracks. If the property were the cause, this sum
+would fit as well as the free two-Gaussian fit.
+
+\textbf{Check.} A synthetic mixture (70\% $\sigma=20$\um, 30\% $\sigma=120$\um, 12k tracks) is recovered to $<$1.5\um\ in the narrow width
+with $\chi^2/\text{ndf}<1.5$ (\texttt{fit.py}, run before every fit).
+
+\section*{Result}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{$\chi^2/\text{ndf}$, free Gaussians} & \multicolumn{3}{c}{$\chi^2/\text{ndf}$, one Gaussian per group} & \multicolumn{3}{c}{two Gaussians: narrow / wide}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Histogram & $K{=}1$ & 2 & 3 & 4 & barrel/endcap & $p_T$ & both & fraction & $\sigma$ [$\mu$m] & barrel share\\
+\midrule
+$d_0$ FastFit         & 98  & 12.6 & 1.9 & 1.02 & 76 & 6.6  & 6.9  & 64 / 36\% & 23 / 170 & 49 / 18\%\\
+$d_0$ $256\times128$  & 117 & 12.8 & 2.2 & 1.18 & 99 & 12.0 & 10.3 & 70 / 30\% & 19 / 154 & 46 / 18\%\\
+$z_0$ FastFit         & 133 & 15.7 & 2.4 & 1.00 & 77 & 9.9  & 6.0  & 61 / 39\% & 37 / 434 & 54 / 13\%\\
+$z_0$ $128\times128$  & 167 & 17.2 & 2.5 & 1.16 & 71 & 15.6 & 9.8  & 66 / 34\% & 28 / 397 & 52 / 10\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize ndf $=120-3K$ (one Gaussian per group: $120-3\times$groups, i.e.\ 114, 105, 90). Barrel share: fraction of each Gaussian's tracks
+(weighted by $P_\text{wide}$) with $|\eta|<0.9$; 37\% for all tracks.
+\end{center}
+
+The two-Gaussian fit also misplaces the $1\sigma$ resolution (half the 15.87--84.13\% interval) of the fitted window by $-10$ to $+3\%$
+(e.g.\ $z_0$ net: 63.0 vs.\ 69.9\um); four Gaussians reproduce it within 1.1\%. Both Gaussians of the FastFit $z_0$ fit sit at $+189$ to $+196$\um,
+so the known $z_0$ offset is a shift of the whole distribution, not a tail effect.
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{plots/fits.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} One (dotted) and two (solid; components dashed) Gaussians, log scale. Lower panels: (data $-$ fit)/$\sqrt{\text{fit}}$ for
+two Gaussians. The systematic excess at the shoulders (50--150\um\ in $d_0$, 100--400\um\ in $z_0$) and in the far tails is the third and fourth width.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth]{plots/regions.png}\\[-2pt]
+{\footnotesize\textbf{Figure 2.} Barrel and endcap tracks separately, each with its own two-Gaussian fit. Both regions have a narrow core and a wide tail;
+the endcap is wider in both.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/membership.png}\\[-2pt]
+{\footnotesize\textbf{Figure 3.} Mean $P_\text{wide}$ per $|\eta|$ bin of 0.2 (bins with $\geq$20 tracks), one line per $p_T$ group. Membership of the
+wide Gaussian is set mainly by $p_T$; $|\eta|$ adds to it smoothly, most below 65\,GeV.}
+\end{center}
+
+\section*{The two Gaussians as a function of $p_T$ and $|\eta|$}
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Ten parameters in $p_T$ and $|\eta|$ reproduce the full histograms.} Two Gaussians per track, with widths that follow
+  multiple-scattering scaling, fit each histogram at $\chi^2/\text{ndf}=0.99$--1.20: as well as four free Gaussians (1.00--1.18), and far
+  better than two (12.6--17.2). Per ($p_T$ group, $|\eta|$ bin), the function's $1\sigma$ resolution is within $-10$ to $+15\%$ of the data's
+  in 80\% of the 47 bins (median ratio 1.02--1.04).
+\item \textbf{The widths are pure scattering, with the expected $|\eta|$ dependence.} The constant terms are $\leq$1.7\um\ (truth hits carry
+  no measurement error). $\sigma\propto\cosh^k\!\eta\,/\,p_T$ with $k=0.53$--0.66 for $d_0$ and 1.22--1.41 for $z_0$, near the
+  multiple-scattering values for barrel layers, $\tfrac12$ and $\tfrac32$. The nets lower the scattering coefficient $b_n$: $d_0$ 1042
+  $\to$ 835\um\,GeV ($-20\%$), $z_0$ 1439 $\to$ 811\um\,GeV ($-44\%$).
+\item \textbf{$p_T$ and $|\eta|$ set how wide a track's error is, not whether it is in the tail.} With widths per track, the wide Gaussian
+  is a 3--4\% tail (1.3--7.6\% between the 5th and 95th percentile of tracks) at 2.8--4.5$\times$ the narrow width, almost independent
+  of $p_T$ and $|\eta|$. The function's tail probability identifies tail tracks with AUC 0.51--0.65 (0.5 = no information). The $p_T$
+  dependence of the wide-Gaussian membership in Figure 3 is the width scaling.
+\item \textbf{The nets' $\sigma$ outputs add nothing beyond $p_T$ and $|\eta|$.} Using each net's own $\sigma$ in place of the function
+  changes the log-likelihood by $\leq$0.003 per track, against a gain of 0.48--0.71 per track for the function over constant Gaussians;
+  the net's $\sigma$ does not identify tail tracks either (AUC 0.49--0.58). Shown for these two float nets, not for the FPGA nets.
+\end{itemize}
+\end{minipage}}
+
+\textbf{Model} (\texttt{kernel.py}). Per track, with FastFit $p_T$ (2.3\% spread around the truth) and FastFit $|\eta|$:
+\[
+\begin{gathered}
+x\sim(1-w)\,\mathcal N(\mu,\sigma_n)+w\,\mathcal N(\mu,\sigma_w),\qquad
+w=\frac{1}{1+e^{-[c_0+c_1\ln(p_T/30\,\text{GeV})+c_2(|\eta|-1)]}},\\
+\sigma_n^2=a_n^2+\Big(\frac{b_n\cosh^{k_n}\!\eta}{p_T}\Big)^2,\qquad
+\sigma_w^2=\sigma_n^2+a_w^2+\Big(\frac{b_w\cosh^{k_w}\!\eta}{p_T}\Big)^2.
+\end{gathered}
+\]
+Unbinned maximum likelihood over the tracks inside the window of Figure 1, each track's density truncated to the window; best of three starts.
+For multiple scattering in a barrel layer, $\sigma_{d_0}\propto1/(p\sin^{3/2}\theta)=\cosh^{1/2}\!\eta/p_T$ and $\sigma_{z_0}\propto1/(p\sin^{5/2}\theta)=\cosh^{3/2}\!\eta/p_T$.
+\textbf{Kernel cross-check:} at $p_T=8$, 20, 45, 110\,GeV and $|\eta|=0.1$--2.3, the same two Gaussians with constant parameters, fitted to all
+tracks weighted by $\exp\{-\tfrac12[(\ln(p_T/p_{T,0})/0.3)^2+((|\eta|-\eta_0)/0.1)^2]\}$, widths scaled as $1/p_T$ within the kernel; points
+with $\geq$300 effective tracks only. \textbf{Tail identification:} the AUC is the probability that a tail track scores above a core track, each
+track counted as tail with its posterior probability. \textbf{Check:} errors generated from a known function at the test tracks' $p_T$ and
+$|\eta|$ (5 copies) are fitted back to within 8\% in $\sigma_n$ and $\sigma_w$ and 0.05 in $w$ at three test points.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Histogram & $b_n$ [$\mu$m\,GeV] & $k_n$ & $b_w$ [$\mu$m\,GeV] & $k_w$ & $w$, median & $\sigma_w/\sigma_n$ at $\eta=0$ & $\chi^2/\text{ndf}$ & $\Delta\ln L$ per track & AUC of $w$\\
+\midrule
+$d_0$ FastFit         & 1042 & 0.66 & 2708 & 0.71 & 3.0\% & 2.8 & 1.20 & 0.52 & 0.65\\
+$d_0$ $256\times128$  & 835  & 0.53 & 2875 & 0.43 & 3.8\% & 3.6 & 1.14 & 0.48 & 0.51\\
+$z_0$ FastFit         & 1439 & 1.22 & 3827 & 1.34 & 4.1\% & 2.8 & 0.99 & 0.62 & 0.57\\
+$z_0$ $128\times128$  & 811  & 1.41 & 3582 & 0.76 & 4.1\% & 4.5 & 1.11 & 0.71 & 0.61\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize Constant terms $a_n$, $a_w\leq1.7$ and $\leq5.8$\um. $\chi^2/\text{ndf}$: the function's predicted histogram against Figure 1's, ndf $=120-10$.
+$\Delta\ln L$: gain over two constant Gaussians, in nats.
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/kernel_bins.png}\\[-2pt]
+{\footnotesize\textbf{Figure 4.} $1\sigma$ resolution per $p_T$ group and $|\eta|$ bin of 0.2: data (markers, all tracks) and the function's prediction
+for the same tracks (lines). The function is slightly high in the $p_T\geq100$\,GeV groups ($+2$ to $+13\%$); the worst bins are off by 26--41\%.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.86\linewidth]{plots/kernel_function.png}\\[-2pt]
+{\footnotesize\textbf{Figure 5.} Narrow $\sigma$, wide $\sigma$ and wide fraction against $|\eta|$ at four $p_T$: kernel estimate (markers) and the
+function (lines). The narrow width follows the function closely; the wide width and fraction scatter more, because the 3--4\% tail has few
+tracks per kernel point (the fraction is capped at 0.5). There are few tracks near 8\,GeV in this sample.}
+\end{center}
+
+\section*{Before the NN: a width table and a garbage gate (truth hits)}
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (\texttt{gate.py}; FastFit and the chosen FPGA nets, fixed point: $d_0$ $16\times16$ on displaced, $z_0$ $8\times8$ on prompt tracks)
+\begin{itemize}
+\item \textbf{A table in FastFit $p_T$ and $|\eta|$ gives calibrated uncertainties before the net runs.} The function above, refitted to each
+  estimator, puts 68.6--69.4\% of the errors inside its 68\% interval and 94.9--95.5\% inside its 95\% interval, and 66--73\% / 94--97\% in every
+  $p_T$ group. The FPGA nets' own $\sigma$ is conservative: 74\% inside $\pm1\sigma$ (71--81\% per $p_T$ group). By log-likelihood the table is
+  as good as the $\sigma$ outputs or slightly better ($d_0$: 0.0014, $z_0$: 0.0056 nats per track), so the $\sigma$ outputs can be dropped.
+\item \textbf{The table also says in advance when an estimate will be too coarse to use.} The FPGA $d_0$ net's 68\% half-width is 95\um\ (median)
+  below 30\,GeV and 5.9\um\ above 135\,GeV; only 16\% of tracks are expected below the 9\um\ spread of real (prompt) $d_0$. $z_0$: 270\um\ below
+  30\,GeV, 5.9\um\ above 135\,GeV.
+\item \textbf{The rare bad estimates cannot be flagged in advance.} ``Garbage'' = error beyond 3 of the table's 68\% half-widths: 1.0--1.4\% of tracks.
+  From $p_T$ and $|\eta|$, a cross-validated boosted-tree gate is no better than chance (AUC 0.49--0.51). Adding the FastFit hit residuals
+  (per hit: distance to the circle, $z$ residual to the line) flags FastFit's garbage well for $z_0$ (AUC 0.82: flagging 10\% of tracks catches
+  59\% of it) and partly for $d_0$ (0.69, 38\%), but not the nets' (0.60 and 0.55; 20\% and 11\%, where 10\% is chance): the nets already use
+  what the residuals show.
+\end{itemize}
+\end{minipage}}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/gate_roc.png}\\[-2pt]
+{\footnotesize\textbf{Figure 6.} Garbage gate, 5-fold cross-validated: fraction of garbage tracks flagged against fraction of good tracks flagged.
+Dashed line: flagging 10\% of tracks. Dotted: $p_T$ and $|\eta|$ only; solid: plus the FastFit hit residuals.}
+\end{center}
+
+\textbf{Caveat.} All of this is on truth hits (\texttt{simhit\_x/y/z}), where the only error is scattering. Reco hits add hit resolution (a constant
+term in the table) and wrong, merged or missing clusters, which the residuals may well flag. The same ntuple holds them (\texttt{ph2\_x/y/z} with
+their error matrices, linked hit by hit through \texttt{simhit\_hitIdx}).
+
+\section*{Status of the five next steps}
+\begin{enumerate}
+\item \textbf{What puts a track in the tail:} the hit residuals explain FastFit's tail, not the nets' (Figure 6). On truth hits the nets' remaining
+  1.4\% looks random with respect to every input available. Repeat on reco hits.
+\item \textbf{One tail flag for $d_0$ and $z_0$:} no input predicts the nets' tail, so there is nothing to flag yet.
+\item \textbf{Width table on the FPGA:} works (calibrated per $p_T$ group, likelihood $\geq$ the $\sigma$ outputs). Recommended in place of the $\sigma$ outputs.
+\item \textbf{Mixture loss:} lower priority; the table already gives calibrated intervals.
+\item \textbf{Reco hits:} done for $d_0$ and $z_0$, see \texttt{hls4ml/reco/reco-hits/summary.pdf}. There the residual gate works (AUC 0.90--0.95)
+  and the nets' $\sigma$ beats the $p_T$/$|\eta|$ table, so items 1 and 3 above hold for truth hits only.
+\end{enumerate}
+
+\footnotesize Code in \texttt{hls4ml/two-gauss}: \texttt{fit.py} (Figures 1--3), \texttt{kernel.py} (Figures 4--5), \texttt{gate.py} (Figure 6); numbers in
+\texttt{tables/}, plots in \texttt{plots/}. Runtimes 30\,s, 3\,min and 3\,min on the laptop.
+\end{document}
