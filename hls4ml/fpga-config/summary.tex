@@ -1,0 +1,274 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{FPGA-sized nets for all five track parameters, using the hits}\\[2pt]
+\large Leak-free training, fixed point, DSP cost, and checks against bigger nets, BDTs and more data: what to build on the VU13P}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Recommended: about 256 DSPs for all five parameters (2.1\% of a VU13P).} Small nets that correct FastFit: $d_0$ $16\times16$, $z_0$, $\phi$, $\eta$
+  $8\times8$ on FastFit + 4 inner-hit fits, $p_T$ $8\times8$ on FastFit + per-hit offsets; the extra inputs cost 11 DSPs. Fixed point, 18/18/20 bits.
+\item \textbf{$d_0$ measures and never collapses:} 51.1$\to$35.7\um, barrel 16.3$\to$13.1\um\ on displaced tracks, slope 1.04 on real prompt tracks.
+  \textbf{$z_0$ improves for the first time:} 112.3$\to$74.3\um, barrel 24.5$\to$14.1\um.
+\item \textbf{$\phi$, $p_T$ and $\eta$ are measured too:} the nets give the same widths on untouched prompt tracks as on the re-propagated displaced
+  ones, their corrections have the right size (median-calibration slope 0.90--1.08, all $|\eta|$ and barrel), they beat FastFit in every $|\eta|$ and $p_T$ bin (one $|\eta|$ bin
+  ties for $p_T$) and at every $|d_0|$ up to 2\,mm, and their predicted $\sigma$ covers 72--73\% / 96\% of tracks at 1 / 2$\sigma$.
+\item \textbf{Most of the all-$|\eta|$ $\phi$ and $p_T$ gain needs no net, but the barrel gain does.} FastFit's $p_T$ reads high by up to +4.9\% at large $|\eta|$: a table of the median correction
+  per $|\eta|$ bin (0 DSP) takes the $p_T$ $1\sigma$ resolution from 1.92 to 1.09\%. A table per charge, $\eta$ and curvature takes $\phi$ from 0.304 to 0.246\,mrad
+  (endcap): 82\% and 92\% of the nets' all-$|\eta|$ gain, but only 13\% and 36\% of their barrel gain. The hits add 5\% ($\phi$), 6.5\% ($p_T$) and
+  14\% ($\eta$, where no table helps) beyond the best table, in the barrel and up to $|\eta|\approx2$; in the far endcap the net equals the table.
+\item \textbf{Bigger nets do not help:} with the size picked on the holdout tracks, nets up to $128\times128$ (30--35\% of the chip) gain
+  at most 3\% ($p_T$: 1.02$\to$0.99\% at $32\times32$, 6$\times$ the DSPs) and $\leq$1\% elsewhere; for $d_0$ the holdout picks the $16\times16$ itself.
+  More data helps little too: with a quarter of the training tracks the nets lose at most 3\% ($16\times16$) or 4.4\% ($64\times64$).
+  Nets and BDTs stop at the same widths on the same inputs: within a few per cent, the limit is what these inputs carry, not the model.
+\item \textbf{BDTs (XGBoost) reach the same accuracy, in LUTs instead of DSPs.} At the same share of the chip as each chosen net they are within about 2\%
+  ($z_0$: 1\% better); the best BDTs in the sweep tie the best nets (the $p_T$ one needs 22\% of the LUTs). All five as BDTs: $\approx$20k LUTs (1.2\% of the VU13P, a
+  conservative estimate) and no DSPs beyond the 11 for the inputs. They need the hits as much as the nets do, and they give no per-track $\sigma$.
+  Much larger BDTs (up to 3000 trees of depth 10, trained as large ensembles usually are) gain at most 2.6\% (barrel 4.6\%) over the chosen
+  nets, for 6--51\% of the LUTs.
+\item \textbf{Caveat that decides the design: these are truth hits (scattering only, no measurement error).} Real stubs measure $z$ to $\sim$0.4\,mm (PS):
+  keep the small nets (or BDTs), which learn the inner-vs-all weighting, and retrain them on stub-level data.
+\end{itemize}
+\end{minipage}}
+
+\section*{What carried over from the hits-signal study}
+\begin{itemize}
+\item \textbf{Train on the leak-free flat $\pm$2\,mm $d_0$ prior} (re-propagated hits, all inputs recomputed), so the nets have to measure; check on real prompt tracks.
+\item \textbf{Give the hits as \um\ offsets from the FastFit helix}, not raw coordinates.
+\item \textbf{Separate nets per parameter} (in a shared net $z_0$ starves $d_0$).
+\end{itemize}
+
+\section*{Setup}
+\textbf{Data} (\texttt{data.py}, \texttt{truth.py}): the hits-signal datasets (identical rows) plus the true $z_0$, $c$, $\eta$ and $\phi$. Training: 1.4M rows
+(43.7k tracks $\times$ 32 displacements); checkpoint, size and BDT selection on 4{,}850 held-out tracks; tests on the same 12{,}126 tracks, prompt (hits untouched)
+and displaced.
+
+\textbf{Inputs}, all relative to FastFit and in \um:
+\begin{itemize}
+\item \emph{FastFit} (5): $c$, $\eta$, $\phi$ (innermost hit at $\phi=0$), $d_0$, $z_0$.
+\item \emph{xy offsets} / \emph{z offsets} (6 + 6 mask bits): each hit's distance to FastFit's circle / residual to its $z(s)$ line. On the FPGA the xy offset
+  is the Kasa fit's own algebraic residual over $2R$: exact to 0.03\um\ (worst of 63k hits), $\approx$5 DSP for all offsets (\texttt{features\_cost.py}).
+\item \emph{inner-hit fits} (4, \texttt{classic.py}): $d_0$ of a circle with FastFit's radius through the 2 innermost hits; $d_0$ of the circle through the
+  3 innermost hits; $z_0$ of the line through the 2 innermost hits; $z_0$ from the innermost hit with FastFit's slope. $\approx$30 multiplies (6--7 DSP; 6 counted),
+  3 square roots and 2 divisions (LUTs).
+\end{itemize}
+
+\textbf{Targets} (\texttt{train.py}): $d_0$: true $d_0$ (FastFit $d_0$ is an input). The others are corrections to FastFit: $z_0$ in \um, $\phi$ in $\mu$rad
+(canonical frame, so this is also the error of the global $\phi_0$), $p_T$ as \% of FastFit's curvature ($|c_\text{true}/c_\text{FastFit}|-1$; no test track has the wrong
+charge), $\eta$ in $10^{-4}$. Scores: $1\sigma$ resolution (half the 16--84\% range) of the error; for $p_T$ of $p_T^\text{pred}/p_T^\text{true}-1$.
+
+\textbf{Nets} (\texttt{train.py}): two ReLU layers of 4 to 128 with a mean and a $\sigma$ head (Gaussian NLL), 300k AdamW steps of batch 512, 3 learning rates
+$\times$ 3 seeds, best-holdout checkpoint; per configuration the learning rate with the best holdout loss, 3-seed mean. Fixed point with the integer bits
+calibrated on the holdout (\texttt{quantize.py}). 1{,}206 nets with full data, plus 360 for the learning curve. The nets added in this round ($32\times32$ and
+larger for $\phi$, $p_T$, $\eta$; the $64\times64$ $d_0$, $z_0$ nets with inner-hit fits; all $128\times128$ and learning-curve nets) ran 200k steps by mistake;
+their best checkpoints come at a median 13--36\% of the run, as for the 300k runs of the same sizes (15--33\%), so the shorter run does not limit them.
+The recommended sizes were set by hand from the scans (the smallest net on the plateau); the holdout picks in the scaling table are automatic.
+
+\textbf{BDTs} (\texttt{bdt.py}): XGBoost, the same rows, targets and clipping, all five as corrections to FastFit, absolute-error loss (best of four
+losses in a pilot), depth 3/4/6/8, 10 to 400 trees, learning rate 0.1 or 0.3 picked on the holdout. Fixed point as conifer would run it: every input
+cast to its own 18-bit format (thresholds on that grid), leaf scores rounded to 20 bits and summed. Leaf rounding changes the $1\sigma$ resolution by $\leq$0.08\%; a refit on uncast inputs differs by $-$0.3 to
++1.0\% (this includes fit-to-fit variation).
+
+\textbf{Cost model.} Nets: DSPs $=\lceil$multiplies per track $\times\,22/108\rceil$ (22 tracks per nonant, 108 clocks per event at 240\,MHz, TMUX\,18),
+multiplies $= n_\text{in}h_1 + h_1h_2 + 2h_2$. BDTs: no DSPs; LUTs per tree $\approx(2^D-1)\cdot 15 + 18$ for depth $D$ and 18 bits (comparators, leaf
+multiplexer, adder), one instance per nonant at one track per clock. The conifer paper's synthesized BDTs (Summers et al., JINST 15 P05026, VU9P, 18 bits)
+use 1.2--1.4$\times$ fewer LUTs than this at every depth, and about half as many again at 14 bits or fewer. FastFit itself is not counted. No synthesis of our own yet.
+
+\section*{Result: what to build}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrcc@{}}
+\toprule
+ & build & DSP & FastFit & chosen \\
+\midrule
+\csname @@input\endcsname tables/config.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $1\sigma$ resolution, all $|\eta|$ (barrel $|\eta|<0.9$), fixed point; $z_0$ on prompt tracks, the others on displaced tracks (prompt agrees, below).}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrccccc@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{$d_0$ (displaced test)} & \multicolumn{2}{c}{$z_0$ (prompt test)} \\
+Tier & $d_0$ & $z_0$ & DSP & $1\sigma$ res. & barrel & prompt slope & $1\sigma$ res. & barrel \\
+\midrule
+FastFit & -- & -- & 0 & 51.1 & 16.3 & 1.25 & 112.3 & 24.5 \\
+\csname @@input\endcsname tables/tiers.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $d_0$ and $z_0$ tiers. FF = FastFit; off.\ = per-hit offsets; inner fits = the 4 inner-hit fits. $1\sigma$ resolutions in \um. Prompt slope: the $d_0$ estimate vs.\ true $d_0$
+on real prompt tracks ($\approx$1 = measures, $\ll$1 = collapses to 0). DSP: both nets + inner-hit fits ($\approx$6) + hit offsets ($\approx$5) when used.}
+\end{center}
+
+\section*{$d_0$: it measures}
+\includegraphics[width=\linewidth]{plots/no_collapse.pdf}
+{\footnotesize Barrel prompt test tracks by true $p_T$. Top: FastFit. Middle: a prompt-trained net (flat clouds: it predicts $\approx$0).
+Bottom: the recommended $d_0$ net, fixed point: tilted clouds, slope 0.93--1.03 above 30\,GeV (0.73 below, the same as FastFit: those tracks scatter too much for any method).}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+true $p_T$ [GeV] & tracks & FastFit & $16\times16$ FastFit only & $16\times16$ FastFit + inner-hit fits \\
+\midrule
+\csname @@input\endcsname tables/chosen_by_pt.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Barrel $d_0$ $1\sigma$ resolution [\um] on displaced test tracks. Low-$p_T$ tracks scatter most and stay hard for every method.}
+\end{center}
+
+\includegraphics[width=\linewidth]{plots/chosen_vs_eta.pdf}
+{\footnotesize $1\sigma$ resolution vs.\ $|\eta|$. In the barrel the inner-hit circle alone already matches the net; the net's gain over it is in the endcap.
+For $z_0$, the 2-innermost-hit line and the net agree everywhere (on truth hits).}
+
+\section*{$\phi$, $p_T$ and $\eta$: measured, not learned from the sample (\texttt{other.py})}
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{tables, no net (0 DSP)} & $8\times8$ net & \multicolumn{2}{c}{chosen net} \\
+ & FastFit & per $|\eta|$ & per charge, $\eta$, $c$ & without hits & displaced & prompt \\
+\midrule
+\csname @@input\endcsname tables/other_res.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $1\sigma$ resolution, all $|\eta|$ (barrel), fixed point. Tables: median correction per FastFit $|\eta|$ bin (holdout), or per charge $\times$ signed $\eta$ $\times$
+$|c|$ quartile (208 cells, training tracks). ``Prompt'': the same net on the untouched prompt tracks.}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+check of the chosen net & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$] \\
+\midrule
+\csname @@input\endcsname tables/other_checks.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Displaced test unless marked, 3-seed means. Calibration slope: median true correction vs.\ median predicted one in the central 8 deciles
+of the prediction (1 = right size; a least-squares slope is dominated by the tails, and cutting on the true value biases it low). Bins: 13 of 0.2 in
+$|\eta|$, 5 in $p_T$, and $|d_0|$ 0--0.5, 0.5--1, 1--1.5, 1.5--2\,mm. Last row: the largest median error in any $|\eta|$ bin over that bin's $1\sigma$ resolution.}
+\end{center}
+
+\includegraphics[width=\linewidth]{plots/other_vs_eta.pdf}
+{\footnotesize $1\sigma$ resolution per $|\eta|$ bin, prompt (lines) and displaced (open) test. Within one bin a table only shifts the centre, so the $p_T$ table's
+gain (1.92$\to$1.09\%) appears only across bins (all-$|\eta|$ width). For $\phi$ the full table matches the net without hits: that net's endcap gain is a
+FastFit systematic. The net with hits is lower in the barrel and middle $|\eta|$ for all three; in the far endcap it equals the table.}
+
+\begin{itemize}
+\item \textbf{No sample artifact:} the prompt test tracks are untouched simulation, and the chosen nets score the same there as on the re-propagated displaced tracks.
+\item \textbf{No collapse:} the corrections have the right size in all three (a collapsed net would give a slope $\gg$1 here: big true corrections, small predicted ones).
+\item \textbf{Fixed point is free:} the chosen nets are within 0.02\% of float (every $\phi$, $p_T$, $\eta$ configuration within 0.5\% on the 3-seed mean; single nets up to 1.7\%).
+\item \textbf{In the central 80\% of predictions $\phi$ and $\eta$ over-correct by $\sim$10\%} (slope 0.90--0.92); in the tails they under-correct
+  (least-squares slopes 1.22 and 1.13; $p_T$ 1.04). A mild miscalibration, consistent with the overfitting seen in all hit nets (43.7k training tracks).
+\end{itemize}
+
+\section*{Would more resources help? Bigger nets, more data, BDTs (\texttt{scaling.py})}
+\begin{center}\includegraphics[width=0.8\linewidth]{plots/scaling.pdf}\end{center}
+{\footnotesize $1\sigma$ resolution vs.\ share of the VU13P: nets by DSPs (sizes $4\times4$ for $d_0$, $z_0$ or $8\times8$ for $\phi$, $p_T$, $\eta$, up to $128\times128$, which has only the inner-hit-fit inputs), BDTs by
+estimated LUTs (the configurations whose holdout $1\sigma$ resolution beats every cheaper one). Star: the chosen net. Orange dotted: the $\sim$2k-DSP budget.}
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccrcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{chosen net} & \multicolumn{2}{c}{best net, any size} & \multicolumn{2}{c}{BDT, same chip share} & \multicolumn{2}{c}{best BDT} \\
+ & FastFit & $1\sigma$ res. & DSP & $1\sigma$ res. & size, DSP & $1\sigma$ res. & trees$\times$depth, LUTs & $1\sigma$ res. & trees$\times$depth, LUTs \\
+\midrule
+\csname @@input\endcsname tables/scaling.tex
+\bottomrule
+\end{tabular}}\\[2pt]
+{\footnotesize $1\sigma$ resolution all $|\eta|$ (barrel), fixed point, on the test tracks; every ``best'' is picked on the holdout tracks. Same chip share: a BDT whose LUT
+share is at most the chosen net's DSP share. LUT shares use the conservative estimate above.}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$16\times16$, chosen inputs} & \multicolumn{3}{c}{$64\times64$, chosen inputs} \\
+training tracks & 25\% & 50\% & 100\% & 25\% & 50\% & 100\% \\
+\midrule
+\csname @@input\endcsname tables/learning.tex
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Learning curve: the same nets trained on a random 25\% or 50\% of the training tracks (all their displaced copies). $1\sigma$ resolution all $|\eta|$ (barrel).}
+\end{center}
+
+\textbf{Is it the data? Barely.} With a quarter of the training tracks the $16\times16$ nets lose at most 3\% ($p_T$; $z_0$ 1.4\%,
+$\phi$ 1.1\%, $\eta$ 0.4\%, $d_0$ nothing); the $64\times64$ nets lose at most 4.4\% ($p_T$), and the last doubling of the data gains
+them 0.5--2.2\%, and these gains do not shrink yet, so more simulated tracks could help the larger nets by a few per cent. (The 16$\times$16 points at
+25 and 50\% ran 200k steps against 300k at 100\%, which if anything overstates their data effect.) Nets and BDTs, two different model families,
+stop at the same $1\sigma$ resolutions on the same inputs: within a few per cent the limit is what these inputs carry. Better inputs, real stubs, or a
+scattering-aware fit could move it; deeper nets were not tried.
+
+\textbf{Would much larger BDTs help? Barely.} The sweep above stops at 400 trees and uses learning rates 0.1 and 0.3 without
+regularization, so its largest BDTs overfit. \texttt{bdt.py --big} trains them as large ensembles usually are: all inputs, depth 4, 6, 8 or 10,
+learning rate 0.03 or 0.1 (picked on the holdout for each depth and tree count), up to 3000 trees, each tree on 70\% of the training rows and
+80\% of the inputs, at least 100 rows per leaf; LUTs counted on each tree's actual splits. Against the chosen nets, the best BDT of any size
+(picked on the holdout) improves the $1\sigma$ resolution by $+0.9\%$ (barrel $-1.0\%$) for $d_0$ at 8.3\% of the LUTs, $-0.2\%$ ($+3.0\%$)
+for $z_0$ at 5.6\%, $+1.8\%$ ($+1.9\%$) for $\phi$ at 34\%, $+2.4\%$ ($+4.6\%$) for $p_T$ at 17\% and $+2.6\%$ ($+2.9\%$) for $\eta$ at 51\%
+(improvement $= 1 -$ BDT/net, positive is better): together 116\% of the chip's LUTs. Capped at 5\% of the LUTs each, the improvement is
+$-0.9\%$ to $+1.4\%$ (barrel $-0.6\%$ to $+3.0\%$), 20\% of the LUTs for all five. The nets' seed-to-seed spread is 0.2--1\%, and each BDT setting was trained once. Larger BDTs, like larger nets, do not move the limit.
+
+\section*{Full scans (fixed point, 3-seed mean $\pm$ sd)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrccccc@{}}
+\toprule
+$d_0$ inputs & size & $n_\text{in}$ & DSP & $1\sigma$ res. & barrel & endcap & float $1\sigma$ res. & prompt slope \\
+\midrule
+\csname @@input\endcsname tables/scan_d0.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrccccc@{}}
+\toprule
+$z_0$ inputs & size & $n_\text{in}$ & DSP & $1\sigma$ res. & barrel & endcap & float $1\sigma$ res. & bias \\
+\midrule
+\csname @@input\endcsname tables/scan_z0.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrcccccc@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{$\phi$ [mrad]} & \multicolumn{2}{c}{$p_T$ [\%]} & \multicolumn{2}{c}{$\eta$ [$10^{-4}$]} \\
+inputs & size & $n_\text{in}$ & DSP & $1\sigma$ res. & barrel & $1\sigma$ res. & barrel & $1\sigma$ res. & barrel \\
+\midrule
+\csname @@input\endcsname tables/scan_other.tex
+\bottomrule
+\end{tabular}}\\[2pt]
+{\footnotesize $\phi$, $p_T$, $\eta$ on the displaced test.}
+\end{center}
+
+\section*{What was not done}
+\begin{itemize}
+\item \textbf{Real stubs.} Truth hits only. The inner-hit advantage comes from scattering with no measurement error; with real stub resolution the best
+  weighting shifts towards using all hits. This is the most important next step, and the reason to keep nets (or BDTs) rather than hard-coded 2-hit fits.
+\item \textbf{Synthesis.} DSPs are from the multiply count and BDT LUTs from a model checked only against published conifer results; latency, the LUTs of
+  the nets and of the square roots and divisions, and routing are not measured. hls4ml / conifer and Vivado next.
+\item \textbf{A per-track $\sigma$ from BDTs} (e.g.\ a second BDT for the error size), and narrower bit widths for BDTs (about half the LUTs at $\leq$14 bits).
+\item \textbf{Fewer bits for the nets} (one DSP48E2 per multiply either way) and \textbf{quantization-aware training} (post-training quantization is
+  already within 0.4\um\ of float for the recommended $d_0$ and $z_0$ nets).
+\item \textbf{Deeper nets} (three or more layers) were not tried.
+\end{itemize}
+
+\section*{Files}
+\texttt{hls4ml/fpga-config/}: \texttt{data.py}, \texttt{truth.py} (true $c$, $\eta$, $\phi$), \texttt{classic.py} (inner-hit fits), \texttt{features\_cost.py},
+\texttt{train.py} (batched GPU training: \texttt{--hidden}, \texttt{--targets}, \texttt{--sets}, \texttt{--frac}), \texttt{quantize.py} (holdout-calibrated fixed point),
+\texttt{analysis.py} ($d_0$, $z_0$), \texttt{other.py} ($\phi$, $p_T$, $\eta$ and their checks), \texttt{bdt.py} (XGBoost, \texttt{codex/.venv}; \texttt{--big}: the large BDTs, \texttt{tables/bdt\_big\_*.json}), \texttt{scaling.py};
+\texttt{runs/} (weights and fixed-point bits in each \texttt{.json}), \texttt{tables/}, \texttt{plots/}, \texttt{logs/}. From \texttt{outerML}:\\
+{\footnotesize\texttt{PYTHONPATH=small-NN:small-NN/z0d0\_64x64 ../SimToRecoDL/venv/bin/python hls4ml/fpga-config/data.py}\\
+then \texttt{truth.py}, \texttt{classic.py}, \texttt{train.py --hidden N N}, \texttt{quantize.py}, \texttt{analysis.py}, \texttt{other.py}; then\\
+\texttt{codex/.venv/bin/python hls4ml/fpga-config/bdt.py}; then \texttt{scaling.py}.}
+
+\end{document}

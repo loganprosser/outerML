@@ -1,0 +1,4 @@
+128x128: trained 90 nets in 48.5 min
+/Users/logan/Documents/dev/classe/trackDL/outerML/hls4ml/fpga-config/train.py:210: RuntimeWarning: overflow encountered in exp
+  res[f"{tag}_{nm}_sigma_um"] = np.exp(0.5 * lv[:, 0]) * ys[ti]
+128x128: done in 48.8 min
