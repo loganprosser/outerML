@@ -1,0 +1,175 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,enumitem,textcomp,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,\textmu m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Predicting the track parameters from reco hits}\\[2pt]
+\large Cluster choice, the FPGA fit recipe, the hit-error floor, the beam line, and ttbar with 200 pileup}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (1$\sigma$ resolution, all tracks; starting point: the reco study's robust fit + lookup table)
+\begin{itemize}
+\item \textbf{Choose each cluster by the fit, not by the extraction order.} On 27\% of muon tracks a simhit made several clusters and the
+  extraction took the first; on 15\% the fit prefers another one. Taking the combination with the lowest fit $\chi^2$ gives what a perfect
+  (simhit-matched) choice gives:
+  $d_0$ 102 $\to$ 97\um\ (perfect: 97), $\phi$ 0.459 $\to$ 0.431\,mrad, $p_T$ 2.44 $\to$ 2.33\%, $z_0$ 1.48 $\to$ 1.44\,mm, $\eta$
+  20.1 $\to$ 19.6 $\times10^{-4}$ (Table~1, Fig.~1).
+\item \textbf{The FPGA recipe keeps it.} 2 Gauss-Newton steps, one hit removal and 1 more step on the chosen clusters are within 1\% of the
+  converged fit for every parameter. Not synthesised: lnx4555 has no Vivado or Vitis HLS.
+\item \textbf{On muons the fit is close to what the hit errors allow}: error / predicted $\sigma$ has width 0.9--1.1 in the barrel and
+  0.7--1.1 above 65\,GeV; 1.1--1.5 in the endcap and 1.2--2.4 below 30\,GeV, where multiple scattering matters (Fig.~2).
+\item \textbf{The beam line sharpens prompt tracks}: $d_0 = 0 \pm 10$\um\ as one more measurement, used where it raises $\chi^2$ by less than 9:
+  $\phi$ 0.431 $\to$ 0.227\,mrad, $p_T$ 2.33 $\to$ 1.51\%, $z_0$ 1.44 $\to$ 1.30\,mm on prompt muons (Table~2). It costs displaced tracks:
+  $d_0$ 97 $\to$ 111\um\ on the $\pm$2\,mm sample. A displaced-track trigger should keep the free fit's $d_0$.
+\item \textbf{ttbar with 200 pileup changes the picture.} Its tracks have a median $p_T$ of 2.5\,GeV (muon test tracks: 45\,GeV) and the fit's
+  predicted errors are 9--15 times too small: multiple scattering dominates. Modelling it (the reco study's G fit, which changes nothing on
+  muons) plus the beam line where it fits: $\phi$ 5.08 $\to$ 2.33\,mrad, $z_0$ 4.07 $\to$ 2.86\,mm, $\eta$ 55.5 $\to$ 46.0 $\times10^{-4}$,
+  $p_T$ 2.32 $\to$ 2.12\% (1.61\% with a lookup table), prompt $d_0$ 10\um\ (Table~3, Fig.~3).
+\item \textbf{Recommended pipeline}: clusters chosen by the fit residual; a hit-error-weighted fit that includes multiple scattering (a
+  Kalman-filter-style fit); the beam line where it fits for prompt tracks, the free fit kept for displaced ones; a lookup table for $p_T$.
+  Tune and test on a realistic sample (ttbar), not the muon gun.
+\end{itemize}
+\end{minipage}}
+
+\section*{What was tested}
+\begin{enumerate}[nosep]
+\item \textbf{The robust fit as the base}, in its fixed FPGA form (\texttt{reco-study/lin.py}), with the lookup table on top. Cost: synthesis.
+\item \textbf{The cluster choice.} The extraction keeps the first cluster of each simhit; here every cluster is kept and chosen by the fit
+  $\chi^2$ (what a track fitter can do) or by the simhit (perfect choice, reference only).
+\item \textbf{The floor}: the fit's own predicted error per track against its real error, and each cluster's error matrix against its
+  distance from the simhit.
+\item \textbf{The beam line} for prompt tracks, and a $\chi^2$ test that keeps the free fit for displaced ones.
+\item \textbf{ttbar PU200}: the same fits on 37{,}033 tracks of a realistic sample, and the scattering model it turned out to need.
+\end{enumerate}
+
+\section*{Method}
+\begin{itemize}
+\item \textbf{Hits} (\texttt{extract.py}): the muon gun of all earlier studies (same tracks, same chosen simhits; first clusters identical to
+  \texttt{reco-hits/} and \texttt{stubs/}) and \texttt{trackingNtuple\_ttbar\_PU200} (175 events, bunch crossing 0, charged, $p_T\geq1.9$\,GeV,
+  $\geq3$ lower clusters). Both sensors of each module; every cluster a simhit made (up to 4), with its error matrix, $x/X_0$, and whether it
+  also holds another particle's simhits. 4.1\% of lower and 2.8\% of upper simhits made more than one cluster, in both samples.
+\item \textbf{Fits} (\texttt{fitlib.py}, on the reco study's models): W, the hit-error-weighted helix, with its predicted covariance; R2, W
+  without the one hit whose removal lowers $\chi^2$ by more than 11; the FPGA recipe; G, W with a scattering kink after every hit (Highland,
+  \texttt{ph2\_radL}); the beam line as the measurement $d_0 = 0 \pm \sqrt{(10\,\text{\textmu m})^2 + (k/p_T)^2}$, $k$ for scattering before the first layer.
+\item \textbf{Scores} as the reco study: 1$\sigma$ resolution $(P_{84.13} - P_{15.87})/2$ of estimate $-$ truth; $d_0$, $\phi$, $p_T$, $\eta$ on
+  the $\pm$2\,mm displaced muon test copies, $z_0$ on the prompt ones (12{,}126 tracks); $p_T$ as $p_T^\text{pred}/p_T^\text{true}-1$. Lookup
+  table: median error per (charge, $|\eta|$ bin, $|c|$ octile) of 200k muon training rows. ttbar: choices made on the tracks of even-numbered
+  pp interactions, scores on the odd ones.
+\item \textbf{Checks}: R2 on the first clusters reproduces the reco study to the last digit ($d_0$ 111\um, $z_0$ 1.48\,mm, $\phi$ 0.510\,mrad,
+  $p_T$ 2.99\%, $\eta$ 20.0); on toy tracks with Gaussian hit errors the scatter is 0.95--1.02 of the predicted $\sigma$; G equals
+  \texttt{fits.fit\_wg} exactly. No fit failed on any of the 261k tracks.
+\end{itemize}
+
+\section*{1. Cluster choice and the FPGA recipe}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+muon test tracks & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$] \\
+\midrule
+\csname @@input\endcsname tables/muon.tex
+\bottomrule
+\end{tabular}\\[3pt]
+{\small \textbf{Table 1.} 1$\sigma$ resolution, all tracks (barrel, $|\eta|<0.9$). Expected: one Gaussian draw per track with the fit's own
+predicted $\sigma$.\par}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{plots/ladder.pdf}
+\end{center}
+{\small \textbf{Figure 1.} Table 1's robust-fit rows. The fit's $\chi^2$ picks a different cluster than the extraction on 14.7\% of tracks,
+the simhit on 14.6\%; both give the same resolution.\par}
+\begin{itemize}
+\item \textbf{The fit's choice is as good as the perfect one} for every parameter (within 0.2--2\%). The robust fit's hit removal had been
+  repairing part of the same problem; on the chosen clusters the removal still helps (W 109 $\to$ R2 104\um\ for $d_0$).
+\item \textbf{The FPGA recipe} (fixed length: 3 steps, one removal) is within 1\% of the converged fit on the chosen clusters, as on
+  the first ones. Its cost stays the reco study's multiply count: roughly 1{,}100 DSP on both sensors, not synthesised.
+\end{itemize}
+
+\section*{2. The floor}
+\begin{center}
+\includegraphics[width=\linewidth]{plots/pulls.pdf}
+\end{center}
+{\small \textbf{Figure 2.} Width (1$\sigma$ resolution) of error / predicted $\sigma$, robust fit on the chosen clusters. Left: muons per
+region. Right: ttbar (log scale).\par}
+\begin{itemize}
+\item \textbf{Muons}: the width is 0.9--1.1 in the barrel and 0.7--1.1 above 65\,GeV, so there the fit uses the hits about as well as their
+  errors allow (below 1 for $d_0$, $\phi$, $p_T$ above 100\,GeV: the barrel error matrices are conservative, below). The excess is in the
+  endcap (1.1--1.5) and below 30\,GeV (1.2--2.4). Over all tracks the fit's own errors predict $d_0$ 84\um, $\phi$ 0.31\,mrad, $\eta$
+  $17\times10^{-4}$ against the observed 104, 0.48, 19.5 (R2, chosen clusters, before the table).
+\item \textbf{Hits}: across the precise axis the barrel error matrices are 1.3--1.5 times the scatter of cluster $-$ simhit (width
+  0.66--0.77; disks 0.95--1.01). Along the strip the width is 1.14--1.20, as expected for a uniform position along a strip (1.18). 1.8\% of
+  first clusters in the PS barrel lie beyond $5\sigma$, 0.2\% of the nearest clusters.
+\item \textbf{ttbar}: widths 9--15 for $d_0$, $\phi$, $p_T$ (2.3--3.3 for $z_0$, $\eta$; about 50--150 for electrons, which radiate). The error
+  model without scattering does not describe 2--5\,GeV tracks.
+\end{itemize}
+
+\section*{3. The beam line}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+muon test tracks & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$] \\
+\midrule
+\csname @@input\endcsname tables/beam.tex
+\bottomrule
+\end{tabular}\\[3pt]
+{\small \textbf{Table 2.} Prompt (true $d_0$ spread 9\um\ at 1$\sigma$, the simulated beam spot) and $\pm$2\,mm displaced copies of the same tracks;
+all (barrel). Beam line: $d_0=0\pm10$\um\ as one more measurement on the robust fit's hits.\par}
+\end{center}
+\begin{itemize}
+\item Used on 94.6\% of prompt and 17.4\% of displaced copies. Always using it is best for prompt tracks ($\phi$ 0.162\,mrad, $p_T$ 1.66\%
+  before the table) but biases every displaced one.
+\item The trade is the trigger's choice: a prompt-track trigger gains 30--50\% in $\phi$ and $p_T$; a displaced-track trigger should take
+  $d_0$ from the free fit (97 instead of 111\um).
+\end{itemize}
+
+\section*{4. ttbar with 200 pileup}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ttbar PU200, odd interactions & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$] \\
+\midrule
+\csname @@input\endcsname tables/ttbar.tex
+\bottomrule
+\end{tabular}\\[3pt]
+{\small \textbf{Table 3.} 1$\sigma$ resolution, all (barrel) of the 15{,}694 tracks of odd-numbered pp interactions (pileup only: the hard
+scatter is interaction 0); every row on the chosen clusters with R2's hit removal.\par}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{plots/ttbar.pdf}
+\end{center}
+{\small \textbf{Figure 3.} Table 3 without the always-on beam line.\par}
+\begin{itemize}
+\item \textbf{$d_0$, $z_0$, $\phi$, $\eta$ are 3--11 times worse than on muons} (robust fit, chosen clusters) because the tracks are soft:
+  median $p_T$ 2.5\,GeV, 97\% below 10\,GeV. $p_T$ in \% is not (2.32 against 2.88\%): soft tracks bend more.
+\item \textbf{Multiple scattering}: G improves $z_0$ by 28\%, $\eta$ by 17\%, $d_0$ by 14\% (on muons by at most 1\%).
+\item \textbf{The beam line needs the scattering model.} With W, a 10\um\ beam line nearly halves $\phi$ but makes $z_0$ 65\% and $\eta$ 35\%
+  worse when always on, and helps little when used only where it fits ($\phi$ 5.08 $\to$ 4.59\,mrad at best, over widths $k/p_T$ with $k$ =
+  0--1600\um\,GeV). With G the $\chi^2$ test works: the beam line is used on 90\% of tracks with true $|d_0|<100$\um, 75\% at 0.1--1\,mm and
+  8.6\% above 1\,mm (3{,}877 tracks, 10\%, produced away from the beam line); $k=0$ is best.
+\item \textbf{The lookup table} (trained on the even interactions) helps only $p_T$ (2.12 $\to$ 1.61\%) and makes the others slightly worse
+  ($z_0$ and $\phi$ +2\%, the prompt-dominated $d_0$ 13 $\to$ 15\um). The muon table gives a similar $p_T$ gain on ttbar (2.25 $\to$ 1.62\%,
+  robust fit, all tracks).
+\item \textbf{Pileup}: 15\% of tracks have a cluster shared with another particle (muons: 0.13\%). Track finding, which can attach another
+  particle's cluster, is not simulated.
+\end{itemize}
+
+\section*{Caveats}
+\begin{itemize}
+\item \textbf{Truth-matched hits}: every track has its own particle's clusters; only the choice among a simhit's clusters is open. Real track
+  finding can attach other clusters, more often with pileup.
+\item \textbf{No synthesis} for any fit; the FPGA cost of a fit with scattering (G, a Kalman-filter-style fit) is not estimated here.
+\item ttbar: 175 events, one sample; $k$, the variant and the table chosen on the even interactions (which hold the hard scatter), scored
+  on the odd ones (pileup only). The muon results use the same test tracks as all earlier studies.
+\end{itemize}
+
+{\raggedright\footnotesize Code in \texttt{hls4ml/reco/reco-improve}: \texttt{extract.py}, \texttt{fitlib.py}, \texttt{run\_fits.py}, \texttt{evaluate.py},
+\texttt{beam\_scan.py}, \texttt{plots.py}, \texttt{run.sh}; numbers in \texttt{results.json}, \texttt{scan.json}, \texttt{tables/}. Hits and per-track
+fits on lnx4555 (\texttt{hits\_mu.npz}, \texttt{hits\_tt.npz}, \texttt{fits\_*.npz}, \texttt{scan\_*.npz}).\par}
+\end{document}
