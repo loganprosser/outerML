@@ -1,0 +1,114 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Reco hits instead of truth hits}\\[2pt]
+\large The same 93{,}359 muon tracks with reconstructed outer-tracker hits; FPGA nets retrained, width table and garbage gate redone}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Every earlier study used truth hits} (\texttt{simhit\_x/y/z}: Geant4 positions, no detector smearing). The same ntuple stores the
+  reconstructed outer-tracker hits (\texttt{ph2\_x/y/z} with their error matrix), linked one to one: every hit used so far has a reco hit.
+  Reco $-$ truth (1$\sigma$): $r\phi$ 26--36\um; $z$ 240--270\um\ in the three PS layers and 1.1--1.4\,cm in the three 2S layers
+  (5\,cm strips: the ntuple's own $\sqrt{zz}=1.45$\,cm $=5\,\text{cm}/\sqrt{12}$).
+\item \textbf{FastFit breaks on reco hits.} $d_0$: 51 $\to$ 383\um\ (barrel 16 $\to$ 66\um); $z_0$: 112\um\ $\to$ 10.4\,mm (barrel 25\um\ $\to$
+  7.0\,mm). Its equal-weight fits treat centimetre-level coordinates (2S $z$, disk $r$) like precise ones, so it is no longer a fair baseline.
+\item \textbf{The nets recover much of it, but stay far from the truth-hit numbers.} Best inputs: FastFit + per-hit offsets + inner-hit fits
+  (\texttt{ff\_local\_cl}). $d_0$ $16\times16$: 198\um\ (barrel 63\um; truth hits 36 / 13\um). $z_0$ $8\times8$: 1.9\,mm (barrel 0.99\,mm;
+  truth hits 74 / 14\um). In the barrel the $d_0$ net gains only 4\% over FastFit (66 $\to$ 63\um): hit resolution, not scattering, now dominates.
+\item \textbf{A garbage gate before the NN works on reco hits.} ``Garbage'' = the net's error beyond 3 of the $p_T$/$|\eta|$ table's 68\%
+  half-widths (3.9\% of $d_0$, 1.3\% of $z_0$ estimates). From FastFit's hit residuals, flagging 10\% of tracks catches 74\% ($d_0$) and 87\% ($z_0$)
+  of them (AUC 0.90, 0.95); $p_T$ and $|\eta|$ alone give AUC 0.67--0.69, and the hit pattern (which layers, radii) adds nothing.
+  On truth hits the same gate was near chance (AUC 0.55--0.60).
+\item \textbf{The nets' own $\sigma$ already knows this.} By log-likelihood it beats the $p_T$/$|\eta|$ table by 0.19 ($d_0$) and 0.08 ($z_0$)
+  nats per track, the reverse of truth hits, and errors beyond 3 of the net's $\sigma$ are rare (0.6\%, 0.3\%) and barely predictable
+  (AUC 0.61--0.77). So keep the $\sigma$ outputs; the residual gate gives the same warning before the net runs.
+\end{itemize}
+\end{minipage}}
+
+\section*{Method}
+\textbf{Hits} (\texttt{extract.py}, on lnx4555). Same ntuple, tracks and hit choice as the truth-hit CSV (muons, $p_T\geq1.9$\,GeV, outer-tracker
+lower-sensor simhits, the first per radius bin, 6 slots); for each chosen simhit, the reco hit it produced (\texttt{simhit\_hitIdx}, hit type 4).
+Checks: same 93{,}359 rows and identical truth; simhit positions equal the old CSV to $3\times10^{-14}$\,cm; 100\% of the simhits have a reco hit;
+2.4--5.2\% have more than one, and the first is taken.
+\textbf{Nets} (\texttt{run\_reco.sh}). The FPGA-config pipeline unchanged except for the hits (environment variables \texttt{FC\_DATA},
+\texttt{FC\_RUNS}, \texttt{FC\_HITS\_CSV}; defaults reproduce the truth-hit study): leak-free $\pm$2\,mm displacement, $d_0$ $16\times16$ and $z_0$ $8\times8$
+on four input sets $\times$ 3 learning rates $\times$ 3 seeds, fixed point with holdout-calibrated integer bits, 3-seed mean. One change: the $z_0$
+target clip was an absolute 5\,mm, which cut 63\% of the reco targets (truth: 0.16\%); it is now 75 robust widths (\texttt{FC\_CLIP\_WIDTHS=75}).
+\textbf{Gate} (\texttt{two-gauss/gate.py}, \texttt{gate\_check.py}): as for truth hits, 5-fold cross-validated boosted trees on the test tracks.
+
+\section*{Result}
+\noindent\begin{minipage}{\linewidth}\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{7}{c}{1$\sigma$ resolution [$\mu$m]} \\
+\cmidrule(l){3-9}
+ & & all & barrel & \multicolumn{5}{c}{$p_T$ [GeV]: 0--30 / 30--65 / 65--100 / 100--135 / $\geq$135}\\
+\midrule
+$d_0$, truth hits & FastFit       & 51    & 16    & 154   & 44    & 18   & 10   & 7\\
+                  & net           & 36    & 13    & 105   & 31    & 14   & 8    & 6\\
+$d_0$, reco hits  & FastFit       & 383   & 66    & 653   & 433   & 206  & 80   & 56\\
+                  & net           & 198   & 63    & 343   & 211   & 116  & 70   & 55\\
+\midrule
+$z_0$, truth hits & FastFit       & 112   & 25    & 404   & 96    & 31   & 16   & 10\\
+                  & net           & 74    & 14    & 296   & 62    & 18   & 10   & 6\\
+$z_0$, reco hits  & FastFit       & 10444 & 7039  & 12315 & 14138 & 9353 & 7523 & 6988\\
+                  & net           & 1915  & 992   & 2839  & 2291  & 1376 & 1103 & 943\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize Nets: \texttt{ff\_local\_cl}, fixed point; $d_0$ on displaced, $z_0$ on prompt test tracks (12{,}126). 1$\sigma$ resolution = half the 15.87--84.13\% interval of predicted $-$ true.
+\end{center}\end{minipage}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../two-gauss/plots/gate_roc_reco.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} Garbage gate on reco hits (compare Figure 6 of \texttt{two-gauss/summary.pdf}): fraction of garbage tracks flagged
+against fraction of good tracks flagged; dashed line: flagging 10\% of tracks.}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{garbage vs.\ the table width} & \multicolumn{3}{c}{garbage vs.\ the net's own $\sigma$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Gate inputs & $d_0$ AUC & $z_0$ AUC & caught at 10\% ($d_0$ / $z_0$) & $d_0$ AUC & $z_0$ AUC & caught at 10\%\\
+\midrule
+$p_T$, $|\eta|$              & 0.67 & 0.69 & 22 / 36\% & 0.55 & 0.68 & 20 / 27\%\\
++ hit pattern                & 0.67 & 0.70 & 22 / 34\% & 0.60 & 0.61 & 16 / 21\%\\
++ residuals                  & 0.90 & 0.95 & 74 / 87\% & 0.64 & 0.75 & 23 / 27\%\\
++ both                       & 0.91 & 0.95 & 74 / 85\% & 0.61 & 0.77 & 19 / 36\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize Garbage rate: 3.9 / 1.3\% vs.\ the table, 0.6 / 0.3\% (75 and 33 tracks) vs.\ the net's $\sigma$. Width table calibration on reco: 68\% interval holds 71.5\% ($d_0$)
+and 68.3\% ($z_0$) of errors, but barrel/endcap differ (74.7 / 69.6\% and 73.0 / 65.4\%).
+\end{center}
+
+\section*{Caveats}
+\begin{itemize}
+\item \textbf{Muon gun, no pileup:} no wrong or merged hits from other particles, the main real-world source of garbage. The ttbar PU200 ntuple is on
+  lnx4555. Single lower-sensor clusters, not stubs (no stacked-sensor pairing or bend). Where a simhit made several clusters, the first is taken.
+\item \textbf{FastFit is unweighted;} a fit that uses each hit's error matrix is the fair reco baseline and would also change the nets' inputs.
+\item \textbf{Barrel = $|\eta|<0.9$:} the ntuple's \texttt{ph2\_isBarrel} reads 0 for every hit.
+\end{itemize}
+
+\section*{Next}
+\begin{enumerate}
+\item A hit-error-weighted helix fit (the ntuple's covariance) as the baseline and as the nets' FastFit input.
+\item ttbar PU200: the gate's real test, with wrong hits attached to tracks.
+\item Retrain the $\phi$, $p_T$, $\eta$ nets on reco hits (only $d_0$ and $z_0$ so far).
+\end{enumerate}
+
+{\raggedright\footnotesize Code in \texttt{hls4ml/reco/reco-hits}: \texttt{extract.py}, \texttt{run\_reco.sh}, \texttt{run\_z0.sh}, \texttt{compare.py},
+\texttt{gate\_check.py}; results: \texttt{compare\_truth.json}, \texttt{compare\_reco.json}, \texttt{gate\_check.json} and
+\texttt{gate\_reco.json} in \texttt{two-gauss/tables}. Reco datasets and runs: lnx4555,
+\texttt{claude\_autorun/outerML/hls4ml/fpga-config/data\_reco} and \texttt{runs\_reco}.\par}
+\end{document}
