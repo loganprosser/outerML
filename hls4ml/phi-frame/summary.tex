@@ -1,0 +1,174 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,enumitem,textcomp,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,\textmu m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Does rotating $\phi$ still help the FPGA nets?}\\[2pt]
+\large The five correction nets with $\phi$ in the rotated frame, the global frame, and with no $\phi$ input}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{The rotation brings no measurable benefit to the chosen nets.} With FastFit's $\phi$ rotated (current), global (no rotation) or
+  left out, every parameter's 1$\sigma$ resolution agrees within about 2\% (one rotated $z_0$ net failed in training), with no consistent sign, and within the spread between two trainings of
+  the same net ($d_0$ $16\times16$, rotated: 35.1\um\ here, 35.7\um\ in the deck's run).
+\item \textbf{Full test, 10 fresh seeds per version (600 nets, every parameter at $8\times8$ and $16\times16$): no difference.} Every
+  difference in the 1$\sigma$ resolution is below 1\% (largest +0.84\%, $d_0$ $8\times8$) and every 95\% interval contains 0; 5 nets lean each
+  way, mean +0.12\% (Fig.~1, Table~2). Region by region (barrel, endcap, 5 $p_T$ bins, 2$\sigma$ tails) 2 of 90 intervals exclude 0, fewer than the
+  4.5 expected by chance (Fig.~3).
+\item \textbf{Reco hits: also no difference} (the same 600-net test, Fig.~4): global $-$ rotated between $-1.8\%$ and $+1.5\%$ for all 10
+  nets, 7 leaning towards rotated, mean +0.26\%; 1 of 90 region intervals excludes 0.
+\item \textbf{The same at every net size} from $8\times8$ to $64\times64$ (3 seeds, Fig.~2): at most 1.1\% apart. The 0.5\% $\phi$ lean
+  towards rotation seen there does not reproduce: with 10 fresh seeds global is 0.42\% better.
+\item \textbf{Why:} the nets no longer take hit coordinates. The rotation only changes FastFit's $\phi$ input, and no target depends on that $\phi$
+  in either frame. Inputs are standardised, so the wider raw range of the global $\phi$ (sd 1.81\,rad against 0.0124\,rad rotated) costs nothing.
+\item \textbf{The rotation was needed for raw hit coordinates}, to spare the net learning the azimuthal symmetry. It is not needed now.
+\item \textbf{Recommendation: feed the global $\phi$ and drop the rotation.} Same resolution, no per-track subtraction of the innermost stub's $\phi$
+  on the board, and it keeps the information a net would need if the beam spot is off the origin.
+\end{itemize}
+\end{minipage}}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/bars.pdf}
+\end{center}
+{\small \textbf{Figure 1.} 1$\sigma$ resolution of the chosen nets, all $|\eta|$, fixed point: FastFit (gray), net with the rotated $\phi'$
+(blue, current), net with the global $\phi$ (orange). Nets: mean of 10 seeds, error bar $\pm1$ standard error. Panel titles: global $-$ rotated
+with its 95\% interval (Table~2).\par}
+
+\section*{What the rotation does}
+Each track is turned about the beam axis so that its innermost hit lies at $\phi=0$ ($\phi_1$: azimuth of the innermost hit):
+\[
+\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} \cos\phi_1 & \sin\phi_1 \\ -\sin\phi_1 & \cos\phi_1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix},
+\qquad \phi'_{\mathrm{FF}} = \operatorname{wrap}(\phi_{\mathrm{FF}} - \phi_1), \qquad \phi'_{\mathrm{true}} = \operatorname{wrap}(\phi_{\mathrm{true}} - \phi_1).
+\]
+\begin{itemize}
+\item \textbf{Why it was introduced.} The early nets took raw hit coordinates. Without the rotation a net has to learn the same
+  relation between the hits at every azimuth; the rotation removes that symmetry.
+\item \textbf{What it changes now.} The chosen nets take no hit coordinates: FastFit ($c$, $\eta$, $\phi$, $d_0$, $z_0$) plus 4 inner-hit fits
+  ($d_0$, $z_0$, $\phi$, $\eta$ nets) or per-hit offsets from the FastFit helix ($p_T$ net). The inner-hit fits and offsets are distances and do not
+  depend on the frame (refit on the turned hits: largest change $4\times10^{-7}$\um). \textbf{FastFit's $\phi$ is the only input the rotation changes.}
+\item \textbf{The $\phi$ target does not depend on the frame}: $\Delta\phi = \phi'_{\mathrm{true}} - \phi'_{\mathrm{FF}} = \phi_{\mathrm{true}} - \phi_{\mathrm{FF}}$.
+\item \textbf{The input range alone does not matter}: every input is standardised, $(x-\bar x)/s_x$, before the first layer. The $\phi$ input has
+  sd 1.81\,rad in the global frame and 0.0124\,rad rotated; after standardisation both have unit variance.
+\end{itemize}
+
+\section*{Test}
+\begin{itemize}
+\item \textbf{Three versions of every chosen net}, differing only in the $\phi$ input: \emph{rotated} $\phi'_{\mathrm{FF}}$ (current),
+  \emph{global} $\phi_{\mathrm{FF}}$ (no rotation), \emph{no $\phi$}.
+\item \textbf{Everything else as in fpga-config} (its \texttt{train.py} and \texttt{quantize.py}, unchanged): leak-free flat $\pm$2\,mm $d_0$ training data
+  (1.4M rows: 43.7k tracks $\times$ 32 displacements), Gaussian NLL, 200k steps, 3 learning rates $\times$ 3 seeds, learning rate picked on 4{,}850
+  holdout tracks, 18/18/20-bit fixed point with holdout-calibrated integer bits. 297 nets, trained on lnx4555 (L40 and L4).
+\item \textbf{Global $\phi$ per row}: $\operatorname{wrap}(\phi'_{\mathrm{FF}} + \phi_1)$, equal to a FastFit refit on the unrotated hits to $10^{-15}$\,rad
+  (2{,}000 prompt and 2{,}000 displaced tracks).
+\item \textbf{Score}: 1$\sigma$ resolution $\sigma = (P_{84.13} - P_{15.87})/2$ of estimate $-$ truth, mean $\pm$ sd over 3 seeds, on the 12{,}126 test
+  tracks as in the deck ($z_0$: prompt; others: displaced); barrel ($|\eta|<0.9$) in brackets.
+\end{itemize}
+
+\clearpage
+\section*{Result}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+parameter & net on FastFit + & FastFit & rotated $\phi'$ (now) & global $\phi$ & no $\phi$ \\
+\midrule
+\csname @@input\endcsname tables/frame.tex
+\bottomrule
+\end{tabular}\\[3pt]
+{\small \textbf{Table 1.} $1\sigma$ resolution, all $|\eta|$ (barrel): mean $\pm$ sd over 3 seeds, fixed point.\par}
+\end{center}
+\begin{itemize}
+\item \textbf{$d_0$:} the arms differ by less than two trainings of the same net. Rotated here 35.20, 35.02, 35.19\um\ per seed; the deck's
+  earlier training of the identical rotated net 36.15, 35.60, 35.28\um\ (different GPU, different random batches); global 35.65, 35.54,
+  35.39\um; no $\phi$ 36.53, 36.02, 35.07\um.
+\item $^\dagger$\textbf{$z_0$:} one of the three rotated nets failed in training (105.9\um, also in floating point); the other two give 74.7
+  and 74.0\um\ (deck: 74.3\um), equal to global and no $\phi$.
+\item \textbf{$\phi$, $\eta$, $p_T$:} within 0.8\%. For $\phi$ the order reverses with FastFit + per-hit offsets as inputs (rotated 0.239, global 0.237,
+  no $\phi$ 0.236\,mrad).
+\item The six other net and input combinations trained alongside ($8\times8$) agree within 1.4\%, again with no consistent sign.
+\end{itemize}
+
+\textbf{Across net sizes} (rotated and global only; 360 more nets, same recipe):
+\begin{center}
+\includegraphics[width=\linewidth]{plots/sizes.pdf}
+\end{center}
+{\small \textbf{Figure 2.} 1$\sigma$ resolution vs net size, FastFit's $\phi$ input rotated (blue circles, current) or global (orange squares),
+each parameter on its chosen inputs, fixed point, test samples as above. Dots: 3 seeds; line: their median; dotted: the chosen size. Each panel
+spans at least $\pm4\%$ of its mid value. Off scale: one rotated $z_0$ $8\times8$ seed (105.9\um, failed in training). $4\times4$ is not shown:
+most of its $z_0$ and $\eta$ nets stay at FastFit's resolution in both versions ($z_0$: 1 of 3 rotated and 0 of 3 global nets train; $\eta$:
+0 of 3 rotated, 2 of 3 global).\par}
+
+\clearpage
+\section*{Full test: 10 seeds per version}
+Every parameter retrained at $8\times8$ and $16\times16$ with 10 fresh seeds for each version (rotated, global): 600 nets, same recipe, failed
+trainings ($1\sigma$ resolution more than 10\% above the version's median) counted and left out. Per seed: the $1\sigma$ resolution overall, in
+the barrel and endcap and in 5 true-$p_T$ bins, and the $2\sigma$ resolution $(P_{97.725}-P_{2.275})/2$. Difference: mean(global)/mean(rotated)
+$-$ 1; 95\% interval from 2{,}000 resamplings of both the seeds and the test tracks; $p$ from 20{,}000 permutations of the version labels.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+parameter & net & rotated $\phi'$ & global $\phi$ & global $-$ rotated [\%], 95\% interval & $p$ & failed \\
+\midrule
+\csname @@input\endcsname tables/compare.tex
+\bottomrule
+\end{tabular}\\[3pt]
+{\small \textbf{Table 2.} $1\sigma$ resolution, all $|\eta|$: mean $\pm$ standard error over 10 seeds. $^\star$: the chosen size. Failed: rotated / global.\par}
+\end{center}
+\begin{itemize}
+\item \textbf{No net differs}: every interval contains 0, and 5 of the 10 lean each way. The only $p<0.05$ ($\eta$ $16\times16$, 0.01, permuting seeds
+  only) has an interval that contains 0 once test-track noise is included; one $p\leq0.01$ in 10 tests happens by chance 10\% of the time.
+\item \textbf{$\phi$ reverses}: global 0.42\% better at $8\times8$ ($-1.32$ to $+0.60$) and 0.09\% at $16\times16$, against the 0.5\% lean
+  towards rotation with 3 seeds. That lean was seed noise.
+\item \textbf{No net failed} among the 600; the failed rotated $z_0$ net of the first run was a training accident, not the frame.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.8\linewidth]{plots/compare.pdf}
+\end{center}
+{\small \textbf{Figure 3.} Global $-$ rotated, in \% of the rotated value, per region; mean of 10 seeds per version, 95\% intervals from
+resampling seeds and test tracks; filled circles $8\times8$, open squares $16\times16$. Intervals beyond $\pm10\%$ are cut at the edge.
+Two of 90 intervals exclude 0, both for the $d_0$ $8\times8$ net (endcap +2.3\%, $p_T>135$\,GeV +6.5\%), not the chosen $16\times16$.\par}
+
+\section*{Reco hits}
+The same test (10 seeds per version, every parameter at $8\times8$ and $16\times16$, 600 nets) on the CMSSW reco (ph2) hits of the same
+tracks: fpga-config's reco datasets (FastFit, inner-hit fits and offsets rebuilt on reco hits; targets clipped at 75 robust widths). The global
+$\phi$ agrees with a FastFit refit on the raw reco hits to $2.7\times10^{-7}$\,rad.
+\begin{center}
+\includegraphics[width=\linewidth]{plots/bars_reco.pdf}
+\end{center}
+{\small \textbf{Figure 4.} As Fig.~1, on reco hits.\par}
+\begin{itemize}
+\item \textbf{No consistent difference}: 7 of 10 nets lean towards rotated, 3 towards global, mean +0.26\%. The one interval that excludes 0,
+  $\phi$ $8\times8$ (global 1.8\% better, $[-3.6, -0.0]\%$, $p=0.03$), reverses at $16\times16$ (rotated 1.5\% better, $p=0.08$). Region by
+  region 1 of 90 intervals excludes 0.
+\item The reco nets are 5 to 40 times worse than on truth hits ($d_0$ 211 against 36\um, $z_0$ 2.98\,mm against 74\um), so this test resolves
+  about $\pm2\%$ instead of $\pm1\%$.
+\item Same inputs as the truth-hit picks, built on the equal-weight FastFit; not tested on the hit-error-weighted fit.
+\end{itemize}
+
+\section*{Supporting checks}
+\begin{itemize}
+\item \textbf{Nothing depends on global $\phi$ in this sample.} Median FastFit error in 9 bins of global $\phi$ (40$^\circ$ each, prompt test, bootstrap
+  errors): $\chi^2/9 = 0.46$--$0.96$ for $d_0$, $\phi$, $p_T$, $\eta$; for $z_0$ 1.97, with bin shifts $\leq3.3$\um\ against a 112\um\ resolution.
+\item \textbf{The rotated $\phi'$ is mostly the bend from the beam line to the innermost hit}: $\phi' \approx \arcsin(r_1/2R)$, correlation 0.998.
+  It repeats what $c$ already gives.
+\item \textbf{Earlier evidence agrees}: FastFit-only nets in the nonant frame ($\phi$ within $\pm20^\circ$) matched the per-track rotation (small-NN,
+  Oct 15); BDTs on the same inputs as the chosen nets lose nothing when $\phi'$ is dropped (every change within its error).
+\end{itemize}
+
+\section*{Caveats}
+\begin{itemize}
+\item Simulation (single muons, no pileup) with the beam at the origin. With a beam spot off the origin, $d_0$ gains a $\sin\phi$ term that a net can only learn
+  from a global (or sector) $\phi$; the rotated $\phi'$ hides it.
+\item Resolution of the test: about $\pm2$\% with 3 seeds per version, about $\pm1$\% (95\% interval, all $|\eta|$) with 10, about $\pm2$\% on reco hits. A difference
+  smaller than that cannot be excluded.
+\end{itemize}
+
+\end{document}
