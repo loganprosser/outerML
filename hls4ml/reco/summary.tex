@@ -1,0 +1,192 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Reco hits: overview}\\[2pt]
+\large What the reconstructed hits allow against the sim-hit results, where the hits come from, and how far to trust our stubs}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (1$\sigma$ resolution $=(P_{84.13}-P_{15.87})/2$ of predicted $-$ true; muon gun, the same 12{,}126 test tracks on both sides)
+\begin{itemize}
+\item \textbf{Without the beam line, reco hits stay well short of the sim-hit results, and nothing we tried closes the gap.} Best reco fit vs.\
+  the deck's chosen sim-hit FPGA nets, displaced tracks: $d_0$ 97 vs.\ 35\um\ (2.8$\times$), $\phi$ 0.431 vs.\ 0.233\,mrad (1.8$\times$), $p_T$
+  2.33 vs.\ 1.00\% (2.3$\times$), $z_0$ 1.43\,mm vs.\ 75\um\ (19$\times$), $\eta$ 19.4 vs.\ 2.0 $\times10^{-4}$ (9.9$\times$); above 135\,GeV
+  $d_0$ 5.8$\times$, $z_0$ 151$\times$. The fit's own error model expects $d_0$ 84\um, $z_0$ 1.32\,mm, $\phi$ 0.313\,mrad, $\eta$ $17.4\times10^{-4}$
+  from the hit errors alone: that accounts for most of the gap in $d_0$, $z_0$, $\eta$ and about half of it in $\phi$. Nets trained on reco hits
+  gain at most 5\% over the fit plus lookup table. Sim hits are exact; reco hits measure $r\phi$ to 26--36\um\ and $z$ only to about 0.25\,mm (PS)
+  or 1.1--1.4\,cm (2S). The sim-hit numbers are a floor no detector reaches, not a target.
+\item \textbf{For prompt tracks the beam line closes the $\phi$ gap and half the $p_T$ gap.} With $d_0=0\pm10$\um\ as one more measurement where
+  the $\chi^2$ allows it: $\phi$ 0.168\,mrad and $p_T$ 1.51\% against the sim-hit nets' 0.233\,mrad and 1.00\%; the nets have no beam line (a
+  sim-hit fit with one was not run). $z_0$ and $\eta$ improve by only 10\% and 7\% (17$\times$ and 9.3$\times$ the sim-hit values).
+\item \textbf{The reco hits are CMSSW's, not ours.} \texttt{ph2\_*} are CMSSW's Phase-2 outer-tracker rechits, reconstructed from the full
+  detector simulation (digitiser, binary clusters, cluster-centre position, error pitch$^2$/12). Everything is simulation; no collision data is
+  involved. What we add is truth: each track's hits are picked through the simhit link.
+\item \textbf{The ntuples hold no stubs; ours are home-made and idealised.} No stub, bend or L1 branch exists in the trackingNtuples on
+  lnx4555. A real stub gives the track fit one position per module (the same binary-cluster centre we use) plus a 3--4 bit bend; our stubs add a
+  second point from the upper sensor. On the muon gun: lower sensor only $d_0$ 134\um, our stubs 112\um. Official stubs would be expected near or
+  between these (not measured). Our window also loses 3.5\% of true stub pairs for an unidentified reason. Trust stub results as relative
+  statements on the muon gun, not as L1 numbers or as the pileup cost.
+\item \textbf{Official stubs and L1 tracks are on disk}: \texttt{/data2/segmentlinking/step2\_21034.1\_100Events.root} (100 events of the
+  $t\bar t$ PU200 workflow 21034.1, CMSSW EDM format, with TTClusters, TTStubs and tracklet L1 tracks). Reading them needs CMSSW, which lnx4555
+  has through \texttt{/cvmfs} and apptainer. No muon-gun stub file was found (search not exhaustive).
+\end{itemize}
+\end{minipage}}
+
+\section*{The studies}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+folder (date) & question & main result\\
+\midrule
+\texttt{reco-hits} (11-02) & Same 93{,}359 muon tracks with CMSSW reco hits instead of sim hits; FPGA nets retrained. &
+FastFit breaks ($d_0$ 51 $\to$ 383\um, $z_0$ 0.11 $\to$ 10.4\,mm, from the equal weight given to cm-level 2S $z$); best nets $d_0$ 198\um, $z_0$ 1.9\,mm. Garbage gate on hit residuals works (AUC 0.90--0.95).\\
+\addlinespace[2pt]
+\texttt{reco-study} (11-03) & Fits that use the hit errors; lookup table, nets, BDTs; an FPGA-shaped fit. &
+The fit is the lever: weighted fit $d_0$ 147\um, robust fit on both sensors 111\um, + a 0-DSP lookup table 103\um, within 1--5\% of the best net or BDT. Scattering model adds nothing on muons. FPGA fit about 1{,}100 DSP (multiply count, not synthesised).\\
+\addlinespace[2pt]
+\texttt{reco-pipeline} (11-04/05) & One pipeline from the ntuple: our stubs, $t\bar t$ with 200 pileup, a road around the true track. &
+Reproduces the reco study. $t\bar t$ robust fit $d_0$ 645\um\ (FastFit 1451); the road costs 2--4\% below 5\,GeV (a lower bound); 23.7\% of $t\bar t$ tracks get no fit. Reco stubs vs.\ sim-hit nets: Table 2, Fig.\ 2 there.\\
+\addlinespace[2pt]
+\texttt{reco-improve} (11-05) & Cluster choice, FPGA recipe, the hit-error floor, the beam line, $t\bar t$. &
+Choosing clusters by the fit $\chi^2$ equals a perfect choice ($d_0$ 102 $\to$ 97\um). Errors match the fit's own expectation in the barrel and above 65\,GeV, not in the endcap or below 30\,GeV. Beam line on prompt tracks: $\phi$ 0.431 $\to$ 0.227\,mrad with the table (0.168 without). $t\bar t$ needs the scattering term (predicted errors 9--15$\times$ too small without it).\\
+\addlinespace[2pt]
+\texttt{stubs} & Our stub building (\texttt{build.py}) and the upper-sensor hits (\texttt{extract\_upper.py}). & Used by \texttt{reco-pipeline}; audited below.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{1. Best reco against best sim hits}
+\texttt{best\_vs\_sim.py} puts the deck's chosen sim-hit FPGA nets ($d_0$ 16$\times$16; $z_0$, $\phi$, $\eta$, $p_T$ 8$\times$8; fixed point, 3-seed
+mean) against the best of \texttt{reco-improve}'s per-track fits, on the same muon-gun test tracks (truth $p_T$, $\eta$, curvature, $d_0$, $z_0$
+identical row by row, asserted). Best reco is picked per parameter among the realisable variants (clusters chosen by the fit $\chi^2$, robust or
+FPGA-recipe fit, with or without the lookup table; the beam line only on prompt tracks). The script reproduces \texttt{reco-improve}'s headline
+numbers exactly, and the sim side reproduces \texttt{reco-pipeline/vs\_sim.py} track by track for $d_0$, $\phi$, $p_T$, $\eta$ ($z_0$ is scored on
+the displaced copies here, on the prompt ones there).
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{true $p_T$ [GeV]}\\
+\cmidrule(l){5-9}
+ & & all & barrel & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Displaced ($\pm$2\,mm) test tracks, reco without the beam line: like for like}}\\
+\csname @@input\endcsname best_vs_sim_disp.tex
+\midrule
+\multicolumn{9}{@{}l}{\emph{Prompt test tracks, reco with the beam line where it fits ($d_0$ there is the beam-spot spread, 9\um)}}\\
+\csname @@input\endcsname best_vs_sim_prompt.tex
+\midrule
+ & tracks & 12{,}126 & 4{,}532 & 4{,}141 & 3{,}735 & 1{,}971 & 1{,}213 & 1{,}066\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 1.} 1$\sigma$ resolution; barrel: $|\eta|<0.9$; $p_T$: $p_T^\text{pred}/p_T^\text{true}-1$. Best reco, displaced: robust fit
+on the $\chi^2$-chosen clusters + lookup table ($d_0$, $\phi$, $p_T$), the FPGA recipe on them without the table ($z_0$, $\eta$). Prompt: the robust
+fit with the beam line where it raises $\chi^2$ by less than 9, plus the table for $p_T$ and $\eta$ only. The deck's per-bin plots show the residual
+SD instead.
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{best_vs_sim.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} Table 1 per true $p_T$ group. Sim-hit nets on the displaced tracks (on prompt tracks they agree within 1\% over
+all tracks, within 5\% in every group). Prompt $d_0$ with the beam line is left out: the beam line sets it.}
+\end{center}
+\begin{itemize}
+\item \textbf{The hit errors account for most of the gap.} The robust fit on chosen clusters (without the table) predicts its own errors: drawn
+  per track, they give $d_0$ 84\um, $z_0$ 1.32\,mm, $\phi$ 0.313\,mrad, $p_T$ 2.36\%, $\eta$ $17.4\times10^{-4}$, against the observed 104\um,
+  1.44\,mm, 0.479\,mrad, 2.88\%, 19.5. That expectation is a model estimate, not a bound (the barrel error matrices are 1.3--1.5$\times$ the real
+  scatter, and the table already brings $p_T$ to 2.33\%). It sits 2.4$\times$ above the sim-hit $d_0$, 18$\times$ in $z_0$, 8.9$\times$ in $\eta$, but
+  only 1.3$\times$ in $\phi$: part of the $\phi$ gap is the fit, which is worse than its error model in the endcap and below 30\,GeV (error / predicted
+  $\sigma$ width 1.1--1.5 and 1.2--2.4; 0.9--1.1 in the barrel, 0.7--1.1 above 65\,GeV). The best nets on reco hits (\texttt{reco-study}: $d_0$
+  98\um, $z_0$ 1.46\,mm, $\phi$ 0.443\,mrad, $p_T$ 2.36\%, $\eta$ 19.4) are no better than the chosen-cluster fit.
+\item \textbf{$z_0$ and $\eta$ nearly stop improving above 65\,GeV} (displaced: 0.88--1.03\,mm, 16.5--20.4 $\times10^{-4}$; $z_0$ falls 15\% over
+  the three groups while the sim-hit $z_0$ falls 3$\times$): the PS macro-pixels are 1.5\,mm long and the 2S strips 5\,cm. The sim-hit $z_0$ of
+  6\um\ above 135\,GeV assumes $z$ known to the micron.
+\item \textbf{The gap is smallest at 0--30\,GeV}, where scattering limits the sim hits too: $d_0$ 2.2$\times$, $\phi$ 1.6$\times$, $p_T$ 1.7$\times$.
+  The smallest single ($p_T$, $|\eta|$) bins (minimum over 47 bins, so biased low) are 1.26$\times$ ($d_0$), 1.05$\times$ ($\phi$), 0.98$\times$ ($p_T$).
+\end{itemize}
+{\footnotesize\textbf{Caveats.} Best reco is picked on the test tracks among 11 variants (13 on prompt tracks, which adds the two beam-line
+fits); the best and second best differ by 0.3--0.7\%. The sim nets are not re-picked. The gun fires each muon with an antimuon back to back (same
+$p_T$ and $z_0$, opposite $\eta$, charge and $d_0$); 60--80\% of test tracks have this partner in the training set. Partners are separate
+simulated tracks with their own hits, but the effect was not measured: the absolute numbers on both sides may be optimistic, possibly more for
+the nets than for the coarse lookup table. Muon gun without pileup; hits picked by truth.\par}
+
+\section*{2. Where the reco hits come from}
+\begin{itemize}
+\item \textbf{Files.} \texttt{/data2/segmentlinking/CMSSW\_12\_2\_0\_pre2/}: \texttt{trackingNtuple\_10mu\_pt\_0p5\_50.root} (muon gun, 296\,MB,
+  9{,}973 events) and \texttt{trackingNtuple\_ttbar\_PU200.root} (175 events, 4.9\,GB): tree \texttt{trackingNtuple/tree} with 278 branches
+  (\texttt{trk\_}, \texttt{sim\_}, \texttt{simhit\_}, \texttt{pix\_}, \texttt{ph2\_}, seeds, vertices, beam spot). The files store no job
+  configuration or global tag; the release is known only from the directory name.
+\item \textbf{\texttt{ph2\_*} = CMSSW rechits} (\texttt{TrackingNtuple::fillPhase2OTHits}, collection \texttt{siPhase2RecHits}). The chain in
+  the CMSSW\_12\_2\_0\_pre2 sources: Geant4 simhits $\to$ digitiser (default thresholds 5{,}800--6{,}300\,e, binary readout, noise, threshold
+  smearing; the production configuration is not stored in the files) $\to$ binary clusters (\texttt{siPhase2Clusters}, no width limit) $\to$
+  \texttt{Phase2StripCPE}: position = cluster centre shifted by the Lorentz drift, error = pitch$^2$/12 on each axis, fixed per module type
+  $\to$ global position and covariance (\texttt{ph2\_x\ldots ph2\_zx}). One hit per sensor: lower and upper sensors of a module are separate hits.
+\item \textbf{Checked in the files}: the errors are the module pitches. 2S: 26\um\ $\times$ 14.5\,mm (90\um/$\sqrt{12}$, 5\,cm/$\sqrt{12}$). PS
+  macro-pixel sensor: 423\um\ (1.5\,mm/$\sqrt{12}=433$\um; radial in the disks; in the tilted barrel $z$ errors of 130--420\um). PS strip sensor:
+  2--7\,mm along its strips. Muon gun: median 105 hits per event (25--196 for 98\% of events), median 96\% linked to a simhit. $t\bar t$ PU200:
+  176k--290k hits per event, 58--68\% linked.
+\item \textbf{What we add.} Each track's hits are the clusters its own simhits made (\texttt{simhit\_hitIdx}), so hit finding is truth. When a
+  simhit made several clusters (4.1\% of lower-sensor and 2.8\% of upper-sensor simhits) the first was taken until \texttt{reco-improve}, whose
+  $\chi^2$ choice matches a perfect one. Only \texttt{reco-pipeline}'s road looks at other particles' clusters, and it follows the true trajectory.
+\end{itemize}
+
+\section*{3. Our stubs against the official ones}
+Official stubs (CMSSW \texttt{L1Trigger/TrackTrigger}) start from the same digis: \texttt{TTClusterBuilder} re-clusters them (clusters wider
+than 4 strips are dropped), \texttt{TTStubBuilder} pairs lower and upper clusters inside per-layer and per-ring windows (half-strip units) with
+$z$-matching. The trigger uses the inner cluster's position and the bend, sent off the module in 3 (PS) or 4 (2S) bits.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+ & ours (\texttt{stubs/build.py}) & official & effect on our numbers\\
+\midrule
+fit input & lower cluster (binary-cluster centre, already half-strip granular) + a point on the upper sensor from the bend rounded to half a strip & inner-cluster position (same granularity) + bend in 3--4 bits (steps of 0.6--1.1 strip per barrel layer) & optimistic; bracket: $d_0$ 134 (lower only) vs.\ 112\um\\
+window & one per (subdet, layer), 95\% of true muon pairs at 2--3\,GeV; exact parallax in \textmu m & per layer, tilted ring and disk ring, integer half strips; barrel 2--7 strips & barrel within 7\% except layer 2 (ours 398 vs.\ 250\um): purity lower\\
+$z$-matching & none & PS and 2S & more fake stubs in pileup\\
+cluster width & no cut & at most 4 strips & not quantified\\
+front-end limits & none & per-chip and per-CIC truncation, off by default in this release & optimistic in pileup if production enables it\\
+association & truth, or a road around the true track & tracklet / Kalman track finding & optimistic in pileup\\
+\bottomrule
+\end{tabularx}\\[2pt]
+\footnotesize\textbf{Table 2.} From the CMSSW\_12\_2\_0\_pre2 sources and our code. Bracket: robust fit on the muon-gun test tracks, lower sensor
+only (12{,}126 tracks; both sensors: 113\um) vs.\ our stubs (the 12{,}053 with at least 3 stubs).
+\end{center}
+\textbf{An open problem in our builder.} Our window keeps 96.5\% of true pairs above 3\,GeV (96.6--96.7\% in each bin from 3 to 60\,GeV). The
+3.5\% lost is flat in $p_T$, layer and displacement, with a median $|$bend$|$ of about 0.9\,mm, and it is not from missing or merged partner
+clusters (99.98\% of lost pairs have both clusters from a single simhit). The cause is not identified; a geometry error in our parallax
+correction is possible, so the official stubs cannot be assumed to share it. The muon-gun results on our stubs are sound as comparisons (fit vs.\
+net, trends with $p_T$ and $\eta$) but optimistic as absolute L1 numbers, and the $t\bar t$ pileup cost of 2--4\% is a lower bound.
+
+\section*{4. Recommended reco recipe so far}
+Clusters chosen by the fit $\chi^2$; a hit-error-weighted helix fit with one hit removal, in its FPGA form (2 Gauss-Newton steps, one removal, 1
+step: within 1\% of the converged fit; about 1{,}100 DSP on both sensors by multiply count, not synthesised); the beam line where it fits for a
+prompt-track trigger, the free fit for a displaced one; a lookup table for $p_T$; a multiple-scattering term for soft tracks. On $t\bar t$ PU200
+(odd interactions, 15{,}694 tracks) the converged fit with the scattering term and the beam line gives $\phi$ 2.33\,mrad, $z_0$ 2.86\,mm, $\eta$
+$46.0\times10^{-4}$, $p_T$ 2.12\% (1.61\% with the table): $z_0$ 2.0$\times$, $\eta$ 2.3$\times$, $\phi$ 5.4$\times$ the muon values, $p_T$ no worse
+(soft tracks: median $p_T$ 2.5\,GeV). The FPGA form of the fit with scattering has not been costed; the 1{,}100 DSP is without it. No sim-hit nets
+exist on $t\bar t$.
+
+\section*{5. Next steps}
+\begin{enumerate}
+\item \textbf{Official L1 tracks as the reference.} Read \texttt{step2\_21034.1\_100Events.root} with CMSSW (\texttt{/cvmfs}, apptainer):
+  the official L1 track resolution on $t\bar t$ PU200 is the realistic target for our numbers, and its TTStubs give the official stub efficiency
+  and purity. Release, geometry and pileup against our ntuple are not checked.
+\item \textbf{Find the 3.5\% window loss} in \texttt{stubs/build.py} (parallax and offset per module type and tilt).
+\item \textbf{Degrade our stubs to official content} (3--4 bit bend, ring windows, $z$-matching, width cut) and refit the muon gun with the
+  existing code: bounds the optimism of Table 2 cheaply.
+\item \textbf{Real track finding} (stub-pair seeds and a road) in place of the truth road on $t\bar t$.
+\item \textbf{Scattering term in the pipeline's fit} (\texttt{reco-improve}'s G), then recheck the upper sensor's $z_0$ cost below 5\,GeV.
+\item Tune on $t\bar t$, not the muon gun; synthesise the fit (lnx4555 has no Vivado or Vitis HLS).
+\end{enumerate}
+
+{\raggedright\footnotesize Folder \texttt{hls4ml/reco/} (mirrored on lnx4555 under \texttt{claude\_autorun/outerML/hls4ml/reco}):
+\texttt{reco-hits/}, \texttt{reco-study/}, \texttt{reco-pipeline/}, \texttt{reco-improve/}, \texttt{stubs/}, each with its \texttt{summary.pdf} where it
+has one; this overview, \texttt{best\_vs\_sim.py} (numbers in \texttt{best\_vs\_sim.json}, tables \texttt{best\_vs\_sim\_\{disp,prompt\}.tex}, Figure 1
+\texttt{best\_vs\_sim.png}; per-track reco errors \texttt{best\_vs\_sim\_reco.npz}).\par}
+\end{document}
