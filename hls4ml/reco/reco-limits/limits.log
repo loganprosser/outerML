@@ -1,0 +1,18 @@
+test_disp: lower first clusters vs the reco CSV, max |diff| 0.0e+00 cm
+reco net d0: 16x16 ff_cl, lr 0.003, seeds [11, 12, 13] of 10
+reco net z0: 8x8 ff_cl, lr 0.003, seeds [11, 12, 13] of 10
+reco net phi: 8x8 ff_cl, lr 0.003, seeds [11, 12, 13] of 10
+reco net eta: 8x8 ff_cl, lr 0.003, seeds [11, 12, 13] of 10
+reco net pt: 8x8 ff_local, lr 0.003, seeds [11, 12, 13] of 10
+muon floors: failed [0 0 0 0] of 12126
+ttbar floors: 15,694 tracks, failed [15694     0     0     0]
+mu d0  : fastfit_reco 383.4 | fastfit_sim 51.06 | net_reco 207 | fit_reco 97.04 | net_sim 35.21 || floor low 110.6 | both 83.86 | cal 69.32 | cal+ms 95.28
+mu z0  : fastfit_reco 1.045e+04 | fastfit_sim 112.7 | net_reco 2970 | fit_reco 1441 | net_sim 74.72 || floor low 1457 | both 1316 | cal 1258 | cal+ms 1321
+mu phi : fastfit_reco 1.933 | fastfit_sim 0.3041 | net_reco 1.167 | fit_reco 0.4312 | net_sim 0.2333 || floor low 0.4123 | both 0.3113 | cal 0.2595 | cal+ms 0.3826
+mu pt  : fastfit_reco 10.46 | fastfit_sim 1.922 | net_reco 7.175 | fit_reco 2.331 | net_sim 0.9995 || floor low 3.116 | both 2.35 | cal 1.891 | cal+ms 2.294
+mu eta : fastfit_reco 157.3 | fastfit_sim 2.307 | net_reco 45.82 | fit_reco 19.56 | net_sim 1.961 || floor low 18.69 | both 17.28 | cal 16.55 | cal+ms 17.57
+tt d0  : W 882.6 | G 757.9 || floor both 94.51 | cal 79.4 | cal+ms 591.3
+tt z0  : W 4070 | G 2945 || floor both 1246 | cal 1182 | cal+ms 1993
+tt phi : W 5.078 | G 4.844 || floor both 0.3714 | cal 0.3135 | cal+ms 2.707
+tt pt  : W 2.315 | G 2.357 || floor both 0.1702 | cal 0.15 | cal+ms 1.101
+tt eta : W 55.53 | G 46.19 || floor both 15.78 | cal 15.07 | cal+ms 31.41

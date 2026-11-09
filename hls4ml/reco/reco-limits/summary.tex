@@ -1,0 +1,226 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,xcolor,enumitem,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\um}{\,$\mu$m}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.8em}\textbf{Reco hits: why the deck's nets fail, and the accuracy the hits allow}\\[2pt]
+\large The best 1$\sigma$ resolution any estimator can reach from the hits the ntuple gives, against what each method reaches}
+\date{\vspace{-1.8em}\today}
+
+\begin{document}
+\maketitle
+
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.97\linewidth}
+\textbf{Bottom line} (1$\sigma$ resolution $=(P_{84.13}-P_{15.87})/2$ of estimate $-$ truth; the 12{,}126 displaced muon-gun test tracks;
+$p_T$ as $(p_T^\text{pred}-p_T^\text{true})/p_T^\text{true}$)
+\begin{itemize}
+\item \textbf{The limit.} Within a Gaussian model of the hits (measured error widths, Highland scattering), no unbiased estimator using
+  only these hits does better than $d_0$ 95\um, $z_0$ 1.33\,mm, $\phi$ 0.384\,mrad, $p_T$ 2.29\%, $\eta$ $17.6\times10^{-4}$ (Table 1, ``limit'').
+  The sim-hit nets ($d_0$ 35\um, $z_0$ 75\um, $\phi$ 0.233\,mrad, $p_T$ 1.00\%, $\eta$ $2.0\times10^{-4}$) sit 1.6--18$\times$ below it: out of reach
+  from these hits alone. The model is good to about $\pm$20\% where tested (Sec.\ 2), and extra information such as the beam line can go
+  below it (Caveats).
+\item \textbf{The robust fit with the lookup table is already at the limit above 30\,GeV}: overall $d_0$ 97\um, $z_0$ 1.44\,mm, $\phi$
+  0.431\,mrad, $p_T$ 2.33\%, $\eta$ $19.6\times10^{-4}$, 1.02--1.12$\times$ the limit; above 30\,GeV 0.97--1.17$\times$ in every parameter and
+  $p_T$ group. The room left is at low $p_T$, where scattering dominates: at 0--5\,GeV the fit is 1.2--1.55$\times$ the limit in $d_0$ and
+  $\phi$, and 1.4$\times$ in endcap $p_T$ (the fit has no scattering term).
+\item \textbf{The deck's nets retrained on reco hits are 2.2--3.1$\times$ above the limit} ($d_0$ 207\um, $z_0$ 2.97\,mm, $\phi$ 1.17\,mrad,
+  $p_T$ 7.2\%, $\eta$ $45.8\times10^{-4}$). They learn a correction to FastFit, an equal-weight fit, and on reco hits FastFit weights a
+  coordinate known to 1.45\,cm (along a 2S strip) like one known to 26\um. The nets cut FastFit's 1$\sigma$ resolution by 72\% and 71\% in
+  $z_0$ and $\eta$ but only by 31--46\% in $d_0$, $\phi$, $p_T$ (and not at all in barrel $d_0$), and they get no hit errors. In
+  \texttt{reco-study}'s scan (float nets on the lower sensors, with per-hit error sizes added) no size helped either: 186 to 15{,}488 DSP,
+  $d_0$ 186--203\um. The information is in the hits; it takes a fit that uses each hit's error matrix to get it out.
+\item \textbf{The limit holds for $z_0$ although the long-axis errors are boxes, not Gaussians.} The best estimator under the box model gains
+  only 6\% over least squares in the barrel and 1.5\% in the endcap (Sec.\ 4).
+\item \textbf{$t\bar t$ with 200 pileup (median $p_T$ 2.4\,GeV): scattering sets the limit}, $d_0$ 591\um, $z_0$ 1.99\,mm, $\phi$
+  2.71\,mrad, $p_T$ 1.10\%, $\eta$ $31.4\times10^{-4}$; the fit with scattering kinks reaches 758\um, 2.95\,mm, 4.84\,mrad, 2.36\%,
+  $46.2\times10^{-4}$, so 1.3--2.1$\times$ the limit: room left in $\phi$, endcap $p_T$ and endcap $d_0$, little in barrel $d_0$ and $p_T$ (Sec.\ 5).
+\end{itemize}
+\end{minipage}}
+
+\section{What the ntuple gives per hit}
+The hits are CMSSW's Phase-2 outer-tracker rechits (\texttt{ph2\_*}), one per sensor, linked to each simulated particle through
+\texttt{simhit\_hitIdx}. These links are the hit selection we work with, as the hits an FPGA would be handed: each track gets the clusters the file links to its
+simhits, and nothing here uses the true hit positions to pick or clean them. When a simhit links several clusters we take the first (the
+file's order) for the limit; the robust fit picks one by $\chi^2$, without truth.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+branches & content, and use for a network\\
+\midrule
+\texttt{ph2\_x}, \texttt{\_y}, \texttt{\_z} & cluster centre (binary clusters: half-strip granular). The input every method uses.\\
+\texttt{ph2\_xx}, \texttt{\_xy}, \texttt{\_yy}, \texttt{\_yz}, \texttt{\_zz}, \texttt{\_zx} & error matrix, pitch$^2/12$ per axis: 2S
+  26\um\ $\times$ 1.45\,cm, PS macro-pixel 29\um\ $\times$ 0.42\,mm, PS strip 29\um\ $\times$ 0.68\,cm (the same in barrel and endcap, all
+  1{,}053{,}514 hits). Gives each hit's precise and coarse
+  direction and size: \textbf{the characteristic that matters} (the limit and the weighted fit are built on it; FastFit and the deck's nets
+  ignore it).\\
+\texttt{ph2\_radL}, \texttt{ph2\_bbxi} & material per hit: radiation length fraction (scattering) and \texttt{bbxi} $=0.002\times$
+  \texttt{radL} exactly (no extra information). Only 7 distinct values: one per module type.\\
+\texttt{ph2\_detId}, \texttt{\_subdet}, \texttt{\_layer}, \texttt{\_side}, \texttt{\_ring}, \texttt{\_rod}, \texttt{\_module}, \texttt{\_order} &
+  module identity and placement. \texttt{subdet} 5 = barrel, 4 = endcap. Useful as categorical inputs (module type, tilted ring), and
+  \texttt{detId} finds the other clusters in the same module (a hit sharing its module with several clusters, as after a delta ray, is
+  suspect).\\
+\texttt{ph2\_isBarrel}, \texttt{ph2\_isStack} & 0 for every hit: unusable (use \texttt{ph2\_subdet}).\\
+\texttt{ph2\_simHitIdx}, \texttt{ph2\_simType} & truth links: not available to an FPGA.\\
+\texttt{ph2\_trkIdx}, \texttt{ph2\_seeIdx} & offline-tracking associations: not available to an FPGA.\\
+\bottomrule
+\end{tabularx}\\[2pt]
+{\footnotesize\textbf{Table 0.} The 27 distinct \texttt{ph2\_} branches of \texttt{trackingNtuple\_10mu\_pt\_0p5\_50.root} (\texttt{ph2\_bbxi} is
+listed twice). Not in the file: cluster width, charge (binary readout), stub bend.}
+\end{center}
+
+\section{The limit}
+For each track, the covariance of the best unbiased estimator under Gaussian hit errors (the Cram\'er--Rao bound) is $(J^\top W J)^{-1}$,
+with $J$ the derivatives of the hit positions with respect to the helix parameters at the \emph{true} trajectory (evaluated at the simhit
+positions) and $W$ the inverse hit error matrices. It depends only on the geometry and the errors, not on the measured values. Propagated to
+($d_0$, $z_0$, $\phi$, $p_T$, $\eta$), it gives a predicted $\sigma$ per track; the limit's 1$\sigma$ resolution in a bin is that of one
+Gaussian draw per track with that $\sigma$ (40 draws per track). Four versions (\texttt{limits.py}):
+\begin{itemize}
+\item \emph{lower sensors, stated errors}; \emph{both sensors, stated errors};
+\item \emph{both, measured errors}: the precise axis scaled by the 1$\sigma$ width $(P_{84.13}-P_{15.87})/2$ of the hit pull (cluster $-$ simhit)/$\sigma$: 0.65--0.75 in the
+  barrel and 0.94--1.0 in the disks (\texttt{reco-improve} hit pulls; the barrel errors are conservative). The coarse axis is kept: its pull has a
+  1$\sigma$ width of 1.14--1.19, as a uniform box gives, and an rms of 0.98--1.0 except the barrel PS macro-pixels (1.41: tails);
+\item \emph{measured errors + scattering}: two scattering angles after every hit with a Highland prior from \texttt{ph2\_radL} (as
+  \texttt{reco-study}'s G fit). This is \textbf{the limit} used in the figures.
+\end{itemize}
+\begin{center}\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{true $p_T$ [GeV]}\\
+\cmidrule(l){5-9}
+ & all & barrel & endcap & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135\\
+\midrule
+\csname @@input\endcsname tables/mu.tex
+\midrule
+tracks & 12{,}126 & 4{,}532 & 7{,}594 & 4{,}141 & 3{,}735 & 1{,}971 & 1{,}213 & 1{,}066\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 1.} 1$\sigma$ resolution, displaced muon test tracks; barrel $|\eta|<0.9$. Sim-hit rows: the deck's chosen FPGA
+nets and FastFit on the same tracks' simhits. Reco rows: FastFit; the deck's nets retrained on reco hits (\texttt{phi-frame/runs10\_reco},
+deck frame and inputs, 3-seed mean, fixed point); the robust fit on $\chi^2$-chosen clusters + lookup table (\texttt{reco-improve}).
+\end{center}
+\begin{itemize}
+\item \textbf{Scattering matters on muons too}: measured hit errors alone would allow $d_0$ 69\um\ and $\phi$ 0.258\,mrad; scattering lifts
+  the limit to 95\um\ and 0.384\,mrad, mostly below 30\,GeV. The fit with scattering kinks (G) changed the overall muon results by at most
+  1\% (\texttt{reco-improve}); below 30\,GeV the robust fit, which has no scattering term, sits above the limit (below).
+\item \textbf{The upper sensor helps}: the limit from the lower sensors alone is 110\um\ in $d_0$ and 1.47\,mm in $z_0$.
+\item \textbf{Bin by bin} (Table 1, Figs.\ 1--3): above 30\,GeV the robust fit is 0.97--1.17$\times$ the limit in every parameter. At
+  0--30\,GeV it is 1.05 ($d_0$) to 1.22$\times$ ($\phi$); finer, at 0--5\,GeV, 1.34$\times$ in barrel $d_0$, 1.30 and 1.55$\times$ in barrel and endcap
+  $\phi$, 1.40$\times$ in endcap $p_T$, and barrel $\phi$ stays 1.2--1.3$\times$ up to 30\,GeV. This is where trigger tracks live, and where a
+  scattering-aware estimator can still gain.
+\item \textbf{How exact the limit is}: in the barrel the fit's error over the limit's predicted $\sigma$ has a 1$\sigma$ width of 0.84--1.10 per
+  $p_T$ bin above 5\,GeV for $d_0$ and $p_T$ (124--2{,}873 tracks per bin), and 1.41 for $d_0$ at 0--5\,GeV. The fit is \emph{below} the
+  limit in barrel $p_T$ in 5 of 6 bins (by 3--18\%, with or without the lookup table) and in barrel $d_0$ at 20--65\,GeV (by 1--4\%), so the
+  limit is pessimistic there. It is a model estimate (Gaussian errors, Highland scattering from \texttt{ph2\_radL}, one value per module
+  type), good to about $\pm$20\% where tested, not a theorem about these tracks.
+\end{itemize}
+
+\section{Why the deck's nets fail on reco hits}
+\begin{enumerate}
+\item \textbf{FastFit throws the information away.} It fits all coordinates with equal weight. On sim hits every coordinate is exact, so
+  that is nearly optimal (FastFit $d_0$ 51\um, $z_0$ 113\um). On reco hits each hit has one coarse direction: along $z$ for barrel 2S strips
+  (1.45\,cm) and PS macro-pixels (0.42\,mm), and \emph{radial} in the disks, where it enters the transverse circle fit. Equal weighting lets
+  these coordinates pull the fit: FastFit $d_0$ 383\um\ (barrel 66, endcap 642), $z_0$ 10.4\,mm (barrel 7.0, endcap 15.2), 7.5$\times$
+  and 93$\times$ worse than on sim hits.
+\item \textbf{The nets correct FastFit but stop well short.} The least-squares slope of the net's error on FastFit's error (central 98\%
+  of tracks) is 0.09 for $d_0$, 0.05 for $z_0$, 0.16 for $\phi$, 0.08 for $\eta$ (correlation 0.21--0.39) and 0.51 for $p_T$ (0.76): except
+  in $p_T$ the nets do not pass FastFit's error through, they replace it with an error of their own, and that error is still 2.2--3.1$\times$ the
+  limit (their 1$\sigma$ resolution is 31--46\% below FastFit's in $d_0$, $\phi$, $p_T$, 71--72\% in $z_0$, $\eta$). Their inputs are FastFit's parameters and fits to subsets of the
+  hits (or per-hit offsets, for $p_T$), all equal-weight, and no hit errors: they cannot tell which coordinate of which hit is coarse.
+\item \textbf{Size does not help.} \texttt{reco-study}'s scan, with per-hit error sizes added to the inputs (float, lower sensors): from
+  16$\times$16 to 256$\times$256 (186 to 15{,}488 DSP), $d_0$ 186--203\um, $z_0$ 1.82--1.88\,mm, $\phi$ 0.89--1.01\,mrad, $p_T$ 5.4--6.3\%,
+  $\eta$ 23.5--24.0. In the barrel the nets match FastFit ($d_0$ 62--65 vs.\ 66\um): the loss is in the endcap.
+\item \textbf{What works uses the error matrix}: the hit-error-weighted fit (2 Gauss--Newton steps, about 400 DSP by multiply count) reaches
+  $d_0$ 147\um\ on the lower sensors; the robust fit on both sensors with the lookup table reaches the limit above 30\,GeV (Sec.\ 2). A net on top of
+  that fit gains at most 5\% (\texttt{reco-study}).
+\end{enumerate}
+
+\section{Is the Gaussian limit a floor? The box test for $z_0$}
+Along a strip or macro-pixel the hit error is a box: the true point is anywhere in the cell. With box errors least squares is not optimal, and
+an estimator that uses the box edges could beat the Gaussian limit. \texttt{zbox.py} computes, for each prompt test track and the same
+first-linked clusters, the posterior mean of $z_0$ under the box model (each hit: the track must cross its cell; a Gaussian blur of 50\um\
+above 30\,GeV, 150\um\ below, for the precise axis and scattering; a $10^{-4}$ chance that a cluster is unrelated), over a ($\tan\lambda$,
+$z_0$) grid around the least-squares fit, against that least-squares fit on the same hits.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$z_0$ 1$\sigma$ resolution [\textmu m] & tracks & least squares (W) & box posterior mean & W's own prediction\\
+\midrule
+all & 12{,}126 & 1631 & 1625 & 1325\\
+barrel & 4{,}532 & 960 & 907 & 836\\
+endcap & 7{,}594 & 2429 & 2393 & 1832\\
+$p_T$ 10--30\,GeV & 2{,}972 & 2402 & 2413 & 1904\\
+$p_T\geq30$\,GeV & 7{,}985 & 1294 & 1291 & 1133\\
+$p_T\geq30$\,GeV, barrel & 3{,}766 & 951 & 895 & 834\\
+$p_T\geq30$\,GeV, endcap & 4{,}219 & 1895 & 1913 & 1540\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 2.} Prompt muon test tracks, both sensors, first-linked clusters (no robust removal, no lookup table, so higher
+than Table 1). 3.8\% of posteriors reach the grid edge ($\pm6$ predicted $\sigma$); the posterior mean is then truncated.
+\end{center}
+The box model gains 6\% in the barrel and 1.5\% in the endcap overall; in the endcap above 30\,GeV and at 10--30\,GeV it is 0.9\% and 0.4\% worse
+than least squares (its blur and grid are approximations). With three PS layers and coarse 2S strips there are too few hard edges to exploit:
+the limit holds for $z_0$ to within about 6\%. The precise axis ($r\phi$, half-strip granular) is also box-like and was not tested;
+its measured 1$\sigma$ width is already below the stated $\sigma$, which the measured-error limit includes.
+
+\section{$t\bar t$ with 200 pileup}
+The same limit on the $t\bar t$ tracks of the odd-numbered interactions (15{,}694 tracks, all species; hits linked by the file), against
+\texttt{reco-improve}'s weighted fit W and the fit with scattering kinks G (Fig.\ 4). Scattering dominates at these momenta: without it the
+limit would be $d_0$ 95\um; with it, 591\um.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & true $p_T$ [GeV] & tracks & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $p_T$ [\%] & $\eta$ [$10^{-4}$]\\
+\midrule
+barrel & 2--3 & 3{,}663 & 523 / 450 & 1.31 / 1.09 & 3.11 / 2.05 & 0.86 / 0.73 & 39 / 29\\
+ & 3--5 & 1{,}101 & 348 / 306 & 1.24 / 1.00 & 2.04 / 1.40 & 0.83 / 0.74 & 32 / 25\\
+ & 5--20 & 216 & 207 / 180 & 1.12 / 1.00 & 1.14 / 0.80 & 0.82 / 0.75 & 28 / 23\\
+endcap & 2--3 & 6{,}388 & 1013 / 758 & 4.47 / 2.92 & 6.55 / 3.49 & 2.69 / 1.39 & 55 / 35\\
+ & 3--5 & 1{,}923 & 700 / 525 & 3.87 / 2.54 & 4.50 / 2.38 & 2.56 / 1.42 & 43 / 28\\
+ & 5--20 & 275 & 520 / 319 & 3.06 / 1.97 & 2.76 / 1.43 & 2.33 / 1.46 & 28 / 21\\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize\textbf{Table 3.} $t\bar t$ PU200, odd interactions: the fit with scattering kinks G / the limit (measured errors +
+scattering), 1$\sigma$ resolution.
+\end{center}
+G is 1.1--1.5$\times$ the limit in the barrel and 1.3--1.9$\times$ in the endcap; the largest gaps are $\phi$ (1.4--1.9$\times$) and
+endcap $p_T$ (1.6--1.9$\times$), the smallest barrel $d_0$ and $p_T$ (1.1--1.2$\times$).
+The Gaussian scattering model is optimistic for electrons (bremsstrahlung) and hadrons (nuclear interactions), and the hit errors are
+calibrated on muons. The beam line, an extra measurement for prompt tracks, is not in the limit (with it \texttt{reco-improve} gets $\phi$
+2.33\,mrad on $t\bar t$).
+
+\section*{Figures}
+\begin{center}
+\includegraphics[width=\linewidth]{res_vs_eta_d0.png}\\[1pt]
+\includegraphics[width=\linewidth]{res_vs_eta_z0.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} $d_0$ and $z_0$: 1$\sigma$ resolution vs.\ true $|\eta|$ in the deck's five true-$p_T$ groups (bins of
+0.2 with at least 30 tracks). Dashed: the limit (measured hit errors + scattering).}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{res_vs_pt.png}\\[-2pt]
+{\footnotesize\textbf{Figure 2.} 1$\sigma$ resolution vs.\ true $p_T$ (bins 0--5, 5--10, 10--20, 20--30, 30--50, 50--65, 65--100,
+100--135, $\geq$135\,GeV, plotted at the bin median), barrel and endcap.}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{res_vs_eta_phi.png}\\[1pt]
+\includegraphics[width=\linewidth]{res_vs_eta_pt.png}\\[1pt]
+\includegraphics[width=\linewidth]{res_vs_eta_eta.png}\\[-2pt]
+{\footnotesize\textbf{Figure 3.} As Fig.\ 1 for $\phi$, $p_T$, $\eta$.}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{ttbar_vs_pt.png}\\[-2pt]
+{\footnotesize\textbf{Figure 4.} $t\bar t$ PU200, odd interactions: W and G fits against the limit without scattering (stated errors,
+dotted) and with it (measured errors + scattering, dashed); bins 2--3, 3--5, 5--20\,GeV.}
+\end{center}
+
+{\footnotesize\textbf{Caveats.} The limit is for \emph{unbiased} estimators using \emph{only} the hits. A model with prior knowledge can beat
+it: the beam line is one more measurement (prompt muons: $\phi$ 0.168\,mrad in \texttt{reco-improve}, below this limit), and a net or lookup
+table that learns the training distribution is biased toward it. The Gaussian approximation was tested for $z_0$ only. The limit uses the
+first linked cluster; the fit chooses among linked clusters by $\chi^2$. Displaced test tracks are synthetic copies ($\pm$2\,mm, scattering
+not re-simulated). The muon gun fires $\mu^+\mu^-$ pairs back to back; 60--80\% of test tracks have their partner in the training set
+(effect not measured). Hits come from truth links: in a real FPGA the track finder's choice of stubs adds errors this study does not include.\par}
+
+\end{document}
