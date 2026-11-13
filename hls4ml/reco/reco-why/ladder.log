@@ -1,0 +1,4 @@
+test_prompt: lower first clusters vs the reco CSV, max |diff| 0.0e+00 cm
+test_disp: lower first clusters vs the reco CSV, max |diff| 0.0e+00 cm
+test_prompt 12126 failed: {'A0': 0, 'A': 0, 'B': 0, 'C1': 0, 'C2': 0, 'DL': 0, 'EL': 0}
+test_disp 12126 failed: {'A0': 0, 'A': 0, 'B': 0, 'C1': 0, 'C2': 0, 'DL': 0, 'EL': 0}
