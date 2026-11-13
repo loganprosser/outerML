@@ -1,0 +1,18 @@
+16x16 fit-only d0 pT 0-30: ratio 0.892 paired bootstrap sd 0.015
+16x16 fit-only phi pT 0-30: ratio 0.922 paired bootstrap sd 0.015
+z0 16x16 fit: 1422  / fit+LUT 0.991  / fit no LUT 0.998
+z0 16x16 fit+feat: 1406  / fit+LUT 0.980  / fit no LUT 0.987
+z0 16x16 all: 1404  / fit+LUT 0.978  / fit no LUT 0.985
+eta 16x16 fit: 19.16  / fit+LUT 0.998  / fit no LUT 1.003
+eta 16x16 fit+feat: 19.11  / fit+LUT 0.996  / fit no LUT 1.000
+eta 16x16 all: 19.1  / fit+LUT 0.995  / fit no LUT 1.000
+z0 prompt beam-if-fits + LUT (class errors): 1292.4458
+net d0 92.42 / CR 92.98 = 0.994
+net d0 91.97 / CR 92.98 = 0.989
+net phi 0.4166 / CR 0.375 = 1.111
+net pt 2.24 / CR 2.216 = 1.011
+fit+LUT / CR d0: 1.020
+fit+LUT / CR z0: 1.099
+fit+LUT / CR phi: 1.147
+fit+LUT / CR pt: 1.037
+fit+LUT / CR eta: 1.106

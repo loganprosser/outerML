@@ -1,0 +1,6 @@
+LUT rows 48000 distinct tracks 29405 overlap with test tracks 0 failed 0
+d0: own fit+LUT s68 94.85  theirs 94.85  max|diff| 0.000646  no-LUT 102.1  test keys missing from LUT 1
+z0: own fit+LUT s68 1435  theirs 1435  max|diff| 0.00185  no-LUT 1425  test keys missing from LUT 6
+phi: own fit+LUT s68 0.43  theirs 0.43  max|diff| 1.78e-06  no-LUT 0.4759  test keys missing from LUT 1
+pt: own fit+LUT s68 2.298  theirs 2.298  max|diff| 0.000158  no-LUT 2.826  test keys missing from LUT 1
+eta: own fit+LUT s68 19.19  theirs 19.19  max|diff| 2.6e-05  no-LUT 19.11  test keys missing from LUT 1
