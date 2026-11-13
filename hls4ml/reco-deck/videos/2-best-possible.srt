@@ -1,0 +1,352 @@
+1
+00:00:00,080 --> 00:00:02,747
+On reco hits, our fit reaches a d-naught
+
+2
+00:00:02,747 --> 00:00:04,856
+resolution of ninety-five microns.
+
+3
+00:00:05,228 --> 00:00:07,958
+Is that a weak model, or the limit of the
+
+4
+00:00:07,958 --> 00:00:08,268
+hits?
+
+5
+00:00:08,843 --> 00:00:10,828
+To answer it, we compute the best that any
+
+6
+00:00:10,828 --> 00:00:12,239
+method could do with these hits.
+
+7
+00:00:13,209 --> 00:00:14,593
+Two things limit any fit.
+
+8
+00:00:14,925 --> 00:00:17,305
+First, every hit has a measurement error.
+
+9
+00:00:17,637 --> 00:00:19,850
+Across the strip it is about fifteen to
+
+10
+00:00:19,850 --> 00:00:20,957
+twenty-nine microns.
+
+11
+00:00:21,526 --> 00:00:23,153
+Along the strip, the error is the strip
+
+12
+00:00:23,153 --> 00:00:24,314
+length divided by root twelve.
+
+13
+00:00:24,931 --> 00:00:27,083
+Second, the material scatters the muon.
+
+14
+00:00:27,398 --> 00:00:29,656
+Each layer bends its direction a little,
+
+15
+00:00:29,656 --> 00:00:31,651
+and the bends are correlated from one
+
+16
+00:00:31,651 --> 00:00:32,596
+layer to the next.
+
+17
+00:00:33,641 --> 00:00:36,078
+Given these, the Cramer-Rao bound is the
+
+18
+00:00:36,078 --> 00:00:38,118
+smallest variance that any unbiased
+
+19
+00:00:38,118 --> 00:00:39,251
+estimator can reach.
+
+20
+00:00:39,591 --> 00:00:41,801
+It follows from the Fisher information.
+
+21
+00:00:42,360 --> 00:00:44,483
+J is the derivative of the predicted hit
+
+22
+00:00:44,483 --> 00:00:46,606
+positions with respect to the five track
+
+23
+00:00:46,606 --> 00:00:47,176
+parameters.
+
+24
+00:00:47,487 --> 00:00:49,713
+V is the hit covariance, with scattering
+
+25
+00:00:49,713 --> 00:00:50,179
+included.
+
+26
+00:00:50,751 --> 00:00:52,559
+The smallest one-sigma resolution for
+
+27
+00:00:52,559 --> 00:00:54,604
+parameter k is the square root of the k-th
+
+28
+00:00:54,604 --> 00:00:56,126
+diagonal element of the inverse.
+
+29
+00:00:57,132 --> 00:00:58,909
+Picture a straight line through six
+
+30
+00:00:58,909 --> 00:00:59,254
+points.
+
+31
+00:00:59,551 --> 00:01:01,673
+Their radii run from about twenty-three to
+
+32
+00:01:01,673 --> 00:01:03,747
+a hundred and ten centimeters, and each
+
+33
+00:01:03,747 --> 00:01:04,635
+has its error bar.
+
+34
+00:01:05,172 --> 00:01:07,214
+D-naught is where the line reaches the
+
+35
+00:01:07,214 --> 00:01:07,737
+beam line.
+
+36
+00:01:08,051 --> 00:01:10,250
+The hits are all far away, so hit error
+
+37
+00:01:10,250 --> 00:01:11,768
+and lever arm set the answer.
+
+38
+00:01:12,850 --> 00:01:15,728
+Over all test tracks, here is the limit
+
+39
+00:01:15,728 --> 00:01:16,824
+against our fit.
+
+40
+00:01:17,235 --> 00:01:20,180
+D-naught is 93.0 against 94.8 microns, a
+
+41
+00:01:20,180 --> 00:01:21,139
+ratio of 1.02.
+
+42
+00:01:21,849 --> 00:01:25,766
+Z-naught is 1.31 against 1.44 millimeters,
+
+43
+00:01:25,766 --> 00:01:28,377
+a ratio of one point one zero.
+
+44
+00:01:28,899 --> 00:01:32,642
+Phi is 0.375 against 0.430 milliradians,
+
+45
+00:01:32,642 --> 00:01:33,077
+1.15.
+
+46
+00:01:33,840 --> 00:01:37,713
+P-T is 2.22 against 2.30 percent of the
+
+47
+00:01:37,713 --> 00:01:39,360
+true p-T, 1.04.
+
+48
+00:01:39,941 --> 00:01:44,201
+Eta is 17.3 against 19.2, in units of ten
+
+49
+00:01:44,201 --> 00:01:46,719
+to the minus four, 1.11.
+
+50
+00:01:47,546 --> 00:01:49,260
+A ratio of one would mean the fit sits
+
+51
+00:01:49,260 --> 00:01:50,183
+exactly at the bound.
+
+52
+00:01:51,176 --> 00:01:52,509
+Now d-naught on one scale.
+
+53
+00:01:52,816 --> 00:01:54,149
+Our fit sits at the limit.
+
+54
+00:01:54,748 --> 00:01:56,887
+The old nets, retrained on reco hits, give
+
+55
+00:01:56,887 --> 00:01:58,845
+two hundred and seven microns, two point
+
+56
+00:01:58,845 --> 00:01:59,755
+two times the limit.
+
+57
+00:02:00,309 --> 00:02:02,537
+On simulated hits the old nets reached
+
+58
+00:02:02,537 --> 00:02:03,679
+thirty-five microns.
+
+59
+00:02:04,022 --> 00:02:06,535
+That is far below the reco limit, so that
+
+60
+00:02:06,535 --> 00:02:08,706
+result is out of reach with reco hits.
+
+61
+00:02:09,823 --> 00:02:11,792
+D-naught by p-T, in microns.
+
+62
+00:02:12,185 --> 00:02:15,137
+Zero to thirty G-E-V: limit two hundred
+
+63
+00:02:15,137 --> 00:02:17,959
+and nine, fit two hundred and twenty six.
+
+64
+00:02:18,352 --> 00:02:21,042
+Then eighty eight against eighty nine,
+
+65
+00:02:21,042 --> 00:02:23,601
+fifty two against fifty three, forty
+
+66
+00:02:23,601 --> 00:02:26,553
+against forty, and above 135, 31 against
+
+67
+00:02:26,553 --> 00:02:26,750
+33.
+
+68
+00:02:27,596 --> 00:02:30,646
+The fit is within 1.08 times the limit in
+
+69
+00:02:30,646 --> 00:02:31,517
+every group.
+
+70
+00:02:31,953 --> 00:02:35,076
+In the barrel, the limit is 40.8 and our
+
+71
+00:02:35,076 --> 00:02:36,310
+fit 42.2 microns.
+
+72
+00:02:37,472 --> 00:02:38,127
+One caveat.
+
+73
+00:02:38,485 --> 00:02:40,749
+The bound assumes Gaussian hit errors.
+
+74
+00:02:41,107 --> 00:02:43,669
+Real binary hits have box-shaped errors,
+
+75
+00:02:43,669 --> 00:02:46,112
+so a nonlinear method could in principle
+
+76
+00:02:46,112 --> 00:02:47,244
+do slightly better.
+
+77
+00:02:47,846 --> 00:02:48,630
+We tried it.
+
+78
+00:02:49,022 --> 00:02:51,374
+A sixteen by sixteen net on the fit
+
+79
+00:02:51,374 --> 00:02:54,248
+outputs reaches 92.4 microns in d-naught,
+
+80
+00:02:54,248 --> 00:02:55,424
+0.99 of the bound.
+
+81
+00:02:56,025 --> 00:02:57,989
+That is inside the statistical noise of
+
+82
+00:02:57,989 --> 00:03:00,050
+this test set, about one to two percent.
+
+83
+00:03:00,521 --> 00:03:02,627
+So the fit is at the limit, within noise.
+
+84
+00:03:03,552 --> 00:03:06,043
+So a better model cannot close the gap to
+
+85
+00:03:06,043 --> 00:03:06,932
+simulated hits.
+
+86
+00:03:07,288 --> 00:03:09,956
+Only more information per hit can, such as
+
+87
+00:03:09,956 --> 00:03:11,439
+cluster width and charge.
+
+88
+00:03:11,795 --> 00:03:14,226
+The stub data format does not carry them.
+

@@ -1,0 +1,380 @@
+1
+00:00:00,080 --> 00:00:02,508
+Do other algorithms give better hits than
+
+2
+00:00:02,508 --> 00:00:03,317
+the 12_2 file?
+
+3
+00:00:03,664 --> 00:00:05,456
+For the offline clusters, no.
+
+4
+00:00:05,803 --> 00:00:08,173
+The Level-1 trigger's stubs are the same
+
+5
+00:00:08,173 --> 00:00:10,543
+clusters, with two corrections missing.
+
+6
+00:00:11,629 --> 00:00:13,859
+Clustering is unchanged between CMSSW
+
+7
+00:00:13,859 --> 00:00:15,091
+twelve and seventeen.
+
+8
+00:00:15,443 --> 00:00:17,615
+A cluster is the centre of the fired
+
+9
+00:00:17,615 --> 00:00:20,255
+strips on a half-strip grid, plus half the
+
+10
+00:00:20,255 --> 00:00:21,077
+Lorentz drift.
+
+11
+00:00:21,714 --> 00:00:23,533
+The Level-1 trigger uses stubs.
+
+12
+00:00:23,886 --> 00:00:26,409
+A stub pairs a cluster on the lower sensor
+
+13
+00:00:26,409 --> 00:00:28,112
+with one on the upper sensor.
+
+14
+00:00:28,732 --> 00:00:31,162
+It sends a half-strip position and a bend.
+
+15
+00:00:31,509 --> 00:00:33,938
+The bend is the offset between the two,
+
+16
+00:00:33,938 --> 00:00:36,252
+three bits in PS modules and four in 2S
+
+17
+00:00:36,252 --> 00:00:36,715
+modules.
+
+18
+00:00:37,270 --> 00:00:38,825
+We read the CMSSW code.
+
+19
+00:00:39,231 --> 00:00:41,935
+We found no Lorentz-drift correction in
+
+20
+00:00:41,935 --> 00:00:43,085
+the Level-1 code.
+
+21
+00:00:43,491 --> 00:00:46,195
+The official Kalman-filter fit does not
+
+22
+00:00:46,195 --> 00:00:48,224
+use the bend as a measurement.
+
+23
+00:00:49,331 --> 00:00:51,608
+In the three point eight tesla field, the
+
+24
+00:00:51,608 --> 00:00:53,729
+charge drifts sideways on its way to the
+
+25
+00:00:53,729 --> 00:00:54,092
+strips.
+
+26
+00:00:54,402 --> 00:00:56,523
+The tangent of the Lorentz angle is zero
+
+27
+00:00:56,523 --> 00:00:57,921
+point zero seven per tesla.
+
+28
+00:00:58,484 --> 00:01:00,782
+Each cluster shifts by up to about half a
+
+29
+00:01:00,782 --> 00:01:01,111
+strip.
+
+30
+00:01:01,439 --> 00:01:03,573
+Offline reconstruction corrects for it.
+
+31
+00:01:03,901 --> 00:01:04,886
+The stub does not.
+
+32
+00:01:05,462 --> 00:01:07,378
+The drift shifts each cluster by up to
+
+33
+00:01:07,378 --> 00:01:09,343
+about thirty-nine microns in 2S modules
+
+34
+00:01:09,343 --> 00:01:10,866
+and twenty-seven in PS modules.
+
+35
+00:01:11,161 --> 00:01:13,076
+Without the correction, the measured
+
+36
+00:01:13,076 --> 00:01:14,845
+offsets are fifteen to thirty-three
+
+37
+00:01:14,845 --> 00:01:15,238
+microns.
+
+38
+00:01:16,233 --> 00:01:18,982
+Here is a like-for-like test, on a CMSSW
+
+39
+00:01:18,982 --> 00:01:21,667
+seventeen muon gun, with the same muons
+
+40
+00:01:21,667 --> 00:01:22,818
+through every row.
+
+41
+00:01:23,201 --> 00:01:25,119
+Barrel, p-T above 135 G-E-V.
+
+42
+00:01:25,810 --> 00:01:28,161
+Official Level-1 tracks have a d-naught
+
+43
+00:01:28,161 --> 00:01:30,511
+one sigma resolution of one hundred and
+
+44
+00:01:30,511 --> 00:01:31,334
+three microns.
+
+45
+00:01:31,687 --> 00:01:34,037
+Our fit on the same raw stubs gives 112.
+
+46
+00:01:34,645 --> 00:01:37,033
+On identical inputs the official fit is
+
+47
+00:01:37,033 --> 00:01:39,719
+eight percent better than ours, so the fit
+
+48
+00:01:39,719 --> 00:01:40,853
+is not the problem.
+
+49
+00:01:41,211 --> 00:01:42,107
+The inputs are.
+
+50
+00:01:42,779 --> 00:01:45,397
+Correct the Lorentz shift, and it falls to
+
+51
+00:01:45,397 --> 00:01:46,095
+forty-eight.
+
+52
+00:01:46,444 --> 00:01:48,830
+Add the bend as a second point, and it
+
+53
+00:01:48,830 --> 00:01:49,936
+reaches thirty-six.
+
+54
+00:01:50,285 --> 00:01:52,670
+That is below the offline clusters, at
+
+55
+00:01:52,670 --> 00:01:53,020
+forty.
+
+56
+00:01:53,737 --> 00:01:56,154
+Phi follows the same order, from zero
+
+57
+00:01:56,154 --> 00:01:58,571
+point three four four to zero point one
+
+58
+00:01:58,571 --> 00:01:59,839
+one six milliradians.
+
+59
+00:02:00,202 --> 00:02:02,739
+So does p-T, from 7.6 to 2.4 percent of
+
+60
+00:02:02,739 --> 00:02:03,525
+the true p-T.
+
+61
+00:02:04,589 --> 00:02:06,732
+In the endcap, the official tracks give
+
+62
+00:02:06,732 --> 00:02:08,620
+one hundred and ninety eight microns.
+
+63
+00:02:08,926 --> 00:02:10,712
+Our fit on the raw stubs gives 168.
+
+64
+00:02:11,018 --> 00:02:13,110
+That puts the official result 18 percent
+
+65
+00:02:13,110 --> 00:02:14,743
+above ours, on the same stubs.
+
+66
+00:02:15,334 --> 00:02:17,719
+With the Lorentz shift corrected, 164.
+
+67
+00:02:18,077 --> 00:02:20,462
+With the bend, one hundred and twenty
+
+68
+00:02:20,462 --> 00:02:20,820
+eight.
+
+69
+00:02:21,178 --> 00:02:22,966
+The offline clusters reach 93.
+
+70
+00:02:24,097 --> 00:02:26,197
+What else could a hit carry?
+
+71
+00:02:26,647 --> 00:02:29,647
+In test beam data on 2S sensors at zero
+
+72
+00:02:29,647 --> 00:02:32,497
+tesla, one-strip clusters have 22.7
+
+73
+00:02:32,497 --> 00:02:35,347
+microns, and two-strip clusters 7.0.
+
+74
+00:02:36,021 --> 00:02:39,841
+In our seventeen sample at 3.8 tesla, they
+
+75
+00:02:39,841 --> 00:02:41,368
+are 21.9 and 17.2.
+
+76
+00:02:41,878 --> 00:02:45,442
+Three strips or more, 1 to 2 percent of
+
+77
+00:02:45,442 --> 00:02:48,752
+clusters, run from 62 to 226 microns.
+
+78
+00:02:49,632 --> 00:02:51,594
+The stub word carries no width.
+
+79
+00:02:51,974 --> 00:02:54,695
+Its half-strip address does give the width
+
+80
+00:02:54,695 --> 00:02:57,417
+parity, one or two strips, exactly for
+
+81
+00:02:57,417 --> 00:02:59,252
+99.8 to 100 percent of stubs.
+
+82
+00:03:00,370 --> 00:03:02,316
+Our offline clusters are the best hits
+
+83
+00:03:02,316 --> 00:03:02,815
+available.
+
+84
+00:03:03,114 --> 00:03:05,359
+Level-1 stubs are the same clusters, minus
+
+85
+00:03:05,359 --> 00:03:06,158
+two corrections.
+
+86
+00:03:06,457 --> 00:03:08,602
+A Lorentz shift per module, and the bend
+
+87
+00:03:08,602 --> 00:03:09,451
+as a measurement.
+
+88
+00:03:09,989 --> 00:03:12,495
+With both, the barrel d-naught at high p-T
+
+89
+00:03:12,495 --> 00:03:14,055
+goes from 103 to 36 microns.
+
+90
+00:03:14,389 --> 00:03:16,617
+That is an improvement of 65 percent of
+
+91
+00:03:16,617 --> 00:03:17,675
+the official value.
+
+92
+00:03:18,241 --> 00:03:20,679
+The simulation's Lorentz angle is about
+
+93
+00:03:20,679 --> 00:03:23,177
+twice the value measured on real sensors.
+
+94
+00:03:23,543 --> 00:03:25,858
+So on real data, the gain is likely
+
+95
+00:03:25,858 --> 00:03:26,346
+smaller.
+
