@@ -1,0 +1,88 @@
+{
+ "barrel flat PS": {
+  "stubs": 47080,
+  "in_window": 0.9598555649957519,
+  "exact_bend": 0.6195199660152931,
+  "exact_among_in_window": 0.6454304049568489
+ },
+ "barrel flat 2S": {
+  "stubs": 83389,
+  "in_window": 0.9700080346328652,
+  "exact_bend": 0.8294739114271666,
+  "exact_among_in_window": 0.8551206606666008
+ },
+ "barrel tilted (PS)": {
+  "stubs": 97459,
+  "in_window": 0.9685611385300485,
+  "exact_bend": 0.5898275172123663,
+  "exact_among_in_window": 0.6089729328883945
+ },
+ "endcap PS": {
+  "stubs": 43163,
+  "in_window": 0.9389755114334036,
+  "exact_bend": 0.5505873085744735,
+  "exact_among_in_window": 0.5863702533988009
+ },
+ "endcap 2S": {
+  "stubs": 43603,
+  "in_window": 0.9672040914615967,
+  "exact_bend": 0.9635804875811297,
+  "exact_among_in_window": 0.9962535271382164
+ },
+ "barrel flat layer 1": {
+  "stubs": 15441,
+  "window_half_strips": 4,
+  "in_window": 0.945923191503141,
+  "exact_bend": 0.9358849815426462
+ },
+ "barrel flat layer 2": {
+  "stubs": 16066,
+  "window_half_strips": 5,
+  "in_window": 0.964645835926802,
+  "exact_bend": 0.9159716170795469
+ },
+ "barrel flat layer 3": {
+  "stubs": 15573,
+  "window_half_strips": 7,
+  "in_window": 0.9687279265395236,
+  "exact_bend": 0.0
+ },
+ "barrel flat layer 4": {
+  "stubs": 32277,
+  "window_half_strips": 9,
+  "in_window": 0.9633794962357096,
+  "exact_bend": 0.9551383337980606
+ },
+ "barrel flat layer 5": {
+  "stubs": 27623,
+  "window_half_strips": 11,
+  "in_window": 0.9703507946276654,
+  "exact_bend": 0.9428736922130109
+ },
+ "barrel flat layer 6": {
+  "stubs": 23489,
+  "window_half_strips": 14,
+  "in_window": 0.9787134403337733,
+  "exact_bend": 0.5234365021925157
+ },
+ "pT 0-10 GeV (all stubs)": {
+  "stubs": 27429,
+  "in_window": 0.9585839804586387,
+  "exact_bend": 0.6130737540559262
+ },
+ "pT 10-30 GeV (all stubs)": {
+  "stubs": 69380,
+  "in_window": 0.9606370712020755,
+  "exact_bend": 0.7262611703660997
+ },
+ "pT 30-100 GeV (all stubs)": {
+  "stubs": 149998,
+  "in_window": 0.9635061800824011,
+  "exact_bend": 0.7177429032387098
+ },
+ "pT 100-200 GeV (all stubs)": {
+  "stubs": 67887,
+  "in_window": 0.9679172742940475,
+  "exact_bend": 0.6884381398500449
+ }
+}
