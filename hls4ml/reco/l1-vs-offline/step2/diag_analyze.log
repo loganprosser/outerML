@@ -1,0 +1,193 @@
+{
+ "n_pairs": 147931,
+ "eff_3b_definition": 0.859001831935159,
+ "n_failed": 20858,
+ "failure_categories": {
+  "4_|bend-offset|_outside_window": {
+   "n": 11344,
+   "frac_of_failed": 0.5438680602167034
+  },
+  "5_width>4(no TT cluster)": {
+   "n": 4304,
+   "frac_of_failed": 0.2063476843417394
+  },
+  "2_stub_on_TP_clusters_not_genuine": {
+   "n": 3462,
+   "frac_of_failed": 0.16597948029533033
+  },
+  "4b_z-segment_mismatch": {
+   "n": 1660,
+   "frac_of_failed": 0.07958577044778982
+  },
+  "3_genuine_stub_other_TP": {
+   "n": 58,
+   "frac_of_failed": 0.0027807076421516924
+  },
+  "6_other(no TT cluster, width<=4)": {
+   "n": 30,
+   "frac_of_failed": 0.0014382970562853582
+  }
+ },
+ "fail_with_no_stub_on_module_at_all(1)": {
+  "n": 4582,
+  "frac_of_failed": 0.2196759037299837
+ },
+ "cat_x_nostub_on_module": {
+  "2_stub_on_TP_clusters_not_genuine": 0,
+  "3_genuine_stub_other_TP": 0,
+  "4_|bend-offset|_outside_window": 2817,
+  "4b_z-segment_mismatch": 460,
+  "5_width>4(no TT cluster)": 1304,
+  "6_other(no TT cluster, width<=4)": 1
+ },
+ "base_ok_but_best_combo_not_ok": 51,
+ "cat4_detail": {
+  "n": 11344,
+  "median_abs_dmo_strips": 12.0,
+  "median_abs_vz_cm_cat4": 3.5046420097351074,
+  "median_abs_vz_cm_ok": 3.2169671058654785,
+  "median_rho_mm_cat4": 0.012376797385513783,
+  "median_rho_mm_ok": 0.01162075437605381,
+  "frac_cat4_eventNonzero": 0.8514633286318759,
+  "by_layer": {
+   "B1": 2047,
+   "E2": 1464,
+   "E5": 1333,
+   "B2": 1268,
+   "E1": 1042,
+   "E3": 1036,
+   "E4": 1019,
+   "B3": 837,
+   "B4": 533,
+   "B5": 431,
+   "B6": 334
+  }
+ },
+ "(a)_overlap_any_stub": {
+  "all": 0.8824857534931826,
+  "by_pt": {
+   "2-3": 0.8777785618516689,
+   "3-5": 0.8894048244845512,
+   "5-10": 0.8998810467882633,
+   "10-30": 0.8981173864894795,
+   "30-65": 0.8738317757009346,
+   "65-100": 0.8951612903225806,
+   ">=100": 0.9615384615384616
+  }
+ },
+ "(b)_primary_mu_pi": {
+  "all": {
+   "n": 10436,
+   "base": 0.8820429283250287,
+   "overlap_any_stub": 0.9028363357608279,
+   "loose": 0.8820429283250287
+  },
+  "by_pt": {
+   "2-3": {
+    "n": 3759,
+    "base": 0.8762968874700718,
+    "overlap_any_stub": 0.9010375099760575,
+    "loose": 0.8762968874700718
+   },
+   "3-5": {
+    "n": 2905,
+    "base": 0.9039586919104992,
+    "overlap_any_stub": 0.9225473321858864,
+    "loose": 0.9039586919104992
+   },
+   "5-10": {
+    "n": 2250,
+    "base": 0.86,
+    "overlap_any_stub": 0.8804444444444445,
+    "loose": 0.86
+   },
+   "10-30": {
+    "n": 1187,
+    "base": 0.8972198820556023,
+    "overlap_any_stub": 0.9098567818028643,
+    "loose": 0.8972198820556023
+   },
+   "30-65": {
+    "n": 262,
+    "base": 0.8244274809160306,
+    "overlap_any_stub": 0.851145038167939,
+    "loose": 0.8244274809160306
+   },
+   "65-100": {
+    "n": 53,
+    "base": 0.9433962264150944,
+    "overlap_any_stub": 0.9811320754716981,
+    "loose": 0.9433962264150944
+   },
+   ">=100": {
+    "n": 20,
+    "base": 0.95,
+    "overlap_any_stub": 0.95,
+    "loose": 0.95
+   }
+  }
+ },
+ "(c2)_primary_mu_pi_by_type": {
+  "2S": {
+   "n": 3983,
+   "base": 0.8943007783078082,
+   "overlap_any_stub": 0.9161436103439619,
+   "loose": 0.8943007783078082
+  },
+  "PS": {
+   "n": 6453,
+   "base": 0.8744769874476988,
+   "overlap_any_stub": 0.8946226561289323,
+   "loose": 0.8744769874476988
+  }
+ },
+ "truth_tightening": {
+  "assigned_dominant_TP(as_used)": {
+   "n": 147931,
+   "base": 0.859001831935159,
+   "overlap_any_stub": 0.8824857534931826,
+   "loose": 0.859001831935159
+  },
+  "both_hits_dominant_frac>0.5": {
+   "n": 146235,
+   "base": 0.8666187985092488,
+   "overlap_any_stub": 0.886949088795432,
+   "loose": 0.8666187985092488
+  },
+  "both_hits_pure_frac==1": {
+   "n": 132945,
+   "base": 0.9308511038399339,
+   "overlap_any_stub": 0.9372522471698823,
+   "loose": 0.9308511038399339
+  },
+  "both_TT_clusters_genuine_same_TP(cluster-assoc)": {
+   "n": 136011,
+   "base": 0.9240282036011793,
+   "overlap_any_stub": 0.9318363955856511,
+   "loose": 0.9240282036011793
+  },
+  "pure + primary_mu_pi": {
+   "n": 9472,
+   "base": 0.9429898648648649,
+   "overlap_any_stub": 0.9485853040540541,
+   "loose": 0.9429898648648649
+  },
+  "pure + cluster-genuine + primary_mu_pi": {
+   "n": 9709,
+   "base": 0.9351117519826965,
+   "overlap_any_stub": 0.9429395406324029,
+   "loose": 0.9351117519826965
+  }
+ },
+ "clean_cluster_genuine_pairs": {
+  "n": 136011,
+  "eff": 0.9240282036011793,
+  "failure_categories": {
+   "4_|bend-offset|_outside_window": 7781,
+   "4b_z-segment_mismatch": 1477,
+   "2_stub_on_TP_clusters_not_genuine": 1075
+  },
+  "algConfirm_frac": 0.9079192124166428,
+  "segOK_frac": 0.9852585452647212
+ }
+}

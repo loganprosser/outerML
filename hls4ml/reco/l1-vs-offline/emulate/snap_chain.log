@@ -1,0 +1,5 @@
+test_disp half: 12,126 tracks, no fit 0 (R2) 0 (FPGA); modules 63096, unpaired 1119, paired 61977, dropped by window 0, pairs 69998 out 0
+test_disp keep: 12,126 tracks, no fit 37 (R2) 37 (FPGA); modules 63096, unpaired 1119, paired 61977, dropped by window 130, pairs 69998 out 6513
+train_disp half: 25,000 tracks, no fit 0 (R2) 0 (FPGA); modules 129739, unpaired 2484, paired 127255, dropped by window 0, pairs 143815 out 0
+train_disp keep: 25,000 tracks, no fit 93 (R2) 93 (FPGA); modules 129739, unpaired 2484, paired 127255, dropped by window 264, pairs 143815 out 13581
+CHAIN_DONE

@@ -1,0 +1,6 @@
+#!/bin/bash
+# usage: mkcfg.sh NAME MINPT MAXPT NEVT   (run inside container after env.sh)
+N=$1; PMIN=$2; PMAX=$3; NEVT=$4
+GUN="process.generator = cms.EDProducer('FlatRandomPtGunProducer', PGunParameters = cms.PSet(PartID = cms.vint32(-13,-13,-13,-13,-13), MinPt = cms.double($PMIN), MaxPt = cms.double($PMAX), MinEta = cms.double(-2.4), MaxEta = cms.double(2.4), MinPhi = cms.double(-3.14159265359), MaxPhi = cms.double(3.14159265359)), Verbosity = cms.untracked.int32(0), psethack = cms.string('5 mu pairs flat pt $PMIN-$PMAX'), firstRun = cms.untracked.uint32(1), AddAntiParticle = cms.bool(True))"
+cmsDriver.py FourMuPt_1_200_pythia8_cfi -s GEN,SIM -n $NEVT --conditions auto:phase2_realistic_T35_13TeV --beamspot DBrealisticHLLHC --datatier GEN-SIM --eventcontent FEVTDEBUG --geometry ExtendedRun4D121 --era Phase2C22I13M9 --no_exec --nThreads 8 --fileout file:${N}_step1.root --python_filename ${N}_step1_cfg.py --customise_commands "$GUN"
+cmsDriver.py step2 -s DIGI:pdigi_valid,L1TrackTrigger --conditions auto:phase2_realistic_T35 --datatier GEN-SIM-DIGI-RAW -n $NEVT --eventcontent FEVTDEBUGHLT --geometry ExtendedRun4D121 --era Phase2C22I13M9 --no_exec --nThreads 8 --filein file:${N}_step1.root --fileout file:${N}_step2.root --python_filename ${N}_step2_cfg.py

@@ -1,0 +1,27 @@
+%MSG-i ThreadStreamSetup:  (NoModuleName) 07-Nov-2026 17:15:02 EST pre-events
+setting # threads 4
+setting # streams 4
+%MSG
+07-Nov-2026 17:15:03 EST  Initiating request to open file file:/nfs/cms/tracktrigger/logan/claude_autorun/outerML/hls4ml/reco/l1-vs-offline/gun17/B_step2.root
+07-Nov-2026 17:15:05 EST  Successfully opened file file:/nfs/cms/tracktrigger/logan/claude_autorun/outerML/hls4ml/reco/l1-vs-offline/gun17/B_step2.root
+Begin processing the 1st record. Run 1, Event 4, LumiSection 1 on stream 3 at 07-Nov-2026 17:15:07.378 EST
+Begin processing the 101st record. Run 1, Event 105, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:12.821 EST
+Begin processing the 201st record. Run 1, Event 203, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:12.949 EST
+Begin processing the 301st record. Run 1, Event 303, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.076 EST
+Begin processing the 401st record. Run 1, Event 405, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.207 EST
+Begin processing the 501st record. Run 1, Event 499, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.341 EST
+Begin processing the 601st record. Run 1, Event 601, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.475 EST
+Begin processing the 701st record. Run 1, Event 703, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.616 EST
+Begin processing the 801st record. Run 1, Event 799, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.753 EST
+Begin processing the 901st record. Run 1, Event 905, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:13.894 EST
+Begin processing the 1001st record. Run 1, Event 1001, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.030 EST
+Begin processing the 1101st record. Run 1, Event 1100, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.164 EST
+Begin processing the 1201st record. Run 1, Event 1203, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.299 EST
+Begin processing the 1301st record. Run 1, Event 1301, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.439 EST
+Begin processing the 1401st record. Run 1, Event 1406, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.575 EST
+Begin processing the 1501st record. Run 1, Event 1500, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.712 EST
+Begin processing the 1601st record. Run 1, Event 1605, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.846 EST
+Begin processing the 1701st record. Run 1, Event 1705, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:14.981 EST
+Begin processing the 1801st record. Run 1, Event 1799, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:15.118 EST
+Begin processing the 1901st record. Run 1, Event 1902, LumiSection 1 on stream 2 at 07-Nov-2026 17:15:15.253 EST
+07-Nov-2026 17:15:15 EST  Closed file file:/nfs/cms/tracktrigger/logan/claude_autorun/outerML/hls4ml/reco/l1-vs-offline/gun17/B_step2.root

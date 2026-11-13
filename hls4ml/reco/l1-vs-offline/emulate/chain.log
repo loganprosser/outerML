@@ -1,0 +1,9 @@
+test_disp half: 12,126 tracks, no fit 0 (R2) 0 (FPGA); modules 63096, no upper 63, window 0
+test_disp code: 12,126 tracks, no fit 146 (R2) 146 (FPGA); modules 63096, no upper 63, window 95
+test_disp low: 12,126 tracks, no fit 0 (R2) 0 (FPGA); modules 63096, no upper 63, window 0
+train_disp half: 25,000 tracks, no fit 0 (R2) 0 (FPGA); modules 129739, no upper 124, window 0
+train_disp code: 25,000 tracks, no fit 388 (R2) 388 (FPGA); modules 129739, no upper 124, window 193
+train_disp low: 25,000 tracks, no fit 0 (R2) 0 (FPGA); modules 129739, no upper 124, window 0
+test_disp keep: 12,126 tracks, no fit 0 (R2) 0 (FPGA); modules 63096, no upper 63, window 0
+test_disp codeT: 12,126 tracks, no fit 146 (R2) 146 (FPGA); modules 63096, no upper 63, window 462
+CHAIN_DONE
