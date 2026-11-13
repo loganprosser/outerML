@@ -1,0 +1,4 @@
+test_disp: 12,126 tracks, 70 s, failed 0
+test_prompt: 12,126 tracks, 71 s, failed 0
+hold_disp: 4,850 tracks, 29 s, failed 0
+train_disp: 300,000 tracks, 1719 s, failed 0
