@@ -1,0 +1,30 @@
+d hits, K, 2 pass, no removal {'d0': 247.3055, 'phi': 1.0201, 'pt': 5.1138, 'eta': 47.2258, 'z0': 4969.8251} entries 1891 6 s
+d hits, K, 1 pass, removal {'d0': 367.4325, 'phi': 1.4387, 'pt': 7.8225, 'eta': 70.167, 'z0': 6827.6003} entries 1891 7 s
+d hits, K, 2 pass, removal {'d0': 264.9279, 'phi': 1.0879, 'pt': 5.6395, 'eta': 49.2092, 'z0': 5151.0246} entries 1891 7 s
+d ideal, K, 2 pass, no removal {'d0': 229.0439, 'phi': 0.9522, 'pt': 4.9954, 'eta': 38.0451, 'z0': 3471.363} entries 1857 7 s
+d ideal, K, 1 pass, removal {'d0': 415.756, 'phi': 1.7502, 'pt': 9.3798, 'eta': 67.8151, 'z0': 5699.2525} entries 1857 7 s
+d ideal, K, 2 pass, removal {'d0': 268.8871, 'phi': 1.1924, 'pt': 6.2295, 'eta': 41.8499, 'z0': 3661.709} entries 1857 7 s
+d stub, K, 2 pass, no removal {'d0': 204.6818, 'phi': 0.8579, 'pt': 4.574, 'eta': 34.0001, 'z0': 2988.8265} entries 1857 8 s
+d stub, K, 1 pass, removal {'d0': 411.1479, 'phi': 1.6808, 'pt': 9.0073, 'eta': 61.4939, 'z0': 5253.3182} entries 1857 8 s
+scan stub K 2 pass removal eta 0.4 pt 1 type True {'d0': 252.4989, 'phi': 1.1219, 'pt': 6.0141, 'eta': 36.7873, 'z0': 3188.6894} entries 168 8 s
+scan stub K 2 pass removal eta 0.4 pt 4 type True {'d0': 252.7871, 'phi': 1.106, 'pt': 5.8244, 'eta': 36.9255, 'z0': 3211.7423} entries 554 8 s
+scan stub K 2 pass removal eta 0.4 pt 1 type False {'d0': 292.0342, 'phi': 1.2964, 'pt': 6.999, 'eta': 52.3372, 'z0': 4594.004} entries 58 8 s
+scan stub K 2 pass removal eta 0.4 pt 4 type False {'d0': 290.6691, 'phi': 1.2788, 'pt': 6.9031, 'eta': 52.6306, 'z0': 4618.6668} entries 193 8 s
+scan stub K 2 pass removal eta 0.1 pt 1 type True {'d0': 249.7533, 'phi': 1.1062, 'pt': 5.9354, 'eta': 37.0551, 'z0': 3202.7786} entries 376 8 s
+d stub, K, 2 pass, removal {'d0': 252.8152, 'phi': 1.1123, 'pt': 5.8602, 'eta': 37.3401, 'z0': 3219.2167} entries 1857 8 s
+scan stub K 2 pass removal eta 0.4 pt 8 type True {'d0': 254.5705, 'phi': 1.1186, 'pt': 5.9073, 'eta': 37.0529, 'z0': 3223.0163} entries 981 8 s
+scan stub K 2 pass removal eta 0.4 pt 8 type False {'d0': 287.2321, 'phi': 1.2593, 'pt': 6.8173, 'eta': 51.9361, 'z0': 4521.7897} entries 363 8 s
+scan stub K 2 pass removal eta 0.1 pt 4 type False {'d0': 276.7737, 'phi': 1.2262, 'pt': 6.406, 'eta': 47.8497, 'z0': 4275.1143} entries 569 8 s
+scan stub K 2 pass removal eta 0.1 pt 8 type False {'d0': 270.6894, 'phi': 1.1929, 'pt': 6.4375, 'eta': 47.4376, 'z0': 4208.6398} entries 1066 8 s
+scan stub K 2 pass removal eta 0.1 pt 8 type True {'d0': 252.8152, 'phi': 1.1123, 'pt': 5.8602, 'eta': 37.3401, 'z0': 3219.2167} entries 1857 8 s
+scan stub K 2 pass removal eta 0.1 pt 1 type False {'d0': 282.0024, 'phi': 1.2556, 'pt': 6.7572, 'eta': 48.4299, 'z0': 4337.2951} entries 162 8 s
+scan stub K 2 pass removal eta 0.1 pt 4 type True {'d0': 252.5825, 'phi': 1.1057, 'pt': 5.7842, 'eta': 36.9495, 'z0': 3241.1136} entries 1126 8 s
+d stub, K, 2 pass, removal, bend flags in key {'d0': 267.4761, 'phi': 1.1834, 'pt': 6.1484, 'eta': 40.4457, 'z0': 3665.7717} entries 4334 8 s
+d stub, K+scattering, 2 pass, no removal {'d0': 200.2512, 'phi': 0.8436, 'pt': 4.5331, 'eta': 32.3362, 'z0': 2761.8842} entries 1857 9 s
+scan stub K 2 pass removal eta 1.0 pt 1 type False {'d0': 307.8225, 'phi': 1.3447, 'pt': 7.3395, 'eta': 63.647, 'z0': 5281.9013} entries 38 5 s
+scan stub K 2 pass removal eta 1.0 pt 1 type True {'d0': 255.19, 'phi': 1.1359, 'pt': 6.0129, 'eta': 36.8965, 'z0': 3212.0108} entries 130 5 s
+scan stub K 2 pass removal eta 1.0 pt 4 type False {'d0': 300.4684, 'phi': 1.3033, 'pt': 7.1899, 'eta': 61.686, 'z0': 5191.8895} entries 118 5 s
+scan stub K 2 pass removal eta 1.0 pt 4 type True {'d0': 254.1703, 'phi': 1.1199, 'pt': 5.9319, 'eta': 36.899, 'z0': 3206.2858} entries 432 5 s
+scan stub K 2 pass removal eta 1.0 pt 8 type False {'d0': 301.1127, 'phi': 1.3108, 'pt': 7.3243, 'eta': 62.0034, 'z0': 5194.2641} entries 224 5 s
+scan stub K 2 pass removal eta 1.0 pt 8 type True {'d0': 259.0895, 'phi': 1.1313, 'pt': 5.9757, 'eta': 37.3387, 'z0': 3232.6891} entries 780 5 s
+d stub, K+scattering, 2 pass, removal (K^-j tables) {'d0': 169.5343, 'phi': 0.7667, 'pt': 4.2018, 'eta': 28.1153, 'z0': 2199.9258} entries 1857 19 s

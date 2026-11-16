@@ -1,0 +1,11 @@
+a3: 2 steps, no removal {'d0': 100.4064, 'phi': 0.4517, 'pt': 2.389, 'eta': 19.398, 'z0': 1450.7614} 8 s
+a2: 3 steps + removal + 1 step {'d0': 96.2343, 'phi': 0.4343, 'pt': 2.3079, 'eta': 19.1706, 'z0': 1427.5061} 8 s
+a5: 3 steps, no removal {'d0': 100.2014, 'phi': 0.4509, 'pt': 2.3873, 'eta': 19.3983, 'z0': 1450.34} 8 s
+b3: 2 steps rebuilt + removal downdate {'d0': 96.3623, 'phi': 0.4345, 'pt': 2.3156, 'eta': 19.1618, 'z0': 1429.9999} 8 s
+base: 2 steps + removal (rebuild) + 1 step {'d0': 96.3082, 'phi': 0.435, 'pt': 2.3163, 'eta': 19.1605, 'z0': 1429.5799} 8 s
+b4: 1 build, 1 step + removal downdate {'d0': 102.3654, 'phi': 0.46, 'pt': 2.4473, 'eta': 20.6212, 'z0': 1503.3299} 8 s
+a1: 1 step + removal + 1 step {'d0': 101.2215, 'phi': 0.455, 'pt': 2.4275, 'eta': 20.5178, 'z0': 1515.6724} 8 s
+b2: 2 steps frozen H + removal downdate {'d0': 96.9708, 'phi': 0.4417, 'pt': 2.3171, 'eta': 19.5182, 'z0': 1453.8222} 8 s
+b5: 3 steps frozen H + removal downdate {'d0': 95.147, 'phi': 0.4318, 'pt': 2.3118, 'eta': 19.2702, 'z0': 1439.0698} 8 s
+a4: 1 step, no removal {'d0': 111.1677, 'phi': 0.4959, 'pt': 2.6193, 'eta': 21.645, 'z0': 1593.7002} 8 s
+b1: 2 steps frozen H + removal (rebuild) {'d0': 96.8357, 'phi': 0.4404, 'pt': 2.32, 'eta': 19.5129, 'z0': 1455.0719} 8 s
