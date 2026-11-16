@@ -1,0 +1,33 @@
+pairs 53397 |u_A . u_B| percentiles 1,50: [0.945 1.   ]
+subdet   type   pairs | adjacent coarse/precise  |      Lmod      Wmod   med|Du|   med|Dv|
+barrel   2S      3458 |      0.617      0.383      |     10.05      9.06      9.10      0.11
+barrel   PS     29645 |      0.622      0.378      |      4.69      9.59      3.47      0.02
+barrel   all    33103 |      0.622      0.378      |      4.69      9.59      3.48      0.03
+endcap   2S      8603 |      0.492      0.508      |     10.05      9.11      5.84      7.90
+endcap   PS     11691 |      0.514      0.486      |      4.69      9.59      2.83      7.89
+endcap   all    20294 |      0.504      0.496      |      4.69      9.56      2.83      7.89
+all      2S     12061 |      0.528      0.472      |     10.05      9.10      6.68      6.02
+all      PS     41336 |      0.592      0.408      |      4.69      9.59      3.37      1.55
+all      all    53397 |      0.577      0.423      |      4.69      9.59      3.38      3.85
+class fractions (nu = |Du|/Lmod_true, nv = |Dv|/Wmod_true, threshold 0.5):
+  barrel 2S 3458 {'coarse only': 0.593, 'precise only': 0.328, 'diagonal': 0.079, 'neither (<0.5 both)': 0.0}
+  barrel PS 29645 {'coarse only': 0.577, 'precise only': 0.355, 'diagonal': 0.069, 'neither (<0.5 both)': 0.0}
+  endcap 2S 8603 {'coarse only': 0.381, 'precise only': 0.488, 'diagonal': 0.13, 'neither (<0.5 both)': 0.0}
+  endcap PS 11691 {'coarse only': 0.417, 'precise only': 0.48, 'diagonal': 0.103, 'neither (<0.5 both)': 0.0}
+per layer/disk (barrel layer 1-6, endcap disk 1-5):
+  barrel 1 pairs 17112 {np.str_('PS'): np.int64(17112)} coarse 0.652 med|Du|/Lmod 0.74 med|Dv|/Wmod 0.00 med|Dn| 3.31 cm
+  barrel 2 pairs 8153 {np.str_('PS'): np.int64(8153)} coarse 0.597 med|Du|/Lmod 0.85 med|Dv|/Wmod 0.00 med|Dn| 3.04 cm
+  barrel 3 pairs 4380 {np.str_('PS'): np.int64(4380)} coarse 0.553 med|Du|/Lmod 0.86 med|Dv|/Wmod 0.01 med|Dn| 1.58 cm
+  barrel 4 pairs 1342 {np.str_('2S'): np.int64(1342)} coarse 0.636 med|Du|/Lmod 0.91 med|Dv|/Wmod 0.00 med|Dn| 0.27 cm
+  barrel 5 pairs 1094 {np.str_('2S'): np.int64(1094)} coarse 0.640 med|Du|/Lmod 0.91 med|Dv|/Wmod 0.01 med|Dn| 0.27 cm
+  barrel 6 pairs 1022 {np.str_('2S'): np.int64(1022)} coarse 0.568 med|Du|/Lmod 0.90 med|Dv|/Wmod 0.03 med|Dn| 0.27 cm
+  endcap 1 pairs 5381 {np.str_('2S'): np.int64(2283), np.str_('PS'): np.int64(3098)} coarse 0.573 med|Du|/Lmod 0.67 med|Dv|/Wmod 0.62 med|Dn| 2.04 cm
+  endcap 2 pairs 4568 {np.str_('2S'): np.int64(1675), np.str_('PS'): np.int64(2893)} coarse 0.489 med|Du|/Lmod 0.58 med|Dv|/Wmod 0.83 med|Dn| 1.83 cm
+  endcap 3 pairs 2890 {np.str_('2S'): np.int64(1607), np.str_('PS'): np.int64(1283)} coarse 0.464 med|Du|/Lmod 0.19 med|Dv|/Wmod 0.82 med|Dn| 1.32 cm
+  endcap 4 pairs 3617 {np.str_('2S'): np.int64(1485), np.str_('PS'): np.int64(2132)} coarse 0.473 med|Du|/Lmod 0.21 med|Dv|/Wmod 0.82 med|Dn| 1.32 cm
+  endcap 5 pairs 3838 {np.str_('2S'): np.int64(1553), np.str_('PS'): np.int64(2285)} coarse 0.486 med|Du|/Lmod 0.21 med|Dv|/Wmod 0.82 med|Dn| 1.32 cm
+histogram of |Du|/Lmod (0..1.5 step .25) and |Dv|/Wmod, by subdet/type
+  barrel 2S Du/L [1135, 0, 0, 0, 227, 2096, 0, 0] Dv/W [2050, 0, 0, 0, 0, 1388, 20, 0]
+  barrel PS Du/L [5142, 3766, 1608, 5273, 6764, 5928, 1160, 4] Dv/W [17094, 0, 0, 0, 2601, 9947, 0, 3]
+  endcap 2S Du/L [4200, 1, 1, 1486, 621, 2294, 0, 0] Dv/W [976, 906, 1398, 825, 1679, 2816, 1, 2]
+  endcap PS Du/L [0, 4738, 877, 3734, 132, 2155, 55, 0] Dv/W [3312, 612, 948, 629, 3877, 2313, 0, 0]

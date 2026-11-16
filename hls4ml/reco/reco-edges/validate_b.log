@@ -1,0 +1,45 @@
+columns: pairs | empty | truth in own cell i | truth in cell j* | truth in box (of non-empty) | width median [cm] (p16,p84) | width/L median | 1sigma resid [cm]: hit i, hit j mapped, Gaussian mean, box centre (rms in brackets)
+all pairs                          barrel 2S: n=  3458 empty 0.002 in_i 0.998 in_box 0.986 | w 0.708 (0.271,3.861) w/L 0.141 | s68 i 2.331 j 2.348 gauss 0.344 box 0.344 | rms i 1.986 gauss 0.665 box 0.665
+all pairs                          barrel PS: n= 29645 empty 0.022 in_i 0.984 in_box 0.953 | w 0.104 (0.059,0.135) w/L 0.707 | s68 i 0.050 j 0.051 gauss 0.033 box 0.033 | rms i 0.043 gauss 0.032 box 0.032
+all pairs                          endcap 2S: n=  8603 empty 0.000 in_i 1.000 in_box 0.995 | w 2.408 (0.969,4.581) w/L 0.479 | s68 i 1.944 j 1.908 gauss 0.836 box 0.836 | rms i 1.645 gauss 0.917 box 0.918
+all pairs                          endcap PS: n=  9012 empty 0.008 in_i 0.983 in_box 0.970 | w 0.105 (0.059,0.135) w/L 0.718 | s68 i 0.050 j 0.051 gauss 0.033 box 0.033 | rms i 0.043 gauss 0.031 box 0.031
+coarse-class (|Du|/L > |Dv|/W)     barrel 2S: n=  2134 empty 0.002 in_i 0.999 in_box 0.982 | w 0.561 (0.165,0.731) w/L 0.112 | s68 i 2.411 j 2.422 gauss 0.172 box 0.172 | rms i 2.250 gauss 0.240 box 0.240
+coarse-class (|Du|/L > |Dv|/W)     barrel PS: n= 18450 empty 0.025 in_i 0.986 in_box 0.950 | w 0.104 (0.060,0.134) w/L 0.706 | s68 i 0.050 j 0.050 gauss 0.033 box 0.033 | rms i 0.044 gauss 0.033 box 0.033
+coarse-class (|Du|/L > |Dv|/W)     endcap 2S: n=  4233 empty 0.000 in_i 1.000 in_box 0.992 | w 1.385 (0.570,2.089) w/L 0.276 | s68 i 2.116 j 2.113 gauss 0.444 box 0.445 | rms i 1.844 gauss 0.449 box 0.449
+coarse-class (|Du|/L > |Dv|/W)     endcap PS: n=  5046 empty 0.009 in_i 0.984 in_box 0.970 | w 0.106 (0.059,0.134) w/L 0.722 | s68 i 0.050 j 0.050 gauss 0.033 box 0.033 | rms i 0.043 gauss 0.030 box 0.030
+precise-class                      barrel 2S: n=  1324 empty 0.002 in_i 0.997 in_box 0.993 | w 3.488 (2.022,4.583) w/L 0.694 | s68 i 1.748 j 1.724 gauss 1.096 box 1.096 | rms i 1.465 gauss 1.031 box 1.031
+precise-class                      barrel PS: n= 11195 empty 0.017 in_i 0.980 in_box 0.959 | w 0.104 (0.058,0.135) w/L 0.710 | s68 i 0.050 j 0.052 gauss 0.033 box 0.033 | rms i 0.043 gauss 0.032 box 0.032
+precise-class                      endcap 2S: n=  4370 empty 0.001 in_i 0.999 in_box 0.998 | w 4.481 (4.171,4.656) w/L 0.892 | s68 i 1.672 j 1.553 gauss 1.413 box 1.415 | rms i 1.426 gauss 1.209 box 1.210
+precise-class                      endcap PS: n=  3966 empty 0.007 in_i 0.981 in_box 0.970 | w 0.105 (0.058,0.136) w/L 0.712 | s68 i 0.051 j 0.052 gauss 0.033 box 0.033 | rms i 0.043 gauss 0.031 box 0.031
+
+rms of (centre - truth) in bins of box width w [cm]; predicted sigma_box = rms of w/sqrt12 in the bin; Gaussian sigma = 1/sqrt(1/si^2+1/sj'^2)
+2S barrel
+   w in [0.00,0.10) n=  198  rms resid 0.018 | pred box 0.018 | pred Gaussian 1.026 | truth in box 0.919
+   w in [0.10,0.25) n=  315  rms resid 0.052 | pred box 0.051 | pred Gaussian 1.026 | truth in box 0.978
+   w in [0.25,0.50) n=  410  rms resid 0.104 | pred box 0.106 | pred Gaussian 1.026 | truth in box 0.988
+   w in [0.50,1.00) n= 1179  rms resid 0.200 | pred box 0.193 | pred Gaussian 1.026 | truth in box 0.990
+   w in [1.00,2.00) n=  160  rms resid 0.525 | pred box 0.454 | pred Gaussian 1.026 | truth in box 0.981
+   w in [2.00,3.00) n=  319  rms resid 0.748 | pred box 0.729 | pred Gaussian 1.026 | truth in box 0.994
+   w in [3.00,4.00) n=  377  rms resid 1.017 | pred box 1.020 | pred Gaussian 1.026 | truth in box 0.995
+   w in [4.00,6.00) n=  494  rms resid 1.320 | pred box 1.308 | pred Gaussian 1.026 | truth in box 0.998
+2S endcap
+   w in [0.00,0.10) n=   63  rms resid 0.021 | pred box 0.022 | pred Gaussian 0.228 | truth in box 0.952
+   w in [0.10,0.25) n=  532  rms resid 0.043 | pred box 0.043 | pred Gaussian 0.213 | truth in box 0.979
+   w in [0.25,0.50) n=  146  rms resid 0.117 | pred box 0.119 | pred Gaussian 1.027 | truth in box 0.973
+   w in [0.50,1.00) n=  755  rms resid 0.247 | pred box 0.232 | pred Gaussian 1.027 | truth in box 0.991
+   w in [1.00,2.00) n= 2328  rms resid 0.426 | pred box 0.429 | pred Gaussian 1.026 | truth in box 0.997
+   w in [2.00,3.00) n=  829  rms resid 0.709 | pred box 0.694 | pred Gaussian 1.026 | truth in box 0.995
+   w in [3.00,4.00) n=   40  rms resid 1.151 | pred box 1.124 | pred Gaussian 1.027 | truth in box 0.975
+   w in [4.00,6.00) n= 3906  rms resid 1.271 | pred box 1.295 | pred Gaussian 1.029 | truth in box 0.999
+PS barrel
+   w in [0.00,0.03) n= 1244  rms resid 0.034 | pred box 0.006 | pred Gaussian 0.030 | truth in box 0.775
+   w in [0.03,0.06) n= 3576  rms resid 0.019 | pred box 0.014 | pred Gaussian 0.030 | truth in box 0.929
+   w in [0.06,0.09) n= 6009  rms resid 0.024 | pred box 0.022 | pred Gaussian 0.030 | truth in box 0.956
+   w in [0.09,0.12) n= 8510  rms resid 0.032 | pred box 0.031 | pred Gaussian 0.030 | truth in box 0.963
+   w in [0.12,0.15) n= 9650  rms resid 0.040 | pred box 0.039 | pred Gaussian 0.030 | truth in box 0.975
+PS endcap
+   w in [0.00,0.03) n=  390  rms resid 0.014 | pred box 0.006 | pred Gaussian 0.030 | truth in box 0.836
+   w in [0.03,0.06) n= 1117  rms resid 0.015 | pred box 0.014 | pred Gaussian 0.030 | truth in box 0.951
+   w in [0.06,0.09) n= 1762  rms resid 0.024 | pred box 0.022 | pred Gaussian 0.030 | truth in box 0.972
+   w in [0.09,0.12) n= 2660  rms resid 0.031 | pred box 0.031 | pred Gaussian 0.030 | truth in box 0.980
+   w in [0.12,0.15) n= 3010  rms resid 0.039 | pred box 0.039 | pred Gaussian 0.030 | truth in box 0.985

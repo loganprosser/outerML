@@ -1,0 +1,9 @@
+kept hits 323901
+barrel 2S: kept hits  83411; cell reaches a neighbour strip (any) 0.514; negative info applied (cell shrinks) 0.488; mean cell shrink when applied 0.139
+    strip rows: neighbour fired 2862: truth inside strip 0.967 | not fired 42265: truth inside strip 0.0686; median strip width not-fired 0.533 cm, cell L 5.03
+endcap 2S: kept hits  43804; cell reaches a neighbour strip (any) 0.583; negative info applied (cell shrinks) 0.484; mean cell shrink when applied 0.403
+    strip rows: neighbour fired 7784: truth inside strip 0.923 | not fired 22446: truth inside strip 0.3055; median strip width not-fired 1.596 cm, cell L 5.03
+barrel PS: kept hits 144562; cell reaches a neighbour strip (any) 0.278; negative info applied (cell shrinks) 0.140; mean cell shrink when applied 0.862
+    strip rows: neighbour fired 23806: truth inside strip 0.946 | not fired 21732: truth inside strip 0.8233; median strip width not-fired 0.147 cm, cell L 0.15
+endcap PS: kept hits  52124; cell reaches a neighbour strip (any) 0.389; negative info applied (cell shrinks) 0.240; mean cell shrink when applied 0.942
+    strip rows: neighbour fired 10194: truth inside strip 0.974 | not fired 13514: truth inside strip 0.9217; median strip width not-fired 0.147 cm, cell L 0.15

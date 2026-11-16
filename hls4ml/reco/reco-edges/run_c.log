@@ -1,0 +1,49 @@
+tracks failing the tangent fit: 0
+all 12126
+  1 kept                                 {'d0 [um]': 146.686, 'z0 [mm]': 1.647, 'phi [mrad]': 0.669, 'pT [% of true pT]': 3.73, 'eta [1e-4]': 21.827}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 139.016, 'z0 [mm]': 1.483, 'phi [mrad]': 0.643, 'pT [% of true pT]': 3.538, 'eta [1e-4]': 20.014}
+  3a coarse pairs: box                   {'d0 [um]': 138.667, 'z0 [mm]': 1.468, 'phi [mrad]': 0.64, 'pT [% of true pT]': 3.543, 'eta [1e-4]': 19.689}
+  3b all pairs: box                      {'d0 [um]': 140.025, 'z0 [mm]': 1.474, 'phi [mrad]': 0.643, 'pT [% of true pT]': 3.565, 'eta [1e-4]': 19.682}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 139.743, 'z0 [mm]': 1.529, 'phi [mrad]': 0.649, 'pT [% of true pT]': 3.565, 'eta [1e-4]': 20.227}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 138.81, 'z0 [mm]': 1.472, 'phi [mrad]': 0.642, 'pT [% of true pT]': 3.537, 'eta [1e-4]': 19.789}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 139.149, 'z0 [mm]': 1.482, 'phi [mrad]': 0.642, 'pT [% of true pT]': 3.553, 'eta [1e-4]': 19.931}
+barrel |eta|<0.9 4532
+  1 kept                                 {'d0 [um]': 63.284, 'z0 [mm]': 0.962, 'phi [mrad]': 0.235, 'pT [% of true pT]': 2.085, 'eta [1e-4]': 21.991}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 61.8, 'z0 [mm]': 0.928, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.086, 'eta [1e-4]': 21.18}
+  3a coarse pairs: box                   {'d0 [um]': 61.746, 'z0 [mm]': 0.915, 'phi [mrad]': 0.232, 'pT [% of true pT]': 2.09, 'eta [1e-4]': 20.818}
+  3b all pairs: box                      {'d0 [um]': 61.918, 'z0 [mm]': 0.902, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.086, 'eta [1e-4]': 20.695}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 61.771, 'z0 [mm]': 0.928, 'phi [mrad]': 0.232, 'pT [% of true pT]': 2.083, 'eta [1e-4]': 21.1}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 61.792, 'z0 [mm]': 0.919, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.085, 'eta [1e-4]': 20.738}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 61.748, 'z0 [mm]': 0.927, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.092, 'eta [1e-4]': 21.201}
+tracks with a coarse-direction overlap 4692
+  1 kept                                 {'d0 [um]': 146.407, 'z0 [mm]': 1.678, 'phi [mrad]': 0.664, 'pT [% of true pT]': 3.663, 'eta [1e-4]': 20.49}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 138.452, 'z0 [mm]': 1.393, 'phi [mrad]': 0.632, 'pT [% of true pT]': 3.362, 'eta [1e-4]': 17.409}
+  3a coarse pairs: box                   {'d0 [um]': 137.302, 'z0 [mm]': 1.368, 'phi [mrad]': 0.627, 'pT [% of true pT]': 3.395, 'eta [1e-4]': 16.613}
+  3b all pairs: box                      {'d0 [um]': 139.131, 'z0 [mm]': 1.379, 'phi [mrad]': 0.638, 'pT [% of true pT]': 3.418, 'eta [1e-4]': 16.704}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 139.217, 'z0 [mm]': 1.499, 'phi [mrad]': 0.65, 'pT [% of true pT]': 3.425, 'eta [1e-4]': 17.78}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 136.984, 'z0 [mm]': 1.376, 'phi [mrad]': 0.629, 'pT [% of true pT]': 3.364, 'eta [1e-4]': 16.89}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 138.166, 'z0 [mm]': 1.389, 'phi [mrad]': 0.633, 'pT [% of true pT]': 3.413, 'eta [1e-4]': 17.142}
+same, barrel 1140
+  1 kept                                 {'d0 [um]': 66.129, 'z0 [mm]': 0.994, 'phi [mrad]': 0.248, 'pT [% of true pT]': 2.114, 'eta [1e-4]': 21.448}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 63.442, 'z0 [mm]': 0.888, 'phi [mrad]': 0.248, 'pT [% of true pT]': 2.085, 'eta [1e-4]': 19.465}
+  3a coarse pairs: box                   {'d0 [um]': 65.05, 'z0 [mm]': 0.823, 'phi [mrad]': 0.249, 'pT [% of true pT]': 2.097, 'eta [1e-4]': 18.101}
+  3b all pairs: box                      {'d0 [um]': 64.956, 'z0 [mm]': 0.816, 'phi [mrad]': 0.249, 'pT [% of true pT]': 2.085, 'eta [1e-4]': 18.163}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 63.702, 'z0 [mm]': 0.885, 'phi [mrad]': 0.246, 'pT [% of true pT]': 2.073, 'eta [1e-4]': 18.984}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 63.852, 'z0 [mm]': 0.831, 'phi [mrad]': 0.248, 'pT [% of true pT]': 2.08, 'eta [1e-4]': 18.233}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 64.955, 'z0 [mm]': 0.877, 'phi [mrad]': 0.249, 'pT [% of true pT]': 2.123, 'eta [1e-4]': 19.659}
+same, with a 2S module in the pair 1204
+  1 kept                                 {'d0 [um]': 122.578, 'z0 [mm]': 1.461, 'phi [mrad]': 0.534, 'pT [% of true pT]': 3.188, 'eta [1e-4]': 18.429}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 110.892, 'z0 [mm]': 1.215, 'phi [mrad]': 0.492, 'pT [% of true pT]': 2.908, 'eta [1e-4]': 14.802}
+  3a coarse pairs: box                   {'d0 [um]': 114.317, 'z0 [mm]': 1.142, 'phi [mrad]': 0.485, 'pT [% of true pT]': 2.958, 'eta [1e-4]': 13.29}
+  3b all pairs: box                      {'d0 [um]': 115.904, 'z0 [mm]': 1.147, 'phi [mrad]': 0.484, 'pT [% of true pT]': 2.978, 'eta [1e-4]': 13.18}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 116.348, 'z0 [mm]': 1.213, 'phi [mrad]': 0.485, 'pT [% of true pT]': 2.995, 'eta [1e-4]': 13.822}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 115.345, 'z0 [mm]': 1.152, 'phi [mrad]': 0.489, 'pT [% of true pT]': 2.96, 'eta [1e-4]': 13.271}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 112.075, 'z0 [mm]': 1.206, 'phi [mrad]': 0.488, 'pT [% of true pT]': 2.931, 'eta [1e-4]': 14.752}
+tracks with a coarse-direction overlap, endcap |eta|>=0.9 3552
+  1 kept                                 {'d0 [um]': 175.497, 'z0 [mm]': 2.002, 'phi [mrad]': 0.852, 'pT [% of true pT]': 4.069, 'eta [1e-4]': 19.984}
+  2 + overlap hits (Gaussian)            {'d0 [um]': 163.332, 'z0 [mm]': 1.659, 'phi [mrad]': 0.799, 'pT [% of true pT]': 3.631, 'eta [1e-4]': 16.497}
+  3a coarse pairs: box                   {'d0 [um]': 162.05, 'z0 [mm]': 1.632, 'phi [mrad]': 0.808, 'pT [% of true pT]': 3.697, 'eta [1e-4]': 16.09}
+  3b all pairs: box                      {'d0 [um]': 165.676, 'z0 [mm]': 1.643, 'phi [mrad]': 0.818, 'pT [% of true pT]': 3.765, 'eta [1e-4]': 16.23}
+  3b+ all pairs: box, +0.5 mm margin     {'d0 [um]': 168.625, 'z0 [mm]': 1.805, 'phi [mrad]': 0.824, 'pT [% of true pT]': 3.714, 'eta [1e-4]': 17.222}
+  3a-2S coarse pairs on 2S modules: box  {'d0 [um]': 163.155, 'z0 [mm]': 1.658, 'phi [mrad]': 0.799, 'pT [% of true pT]': 3.637, 'eta [1e-4]': 16.328}
+  3a-PS coarse pairs on PS modules: box  {'d0 [um]': 163.002, 'z0 [mm]': 1.64, 'phi [mrad]': 0.81, 'pT [% of true pT]': 3.693, 'eta [1e-4]': 16.239}
