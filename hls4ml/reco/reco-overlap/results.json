@@ -1,0 +1,215 @@
+{
+ "counts": {
+  "all selected muons": {
+   "tracks": 93359,
+   "kept_simhits": 323901,
+   "extra_simhits": 126234,
+   "a overlap (same layer, other module) | all | extra simhits": 53397,
+   "a overlap (same layer, other module) | all | tracks": 36662,
+   "a overlap (same layer, other module) | all | tracks frac": 0.3926991505907304,
+   "b other layer/disk | all | extra simhits": 72825,
+   "b other layer/disk | all | tracks": 34288,
+   "b other layer/disk | all | tracks frac": 0.36727042920339764,
+   "c same module | all | extra simhits": 12,
+   "c same module | all | tracks": 7,
+   "c same module | all | tracks frac": 7.497938067031566e-05,
+   "any extra | all | tracks": 51102,
+   "any extra | all | tracks frac": 0.5473709015734959,
+   "a overlap (same layer, other module) | barrel | extra simhits": 33103,
+   "a overlap (same layer, other module) | barrel | tracks": 25174,
+   "a overlap (same layer, other module) | barrel | tracks frac": 0.26964727557064666,
+   "b other layer/disk | barrel | extra simhits": 3225,
+   "b other layer/disk | barrel | tracks": 2358,
+   "b other layer/disk | barrel | tracks frac": 0.02525733994580062,
+   "c same module | barrel | extra simhits": 5,
+   "c same module | barrel | tracks": 5,
+   "c same module | barrel | tracks frac": 5.35567004787969e-05,
+   "any extra | barrel | tracks": 26647,
+   "any extra | barrel | tracks frac": 0.2854250795317002,
+   "a overlap (same layer, other module) | endcap | extra simhits": 20294,
+   "a overlap (same layer, other module) | endcap | tracks": 16390,
+   "a overlap (same layer, other module) | endcap | tracks frac": 0.17555886416949626,
+   "b other layer/disk | endcap | extra simhits": 69600,
+   "b other layer/disk | endcap | tracks": 31931,
+   "b other layer/disk | endcap | tracks frac": 0.3420238005976928,
+   "c same module | endcap | extra simhits": 7,
+   "c same module | endcap | tracks": 2,
+   "c same module | endcap | tracks frac": 2.142268019151876e-05,
+   "any extra | endcap | tracks": 35308,
+   "any extra | endcap | tracks frac": 0.3781959961010722,
+   "extras with a reco hit, by cat": [
+    53397,
+    72825,
+    12
+   ]
+  },
+  "test tracks": {
+   "tracks": 12126,
+   "kept_simhits": 63096,
+   "extra_simhits": 23786,
+   "a overlap (same layer, other module) | all | extra simhits": 9994,
+   "a overlap (same layer, other module) | all | tracks": 6828,
+   "a overlap (same layer, other module) | all | tracks frac": 0.5630875804057397,
+   "b other layer/disk | all | extra simhits": 13792,
+   "b other layer/disk | all | tracks": 6222,
+   "b other layer/disk | all | tracks frac": 0.5131123206333498,
+   "c same module | all | extra simhits": 0,
+   "c same module | all | tracks": 0,
+   "c same module | all | tracks frac": 0.0,
+   "any extra | all | tracks": 9353,
+   "any extra | all | tracks frac": 0.7713178294573644,
+   "a overlap (same layer, other module) | barrel | extra simhits": 6580,
+   "a overlap (same layer, other module) | barrel | tracks": 5022,
+   "a overlap (same layer, other module) | barrel | tracks frac": 0.4141514101929738,
+   "b other layer/disk | barrel | extra simhits": 653,
+   "b other layer/disk | barrel | tracks": 467,
+   "b other layer/disk | barrel | tracks frac": 0.03851228764637968,
+   "c same module | barrel | extra simhits": 0,
+   "c same module | barrel | tracks": 0,
+   "c same module | barrel | tracks frac": 0.0,
+   "any extra | barrel | tracks": 5320,
+   "any extra | barrel | tracks frac": 0.43872670295233385,
+   "a overlap (same layer, other module) | endcap | extra simhits": 3414,
+   "a overlap (same layer, other module) | endcap | tracks": 2755,
+   "a overlap (same layer, other module) | endcap | tracks frac": 0.22719775688603003,
+   "b other layer/disk | endcap | extra simhits": 13139,
+   "b other layer/disk | endcap | tracks": 5756,
+   "b other layer/disk | endcap | tracks frac": 0.4746825004123371,
+   "c same module | endcap | extra simhits": 0,
+   "c same module | endcap | tracks": 0,
+   "c same module | endcap | tracks frac": 0.0,
+   "any extra | endcap | tracks": 6171,
+   "any extra | endcap | tracks frac": 0.5089064819396338,
+   "extras with a reco hit, by cat": [
+    9994,
+    13792,
+    0
+   ]
+  }
+ },
+ "failed_any_variant": 0,
+ "fits": {
+  "baseline": {
+   "all": {
+    "d0 [um]": 146.68640261081123,
+    "z0 [mm]": 1.6467718610734288,
+    "phi [mrad]": 0.6690403172633834,
+    "pT [% of true pT]": 3.7298549714364935,
+    "eta [1e-4]": 21.827432910041203
+   },
+   "barrel |eta|<0.9": {
+    "d0 [um]": 63.283896012434745,
+    "z0 [mm]": 0.961977260466349,
+    "phi [mrad]": 0.23476349216348028,
+    "pT [% of true pT]": 2.0851743348942886,
+    "eta [1e-4]": 21.99052142266489
+   },
+   "tracks with >=1 overlap hit (a)": {
+    "d0 [um]": 150.43218678656092,
+    "z0 [mm]": 1.666853817932019,
+    "phi [mrad]": 0.693194128123029,
+    "pT [% of true pT]": 3.777266608304158,
+    "eta [1e-4]": 21.185493521377424
+   },
+   "tracks with >=1 overlap hit (a), barrel": {
+    "d0 [um]": 64.39019961878512,
+    "z0 [mm]": 0.9849429922223394,
+    "phi [mrad]": 0.24417518925456658,
+    "pT [% of true pT]": 2.1580304137284267,
+    "eta [1e-4]": 22.250726235688795
+   },
+   "tracks with >=1 (a) or (b) hit": {
+    "d0 [um]": 173.00097860124333,
+    "z0 [mm]": 1.9221664925373294,
+    "phi [mrad]": 0.8389380308846575,
+    "pT [% of true pT]": 4.061203128619706,
+    "eta [1e-4]": 21.726248662184506
+   }
+  },
+  "plus overlaps (a)": {
+   "all": {
+    "d0 [um]": 139.01575547384937,
+    "z0 [mm]": 1.4830121465160118,
+    "phi [mrad]": 0.6425617369200991,
+    "pT [% of true pT]": 3.5375341911526834,
+    "eta [1e-4]": 20.01394231795707
+   },
+   "barrel |eta|<0.9": {
+    "d0 [um]": 61.79980739542134,
+    "z0 [mm]": 0.9284386255322935,
+    "phi [mrad]": 0.23291902628591044,
+    "pT [% of true pT]": 2.0860095472313174,
+    "eta [1e-4]": 21.180340729943666
+   },
+   "tracks with >=1 overlap hit (a)": {
+    "d0 [um]": 138.65865963830623,
+    "z0 [mm]": 1.36669609132234,
+    "phi [mrad]": 0.6528242048881929,
+    "pT [% of true pT]": 3.4307343649712982,
+    "eta [1e-4]": 17.974643402208596
+   },
+   "tracks with >=1 overlap hit (a), barrel": {
+    "d0 [um]": 61.836343003808,
+    "z0 [mm]": 0.9054675520330909,
+    "phi [mrad]": 0.24456835457815523,
+    "pT [% of true pT]": 2.121820704187421,
+    "eta [1e-4]": 20.674217334334358
+   },
+   "tracks with >=1 (a) or (b) hit": {
+    "d0 [um]": 162.6286333837743,
+    "z0 [mm]": 1.6846634451478188,
+    "phi [mrad]": 0.7983781114073676,
+    "pT [% of true pT]": 3.795508974116237,
+    "eta [1e-4]": 19.378406322254115
+   }
+  },
+  "plus all extras (a)+(b)": {
+   "all": {
+    "d0 [um]": 131.16099912950557,
+    "z0 [mm]": 1.3424349396090691,
+    "phi [mrad]": 0.6084260500645956,
+    "pT [% of true pT]": 3.317737893188681,
+    "eta [1e-4]": 17.96985349866153
+   },
+   "barrel |eta|<0.9": {
+    "d0 [um]": 61.34248782296345,
+    "z0 [mm]": 0.907860204748717,
+    "phi [mrad]": 0.2334168498259344,
+    "pT [% of true pT]": 2.0858077689241017,
+    "eta [1e-4]": 20.930967811103905
+   },
+   "tracks with >=1 overlap hit (a)": {
+    "d0 [um]": 131.37746641198237,
+    "z0 [mm]": 1.272486991926196,
+    "phi [mrad]": 0.6200246571728313,
+    "pT [% of true pT]": 3.228474251115012,
+    "eta [1e-4]": 16.45212947874431
+   },
+   "tracks with >=1 overlap hit (a), barrel": {
+    "d0 [um]": 61.18698839030185,
+    "z0 [mm]": 0.8810866615843895,
+    "phi [mrad]": 0.24451476518888915,
+    "pT [% of true pT]": 2.1121369398427734,
+    "eta [1e-4]": 20.349330662428457
+   },
+   "tracks with >=1 (a) or (b) hit": {
+    "d0 [um]": 150.75510629157907,
+    "z0 [mm]": 1.4839640983276656,
+    "phi [mrad]": 0.7372725063155299,
+    "pT [% of true pT]": 3.391220316220707,
+    "eta [1e-4]": 16.895708870080956
+   }
+  }
+ },
+ "n_tracks": {
+  "all": 12126,
+  "barrel |eta|<0.9": 4532,
+  "tracks with >=1 overlap hit (a)": 6828,
+  "tracks with >=1 overlap hit (a), barrel": 2065,
+  "tracks with >=1 (a) or (b) hit": 9353
+ },
+ "mean_added_hits_on_tracks_with_any": {
+  "plus overlaps (a)": 1.4636789689513767,
+  "plus all extras (a)+(b)": 2.5431412381054206
+ }
+}

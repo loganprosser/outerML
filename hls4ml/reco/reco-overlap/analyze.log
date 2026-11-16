@@ -1,0 +1,109 @@
+all selected muons {
+ "tracks": 93359,
+ "kept_simhits": 323901,
+ "extra_simhits": 126234,
+ "a overlap (same layer, other module) | all | extra simhits": 53397,
+ "a overlap (same layer, other module) | all | tracks": 36662,
+ "a overlap (same layer, other module) | all | tracks frac": 0.3926991505907304,
+ "b other layer/disk | all | extra simhits": 72825,
+ "b other layer/disk | all | tracks": 34288,
+ "b other layer/disk | all | tracks frac": 0.36727042920339764,
+ "c same module | all | extra simhits": 12,
+ "c same module | all | tracks": 7,
+ "c same module | all | tracks frac": 7.497938067031566e-05,
+ "any extra | all | tracks": 51102,
+ "any extra | all | tracks frac": 0.5473709015734959,
+ "a overlap (same layer, other module) | barrel | extra simhits": 33103,
+ "a overlap (same layer, other module) | barrel | tracks": 25174,
+ "a overlap (same layer, other module) | barrel | tracks frac": 0.26964727557064666,
+ "b other layer/disk | barrel | extra simhits": 3225,
+ "b other layer/disk | barrel | tracks": 2358,
+ "b other layer/disk | barrel | tracks frac": 0.02525733994580062,
+ "c same module | barrel | extra simhits": 5,
+ "c same module | barrel | tracks": 5,
+ "c same module | barrel | tracks frac": 5.35567004787969e-05,
+ "any extra | barrel | tracks": 26647,
+ "any extra | barrel | tracks frac": 0.2854250795317002,
+ "a overlap (same layer, other module) | endcap | extra simhits": 20294,
+ "a overlap (same layer, other module) | endcap | tracks": 16390,
+ "a overlap (same layer, other module) | endcap | tracks frac": 0.17555886416949626,
+ "b other layer/disk | endcap | extra simhits": 69600,
+ "b other layer/disk | endcap | tracks": 31931,
+ "b other layer/disk | endcap | tracks frac": 0.3420238005976928,
+ "c same module | endcap | extra simhits": 7,
+ "c same module | endcap | tracks": 2,
+ "c same module | endcap | tracks frac": 2.142268019151876e-05,
+ "any extra | endcap | tracks": 35308,
+ "any extra | endcap | tracks frac": 0.3781959961010722,
+ "extras with a reco hit, by cat": [
+  53397,
+  72825,
+  12
+ ]
+}
+test tracks {
+ "tracks": 12126,
+ "kept_simhits": 63096,
+ "extra_simhits": 23786,
+ "a overlap (same layer, other module) | all | extra simhits": 9994,
+ "a overlap (same layer, other module) | all | tracks": 6828,
+ "a overlap (same layer, other module) | all | tracks frac": 0.5630875804057397,
+ "b other layer/disk | all | extra simhits": 13792,
+ "b other layer/disk | all | tracks": 6222,
+ "b other layer/disk | all | tracks frac": 0.5131123206333498,
+ "c same module | all | extra simhits": 0,
+ "c same module | all | tracks": 0,
+ "c same module | all | tracks frac": 0.0,
+ "any extra | all | tracks": 9353,
+ "any extra | all | tracks frac": 0.7713178294573644,
+ "a overlap (same layer, other module) | barrel | extra simhits": 6580,
+ "a overlap (same layer, other module) | barrel | tracks": 5022,
+ "a overlap (same layer, other module) | barrel | tracks frac": 0.4141514101929738,
+ "b other layer/disk | barrel | extra simhits": 653,
+ "b other layer/disk | barrel | tracks": 467,
+ "b other layer/disk | barrel | tracks frac": 0.03851228764637968,
+ "c same module | barrel | extra simhits": 0,
+ "c same module | barrel | tracks": 0,
+ "c same module | barrel | tracks frac": 0.0,
+ "any extra | barrel | tracks": 5320,
+ "any extra | barrel | tracks frac": 0.43872670295233385,
+ "a overlap (same layer, other module) | endcap | extra simhits": 3414,
+ "a overlap (same layer, other module) | endcap | tracks": 2755,
+ "a overlap (same layer, other module) | endcap | tracks frac": 0.22719775688603003,
+ "b other layer/disk | endcap | extra simhits": 13139,
+ "b other layer/disk | endcap | tracks": 5756,
+ "b other layer/disk | endcap | tracks frac": 0.4746825004123371,
+ "c same module | endcap | extra simhits": 0,
+ "c same module | endcap | tracks": 0,
+ "c same module | endcap | tracks frac": 0.0,
+ "any extra | endcap | tracks": 6171,
+ "any extra | endcap | tracks frac": 0.5089064819396338,
+ "extras with a reco hit, by cat": [
+  9994,
+  13792,
+  0
+ ]
+}
+baseline done, failed 0
+plus overlaps (a) done, failed 0
+plus all extras (a)+(b) done, failed 0
+all 12126
+  baseline                   {'d0 [um]': 146.686, 'z0 [mm]': 1.647, 'phi [mrad]': 0.669, 'pT [% of true pT]': 3.73, 'eta [1e-4]': 21.827}
+  plus overlaps (a)          {'d0 [um]': 139.016, 'z0 [mm]': 1.483, 'phi [mrad]': 0.643, 'pT [% of true pT]': 3.538, 'eta [1e-4]': 20.014}
+  plus all extras (a)+(b)    {'d0 [um]': 131.161, 'z0 [mm]': 1.342, 'phi [mrad]': 0.608, 'pT [% of true pT]': 3.318, 'eta [1e-4]': 17.97}
+barrel |eta|<0.9 4532
+  baseline                   {'d0 [um]': 63.284, 'z0 [mm]': 0.962, 'phi [mrad]': 0.235, 'pT [% of true pT]': 2.085, 'eta [1e-4]': 21.991}
+  plus overlaps (a)          {'d0 [um]': 61.8, 'z0 [mm]': 0.928, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.086, 'eta [1e-4]': 21.18}
+  plus all extras (a)+(b)    {'d0 [um]': 61.342, 'z0 [mm]': 0.908, 'phi [mrad]': 0.233, 'pT [% of true pT]': 2.086, 'eta [1e-4]': 20.931}
+tracks with >=1 overlap hit (a) 6828
+  baseline                   {'d0 [um]': 150.432, 'z0 [mm]': 1.667, 'phi [mrad]': 0.693, 'pT [% of true pT]': 3.777, 'eta [1e-4]': 21.185}
+  plus overlaps (a)          {'d0 [um]': 138.659, 'z0 [mm]': 1.367, 'phi [mrad]': 0.653, 'pT [% of true pT]': 3.431, 'eta [1e-4]': 17.975}
+  plus all extras (a)+(b)    {'d0 [um]': 131.377, 'z0 [mm]': 1.272, 'phi [mrad]': 0.62, 'pT [% of true pT]': 3.228, 'eta [1e-4]': 16.452}
+tracks with >=1 overlap hit (a), barrel 2065
+  baseline                   {'d0 [um]': 64.39, 'z0 [mm]': 0.985, 'phi [mrad]': 0.244, 'pT [% of true pT]': 2.158, 'eta [1e-4]': 22.251}
+  plus overlaps (a)          {'d0 [um]': 61.836, 'z0 [mm]': 0.905, 'phi [mrad]': 0.245, 'pT [% of true pT]': 2.122, 'eta [1e-4]': 20.674}
+  plus all extras (a)+(b)    {'d0 [um]': 61.187, 'z0 [mm]': 0.881, 'phi [mrad]': 0.245, 'pT [% of true pT]': 2.112, 'eta [1e-4]': 20.349}
+tracks with >=1 (a) or (b) hit 9353
+  baseline                   {'d0 [um]': 173.001, 'z0 [mm]': 1.922, 'phi [mrad]': 0.839, 'pT [% of true pT]': 4.061, 'eta [1e-4]': 21.726}
+  plus overlaps (a)          {'d0 [um]': 162.629, 'z0 [mm]': 1.685, 'phi [mrad]': 0.798, 'pT [% of true pT]': 3.796, 'eta [1e-4]': 19.378}
+  plus all extras (a)+(b)    {'d0 [um]': 150.755, 'z0 [mm]': 1.484, 'phi [mrad]': 0.737, 'pT [% of true pT]': 3.391, 'eta [1e-4]': 16.896}
