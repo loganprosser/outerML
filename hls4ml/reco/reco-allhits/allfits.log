@@ -1,0 +1,6 @@
+test_prompt mirror rows 0 delta rows 0 truth max diff to reco_hits 2.9801106582461045e-08
+test_prompt fits done in 56 s
+test_prompt {'kept': 0, '+a': 0, '+b': 0, '+b 1/layer': 0, '+a+b': 0} failed W
+test_disp mirror rows 0 delta rows 12126 truth max diff to reco_hits 2.9801106582461045e-08
+test_disp fits done in 54 s
+test_disp {'kept': 0, '+a': 0, '+b': 0, '+b 1/layer': 0, '+a+b': 0} failed W

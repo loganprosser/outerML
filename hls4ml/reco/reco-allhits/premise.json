@@ -1,0 +1,417 @@
+{
+ "test tracks": 12126,
+ "(b) hits with reco in test": 13792,
+ "tracks with a (b) hit": 6222,
+ "(b) hits whose (subdet,layer,side) is already a kept hit": 513,
+ "(b) hits whose (subdet,layer,side) repeats among (b) of the same track": 2706,
+ "test tracks whose kept hits repeat a (subdet,layer,side)": 1,
+ "hits per test track": {
+  "all": {
+   "tracks": 12126,
+   "kept": {
+    "mean": 5.203364670954973,
+    "max": 6,
+    "hist": {
+     "3": 1292,
+     "4": 1303,
+     "5": 3178,
+     "6": 6353
+    }
+   },
+   "kept+(b)": {
+    "mean": 6.340755401616361,
+    "max": 13,
+    "hist": {
+     "3": 220,
+     "4": 142,
+     "5": 714,
+     "6": 7085,
+     "7": 2541,
+     "8": 1084,
+     "9": 291,
+     "10": 41,
+     "11": 5,
+     "12": 2,
+     "13": 1
+    }
+   },
+   "kept+(b) one per layer/disk": {
+    "mean": 6.077766782121063,
+    "max": 9,
+    "hist": {
+     "3": 241,
+     "4": 136,
+     "5": 859,
+     "6": 8254,
+     "7": 2502,
+     "8": 107,
+     "9": 27
+    }
+   },
+   "kept+(a)+(b)": {
+    "mean": 7.16493485073396,
+    "max": 16,
+    "hist": {
+     "3": 104,
+     "4": 158,
+     "5": 337,
+     "6": 3550,
+     "7": 3736,
+     "8": 2387,
+     "9": 1165,
+     "10": 464,
+     "11": 155,
+     "12": 47,
+     "13": 14,
+     "14": 7,
+     "15": 1,
+     "16": 1
+    }
+   }
+  },
+  "barrel |eta|<0.9": {
+   "tracks": 4532,
+   "kept": {
+    "mean": 5.9973521624007065,
+    "max": 6,
+    "hist": {
+     "5": 12,
+     "6": 4520
+    }
+   },
+   "kept+(b)": {
+    "mean": 6.13945278022948,
+    "max": 10,
+    "hist": {
+     "5": 11,
+     "6": 4061,
+     "7": 312,
+     "8": 116,
+     "9": 29,
+     "10": 3
+    }
+   },
+   "kept+(b) one per layer/disk": {
+    "mean": 6.133936451897617,
+    "max": 9,
+    "hist": {
+     "5": 11,
+     "6": 4061,
+     "7": 329,
+     "8": 104,
+     "9": 27
+    }
+   },
+   "kept+(a)+(b)": {
+    "mean": 6.738084730803178,
+    "max": 11,
+    "hist": {
+     "5": 8,
+     "6": 2166,
+     "7": 1574,
+     "8": 610,
+     "9": 142,
+     "10": 27,
+     "11": 5
+    }
+   }
+  },
+  "transition": {
+   "tracks": 3467,
+   "kept": {
+    "mean": 5.4326507066628205,
+    "max": 6,
+    "hist": {
+     "4": 3,
+     "5": 1961,
+     "6": 1503
+    }
+   },
+   "kept+(b)": {
+    "mean": 6.210845111047015,
+    "max": 11,
+    "hist": {
+     "4": 1,
+     "5": 592,
+     "6": 1942,
+     "7": 597,
+     "8": 285,
+     "9": 43,
+     "10": 6,
+     "11": 1
+    }
+   },
+   "kept+(b) one per layer/disk": {
+    "mean": 6.019613498702048,
+    "max": 8,
+    "hist": {
+     "4": 1,
+     "5": 592,
+     "6": 2213,
+     "7": 660,
+     "8": 1
+    }
+   },
+   "kept+(a)+(b)": {
+    "mean": 7.268531871935391,
+    "max": 13,
+    "hist": {
+     "5": 205,
+     "6": 884,
+     "7": 1045,
+     "8": 731,
+     "9": 392,
+     "10": 148,
+     "11": 47,
+     "12": 12,
+     "13": 3
+    }
+   }
+  },
+  "endcap |eta|>=1.6": {
+   "tracks": 4127,
+   "kept": {
+    "mean": 4.138841773685486,
+    "max": 6,
+    "hist": {
+     "3": 1292,
+     "4": 1300,
+     "5": 1205,
+     "6": 330
+    }
+   },
+   "kept+(b)": {
+    "mean": 6.670947419433002,
+    "max": 13,
+    "hist": {
+     "3": 220,
+     "4": 141,
+     "5": 111,
+     "6": 1082,
+     "7": 1632,
+     "8": 683,
+     "9": 219,
+     "10": 32,
+     "11": 4,
+     "12": 2,
+     "13": 1
+    }
+   },
+   "kept+(b) one per layer/disk": {
+    "mean": 6.064938211776108,
+    "max": 8,
+    "hist": {
+     "3": 241,
+     "4": 135,
+     "5": 256,
+     "6": 1980,
+     "7": 1513,
+     "8": 2
+    }
+   },
+   "kept+(a)+(b)": {
+    "mean": 7.546644051369033,
+    "max": 16,
+    "hist": {
+     "3": 104,
+     "4": 158,
+     "5": 124,
+     "6": 500,
+     "7": 1117,
+     "8": 1046,
+     "9": 631,
+     "10": 289,
+     "11": 103,
+     "12": 35,
+     "13": 11,
+     "14": 7,
+     "15": 1,
+     "16": 1
+    }
+   }
+  }
+ },
+ "layer/disk ids kept, tracks": {
+  "(4, 1, 1)": 2279,
+  "(4, 1, 2)": 2358,
+  "(4, 2, 1)": 1855,
+  "(4, 2, 2)": 1849,
+  "(4, 3, 1)": 1510,
+  "(4, 3, 2)": 1594,
+  "(4, 4, 1)": 1484,
+  "(4, 4, 2)": 1437,
+  "(4, 5, 1)": 1402,
+  "(4, 5, 2)": 1376,
+  "(5, 1, 1)": 4109,
+  "(5, 1, 2)": 4233,
+  "(5, 1, 3)": 3153,
+  "(5, 2, 1)": 3113,
+  "(5, 2, 2)": 3224,
+  "(5, 2, 3)": 3274,
+  "(5, 3, 1)": 2326,
+  "(5, 3, 2)": 2482,
+  "(5, 3, 3)": 3161,
+  "(5, 4, 3)": 6538,
+  "(5, 5, 3)": 5590,
+  "(5, 6, 3)": 4749
+ },
+ "layer/disk ids kept+(b), tracks": {
+  "(4, 1, 1)": 3236,
+  "(4, 1, 2)": 3377,
+  "(4, 2, 1)": 3150,
+  "(4, 2, 2)": 3218,
+  "(4, 3, 1)": 2649,
+  "(4, 3, 2)": 2707,
+  "(4, 4, 1)": 2396,
+  "(4, 4, 2)": 2411,
+  "(4, 5, 1)": 1987,
+  "(4, 5, 2)": 1989,
+  "(5, 1, 1)": 4270,
+  "(5, 1, 2)": 4405,
+  "(5, 1, 3)": 3154,
+  "(5, 2, 1)": 3216,
+  "(5, 2, 2)": 3316,
+  "(5, 2, 3)": 3274,
+  "(5, 3, 1)": 2383,
+  "(5, 3, 2)": 2522,
+  "(5, 3, 3)": 3161,
+  "(5, 4, 3)": 6538,
+  "(5, 5, 3)": 5590,
+  "(5, 6, 3)": 4749
+ },
+ "all muons: (b) simhits with a kept layer/disk id (incl. no reco)": 2504,
+ "L1 tracks (gun17)": {
+  "A prompt (4-par)": {
+   "tracks": 19733,
+   "all": {
+    "tracks": 19733,
+    "nstub (ntuple)": 5.740029392388385,
+    "stubs found in dump": 5.740029392388385,
+    "distinct (barrel,layer)": 5.740029392388385,
+    "distinct radius bands": 4.958749303197689,
+    "frac tracks with >=2 stubs in one band": 0.4678457406375108,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 2.03268636294532
+   },
+   "barrel": {
+    "tracks": 7340,
+    "nstub (ntuple)": 5.881880108991826,
+    "stubs found in dump": 5.881880108991826,
+    "distinct (barrel,layer)": 5.881880108991826,
+    "distinct radius bands": 5.881880108991826,
+    "frac tracks with >=2 stubs in one band": 0.0,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 0.0
+   },
+   "endcap": {
+    "tracks": 6653,
+    "nstub (ntuple)": 5.799188336088982,
+    "stubs found in dump": 5.799188336088982,
+    "distinct (barrel,layer)": 5.799188336088982,
+    "distinct radius bands": 3.903502179467909,
+    "frac tracks with >=2 stubs in one band": 0.9884262738614159,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 4.50984518262438
+   }
+  },
+  "A extended (5-par)": {
+   "tracks": 19812,
+   "all": {
+    "tracks": 19812,
+    "nstub (ntuple)": 5.752170401776701,
+    "stubs found in dump": 5.752170401776701,
+    "distinct (barrel,layer)": 5.752170401776701,
+    "distinct radius bands": 4.973450434080355,
+    "frac tracks with >=2 stubs in one band": 0.46840298808802744,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 2.0391681809004645
+   },
+   "barrel": {
+    "tracks": 7370,
+    "nstub (ntuple)": 5.891316146540027,
+    "stubs found in dump": 5.891316146540027,
+    "distinct (barrel,layer)": 5.891316146540027,
+    "distinct radius bands": 5.891316146540027,
+    "frac tracks with >=2 stubs in one band": 0.0,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 0.0
+   },
+   "endcap": {
+    "tracks": 6666,
+    "nstub (ntuple)": 5.799129912991299,
+    "stubs found in dump": 5.799129912991299,
+    "distinct (barrel,layer)": 5.799129912991299,
+    "distinct radius bands": 3.9141914191419143,
+    "frac tracks with >=2 stubs in one band": 0.9884488448844885,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 4.514101410141014
+   }
+  },
+  "B prompt (4-par)": {
+   "tracks": 19753,
+   "all": {
+    "tracks": 19753,
+    "nstub (ntuple)": 5.743127626183364,
+    "stubs found in dump": 5.743127626183364,
+    "distinct (barrel,layer)": 5.743127626183364,
+    "distinct radius bands": 4.965372348504025,
+    "frac tracks with >=2 stubs in one band": 0.4663089151015036,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 2.0299701311193235
+   },
+   "barrel": {
+    "tracks": 7330,
+    "nstub (ntuple)": 5.892087312414734,
+    "stubs found in dump": 5.892087312414734,
+    "distinct (barrel,layer)": 5.892087312414734,
+    "distinct radius bands": 5.892087312414734,
+    "frac tracks with >=2 stubs in one band": 0.0,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 0.0
+   },
+   "endcap": {
+    "tracks": 6639,
+    "nstub (ntuple)": 5.796204247627655,
+    "stubs found in dump": 5.796204247627655,
+    "distinct (barrel,layer)": 5.796204247627655,
+    "distinct radius bands": 3.90525681578551,
+    "frac tracks with >=2 stubs in one band": 0.9871968669980419,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 4.509414068383792
+   }
+  },
+  "B extended (5-par)": {
+   "tracks": 19804,
+   "all": {
+    "tracks": 19804,
+    "nstub (ntuple)": 5.7548980004039585,
+    "stubs found in dump": 5.7548980004039585,
+    "distinct (barrel,layer)": 5.7548980004039585,
+    "distinct radius bands": 4.978438699252676,
+    "frac tracks with >=2 stubs in one band": 0.46667339931327007,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 2.032013734599071
+   },
+   "barrel": {
+    "tracks": 7369,
+    "nstub (ntuple)": 5.899850726014384,
+    "stubs found in dump": 5.899850726014384,
+    "distinct (barrel,layer)": 5.899850726014384,
+    "distinct radius bands": 5.899850726014384,
+    "frac tracks with >=2 stubs in one band": 0.0,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 0.0
+   },
+   "endcap": {
+    "tracks": 6642,
+    "nstub (ntuple)": 5.79735019572418,
+    "stubs found in dump": 5.79735019572418,
+    "distinct (barrel,layer)": 5.79735019572418,
+    "distinct radius bands": 3.9110207768744356,
+    "frac tracks with >=2 stubs in one band": 0.9869015356820234,
+    "frac tracks with 2 stubs same layer": 0.0,
+    "mean endcap stubs": 4.509786208973201
+   }
+  }
+ }
+}
