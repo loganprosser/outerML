@@ -1,0 +1,215 @@
+{
+ "default KF, 4 par (beam)": {
+  "name": "default KF, 4 par (beam)",
+  "mults_per_update": 66.0,
+  "updates_per_track": 5.741579293926962,
+  "extra_per_track": 0,
+  "mults_per_track": 383.9,
+  "dsp": 79,
+  "note": "",
+  "sequential_steps": 5.741579293926962
+ },
+ "default KF, 5 par (free)": {
+  "name": "default KF, 5 par (free)",
+  "mults_per_update": 93.0,
+  "updates_per_track": 5.753533925686591,
+  "extra_per_track": 0,
+  "mults_per_track": 540.1,
+  "dsp": 111,
+  "note": "",
+  "sequential_steps": 5.753533925686591
+ },
+ "default KF items 4 par": {
+  "phi row (scalar update)": 28,
+  "z row (scalar update)": 28,
+  "higher-order residual terms (corr, corr^2, corr^3, deltaS, tanl*deltaS)": 7,
+  "2S-disk shift terms (1/tanL, rShift, 2 products), x fraction of 2S-disk stubs": 1.0,
+  "variance terms (tanl^2 b, tilted scale)": 2
+ },
+ "default KF items 5 par": {
+  "phi row (scalar update)": 43,
+  "z row (scalar update)": 36,
+  "higher-order residual terms (corr, corr^2, corr^3, deltaS, tanl*deltaS)": 11,
+  "2S-disk shift terms (1/tanL, rShift, 2 products), x fraction of 2S-disk stubs": 1.0,
+  "variance terms (tanl^2 b, tilted scale)": 2
+ },
+ "calibration 4 par": {
+  "our_mults_per_update": 66.0,
+  "published_updater_dsp": 52,
+  "ratio_published_over_ours": 0.788,
+  "updates_per_clock_needed": 1.17,
+  "published_scaled_dsp": 61,
+  "ours_dsp": 79
+ },
+ "calibration 5 par": {
+  "our_mults_per_update": 93.0,
+  "published_updater_dsp": 67,
+  "ratio_published_over_ours": 0.72,
+  "updates_per_clock_needed": 1.172,
+  "published_scaled_dsp": 79,
+  "ours_dsp": 111
+ },
+ "improved": {
+  "K0": {
+   "beam": {
+    "name": "K0 exact module covariance (4 par)",
+    "mults_per_update": 70.0,
+    "updates_per_track": 5.741579293926962,
+    "extra_per_track": 0,
+    "mults_per_track": 406.9,
+    "dsp": 83,
+    "note": "",
+    "sequential_steps": null
+   },
+   "free": {
+    "name": "K0 exact module covariance (5 par)",
+    "mults_per_update": 97.0,
+    "updates_per_track": 5.753533925686591,
+    "extra_per_track": 0,
+    "mults_per_track": 563.1,
+    "dsp": 115,
+    "note": "",
+    "sequential_steps": null
+   }
+  },
+  "K1": {
+   "beam": {
+    "name": "K1 +Lorentz (table add)",
+    "mults_per_update": 70.0,
+    "updates_per_track": 5.741579293926962,
+    "extra_per_track": 0,
+    "mults_per_track": 406.9,
+    "dsp": 83,
+    "note": "",
+    "sequential_steps": null
+   },
+   "free": {
+    "name": "K1 +Lorentz (table add)",
+    "mults_per_update": 97.0,
+    "updates_per_track": 5.753533925686591,
+    "extra_per_track": 0,
+    "mults_per_track": 563.1,
+    "dsp": 115,
+    "note": "",
+    "sequential_steps": null
+   }
+  },
+  "K2": {
+   "beam": {
+    "name": "K2 +bend (4 par)",
+    "mults_per_update": 100.0,
+    "updates_per_track": 5.741579293926962,
+    "extra_per_track": 0,
+    "mults_per_track": 579.2,
+    "dsp": 118,
+    "note": "",
+    "sequential_steps": null
+   },
+   "free": {
+    "name": "K2 +bend (5 par)",
+    "mults_per_update": 135.0,
+    "updates_per_track": 5.753533925686591,
+    "extra_per_track": 0,
+    "mults_per_track": 781.7,
+    "dsp": 160,
+    "note": "",
+    "sequential_steps": null
+   }
+  },
+  "K3a": {
+   "name": "K3a +process noise, filter only (5 par both modes)",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 0,
+   "mults_per_track": 860.5,
+   "dsp": 176,
+   "note": "",
+   "sequential_steps": null,
+   "dsp_scaled_to_published_updater": 127
+  },
+  "K3b": {
+   "name": "K3b +process noise + RTS smoother",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 516.7421364534265,
+   "mults_per_track": 1377.2,
+   "dsp": 281,
+   "note": "RTS: one 5x5 LDL solve + kink algebra per module, stores C_f and Q per module",
+   "sequential_steps": 11.483158587853923,
+   "dsp_scaled_to_published_updater": 203
+  },
+  "K3c": {
+   "name": "K3c inside-out default KF (stub choice, free anyway) + outside-in refit with process noise",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 378.9,
+   "mults_per_track": 1239.4,
+   "dsp": 253,
+   "note": "",
+   "sequential_steps": 11.483158587853923,
+   "dsp_scaled_to_published_updater": 183
+  },
+  "K3d": {
+   "name": "K3d outside-in refit only (stub list known, no combinatorics)",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 0,
+   "mults_per_track": 860.5,
+   "dsp": 176,
+   "note": "",
+   "sequential_steps": 5.741579293926962,
+   "dsp_scaled_to_published_updater": 127
+  },
+  "K4_rts": {
+   "name": "K4 = K3b + material before first stub + beam row",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 649.7421364534265,
+   "mults_per_track": 1510.2,
+   "dsp": 308,
+   "note": "",
+   "sequential_steps": 13.483158587853923,
+   "dsp_scaled_to_published_updater": 222
+  },
+  "K4_outside_in_only": {
+   "name": "K4' = outside-in only + pre-kink + beam row",
+   "mults_per_update": 149.0,
+   "updates_per_track": 5.741579293926962,
+   "extra_per_track": 43,
+   "mults_per_track": 903.5,
+   "dsp": 185,
+   "note": "",
+   "sequential_steps": 6.741579293926962,
+   "dsp_scaled_to_published_updater": 134
+  }
+ },
+ "holistic": {
+  "GN without kink priors, 2 steps (W + Lorentz + bend)": {
+   "mults": 2433.665400395077,
+   "dsp": 496
+  },
+  "GN with kink priors (banded), 2 steps": {
+   "mults": 3352.318087423391,
+   "dsp": 683,
+   "sequential_steps": 24.966317175707847
+  },
+  "GN with kink priors (banded), 3 steps": {
+   "mults": 5028.477131135086,
+   "dsp": 1025,
+   "sequential_steps": 37.44947576356177
+  },
+  "rough lin.py model, kink priors as extra measurements, 2 steps (kf-holistic report)": {
+   "mults": null,
+   "dsp": 1430
+  },
+  "rough lin.py model, 2 steps, 12 measurements (kf-holistic report)": {
+   "mults": null,
+   "dsp": 758
+  }
+ },
+ "KF + RTS in 3D-hit form (what the python engine does)": {
+  "mults": 2497,
+  "dsp": 509,
+  "sequential_steps": 11.483158587853923
+ }
+}

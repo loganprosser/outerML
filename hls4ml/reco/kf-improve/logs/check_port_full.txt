@@ -1,0 +1,70 @@
+
+== beam (4 par) | P0 port seed=reference fit | 39486 muons with official track and port result
+pt : frac rel<1e-3 0.720 | median |diff| 1.388e-05 % of pt | 90% 0.6154 | 99% 2.878 | max 22.46 | median signed diff +9.018e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002981 1e-4 | 90% 0.001061 | 99% 5.576 | max 73.36 | median signed diff -4.864e-07
+phi: frac rel<1e-3 0.995 | median |diff| 0.009562 mrad | 90% 0.02725 | 99% 0.07745 | max 0.4828 | median signed diff +0.007739
+z0 : frac rel<1e-3 0.965 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 1.000 | median |diff| 3.125e-05 um | 90% 3.125e-05 | 99% 3.125e-05 | max 3.125e-05 | median signed diff -3.125e-05
+
+== beam (4 par) | P1 port seed=official output | 39486 muons with official track and port result
+pt : frac rel<1e-3 0.721 | median |diff| 1.388e-05 % of pt | 90% 0.6154 | 99% 2.849 | max 20.77 | median signed diff +8.966e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002969 1e-4 | 90% 0.001059 | 99% 5.35 | max 73.36 | median signed diff -4.255e-07
+phi: frac rel<1e-3 0.996 | median |diff| 0.00949 mrad | 90% 0.02675 | 99% 0.07479 | max 0.4489 | median signed diff +0.007744
+z0 : frac rel<1e-3 0.968 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 1.000 | median |diff| 3.125e-05 um | 90% 3.125e-05 | 99% 3.125e-05 | max 3.125e-05 | median signed diff -3.125e-05
+
+== beam (4 par) | P2 port seed=reference fit, no HO terms | 39486 muons with official track and port result
+pt : frac rel<1e-3 0.390 | median |diff| 0.2162 % of pt | 90% 12.12 | 99% 83.03 | max 1.64e+04 | median signed diff +8.311e-06
+eta: frac rel<1e-3 0.951 | median |diff| 0.0003479 1e-4 | 90% 5.383 | 99% 33.34 | max 87.71 | median signed diff -6.969e-07
+phi: frac rel<1e-3 0.925 | median |diff| 0.01981 mrad | 90% 0.7749 | 99% 1.966 | max 6.011 | median signed diff +0.007825
+z0 : frac rel<1e-3 0.874 | median |diff| 0 mm | 90% 0.5859 | 99% 2.344 | max 8.789 | median signed diff +0
+d0 : frac rel<1e-3 1.000 | median |diff| 3.125e-05 um | 90% 3.125e-05 | 99% 3.125e-05 | max 3.125e-05 | median signed diff -3.125e-05
+
+== beam (4 par) | P3 port seed=reference, alpha sign flipped | 39486 muons with official track and port result
+pt : frac rel<1e-3 0.485 | median |diff| 0.1187 % of pt | 90% 22.43 | 99% 248.6 | max 2.04e+04 | median signed diff +9.004e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002981 1e-4 | 90% 0.001061 | 99% 5.576 | max 73.36 | median signed diff -4.864e-07
+phi: frac rel<1e-3 0.897 | median |diff| 0.01454 mrad | 90% 1.126 | 99% 2.964 | max 6.596 | median signed diff +0.00781
+z0 : frac rel<1e-3 0.965 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 1.000 | median |diff| 3.125e-05 um | 90% 3.125e-05 | 99% 3.125e-05 | max 3.125e-05 | median signed diff -3.125e-05
+
+== beam (4 par) | P4 port with exact projected stub covariance (sparse H) | 39486 muons with official track and port result
+pt : frac rel<1e-3 0.371 | median |diff| 0.4756 % of pt | 90% 4.252 | 99% 9.78 | max 41.03 | median signed diff +9.446e-06
+eta: frac rel<1e-3 0.710 | median |diff| 5.023 1e-4 | 90% 29.68 | 99% 92.83 | max 426.4 | median signed diff -6.224e-07
+phi: frac rel<1e-3 0.954 | median |diff| 0.03746 mrad | 90% 0.418 | 99% 1.529 | max 4.55 | median signed diff +0.008018
+z0 : frac rel<1e-3 0.395 | median |diff| 0.5859 mm | 90% 2.93 | 99% 8.789 | max 59.77 | median signed diff +0
+d0 : frac rel<1e-3 1.000 | median |diff| 3.125e-05 um | 90% 3.125e-05 | 99% 3.125e-05 | max 3.125e-05 | median signed diff -3.125e-05
+
+== free (5 par) | P0 port seed=reference fit | 39616 muons with official track and port result
+pt : frac rel<1e-3 0.558 | median |diff| 0.05763 % of pt | 90% 1.6 | 99% 9.174 | max 600 | median signed diff +9.018e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002964 1e-4 | 90% 0.001078 | 99% 5.997 | max 42.75 | median signed diff -3.854e-07
+phi: frac rel<1e-3 0.983 | median |diff| 0.01539 mrad | 90% 0.1515 | 99% 0.5007 | max 8.247 | median signed diff +0.00781
+z0 : frac rel<1e-3 0.964 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 0.717 | median |diff| 0.0004063 um | 90% 24.41 | 99% 97.66 | max 1343 | median signed diff +3.125e-05
+
+== free (5 par) | P1 port seed=official output | 39616 muons with official track and port result
+pt : frac rel<1e-3 0.548 | median |diff| 0.06587 % of pt | 90% 1.681 | 99% 10.16 | max 600 | median signed diff +8.887e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002961 1e-4 | 90% 0.001076 | 99% 5.985 | max 42.75 | median signed diff -2.808e-07
+phi: frac rel<1e-3 0.982 | median |diff| 0.01591 mrad | 90% 0.1581 | 99% 0.5198 | max 4.599 | median signed diff +0.007731
+z0 : frac rel<1e-3 0.966 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 0.707 | median |diff| 0.0004063 um | 90% 24.41 | 99% 97.66 | max 756.8 | median signed diff +3.125e-05
+
+== free (5 par) | P2 port seed=reference fit, no HO terms | 39616 muons with official track and port result
+pt : frac rel<1e-3 0.316 | median |diff| 0.4676 % of pt | 90% 32.53 | 99% 345.3 | max 3.4e+04 | median signed diff +7.351e-06
+eta: frac rel<1e-3 0.951 | median |diff| 0.0003426 1e-4 | 90% 5.353 | 99% 33.53 | max 87.25 | median signed diff -6.224e-07
+phi: frac rel<1e-3 0.735 | median |diff| 0.08607 mrad | 90% 3.857 | 99% 10.87 | max 43.43 | median signed diff +0.00799
+z0 : frac rel<1e-3 0.875 | median |diff| 0 mm | 90% 0.5859 | 99% 2.344 | max 8.789 | median signed diff +0
+d0 : frac rel<1e-3 0.448 | median |diff| 24.41 um | 90% 781.2 | 99% 2075 | max 1.045e+04 | median signed diff +3.125e-05
+
+== free (5 par) | P3 port seed=reference, alpha sign flipped | 39616 muons with official track and port result
+pt : frac rel<1e-3 0.416 | median |diff| 0.2466 % of pt | 90% 51.85 | 99% 621 | max 9.06e+04 | median signed diff +8.782e-06
+eta: frac rel<1e-3 0.997 | median |diff| 0.0002964 1e-4 | 90% 0.001078 | 99% 5.997 | max 42.75 | median signed diff -3.854e-07
+phi: frac rel<1e-3 0.699 | median |diff| 0.03421 mrad | 90% 5.887 | 99% 16.21 | max 41.38 | median signed diff +0.00795
+z0 : frac rel<1e-3 0.964 | median |diff| 0 mm | 90% 0 | 99% 0.5859 | max 2.344 | median signed diff +0
+d0 : frac rel<1e-3 0.501 | median |diff| 0.002094 um | 90% 1221 | 99% 3198 | max 1.169e+04 | median signed diff +3.125e-05
+
+== free (5 par) | P4 port with exact projected stub covariance (sparse H) | 39616 muons with official track and port result
+pt : frac rel<1e-3 0.298 | median |diff| 1.243 % of pt | 90% 11.91 | 99% 38.65 | max 1040 | median signed diff +8.887e-06
+eta: frac rel<1e-3 0.765 | median |diff| 0.001344 1e-4 | 90% 25.16 | 99% 88.86 | max 1012 | median signed diff -1.305e-06
+phi: frac rel<1e-3 0.814 | median |diff| 0.1484 mrad | 90% 2.062 | 99% 8.196 | max 40.94 | median signed diff +0.008051
+z0 : frac rel<1e-3 0.458 | median |diff| 0.5859 mm | 90% 2.344 | 99% 8.203 | max 51.56 | median signed diff +0
+d0 : frac rel<1e-3 0.346 | median |diff| 48.83 um | 90% 415 | 99% 1587 | max 1.292e+04 | median signed diff +3.125e-05

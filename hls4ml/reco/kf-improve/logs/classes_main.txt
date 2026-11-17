@@ -1,0 +1,52 @@
+
+beam pT 65-inf GeV, class 'barrel flat only' n=3646: s68 ratio to official
+  z0  official    0.9128 | K0  0.979 | K1  0.978 | K2  0.978 | K3a 0.978 | K3b 0.978 | K3c 0.978 | K4  0.978 | K4c 0.978 | P0  0.978 | P0  1.001
+  phi official    0.1106 | K0  1.001 | K1  0.499 | K2  0.451 | K3a 0.451 | K3b 0.450 | K3c 0.451 | K4  0.451 | K4c 0.451 | P0  0.992 | P0  0.992
+  pt  official     2.676 | K0  1.013 | K1  0.489 | K2  0.427 | K3a 0.424 | K3b 0.424 | K3c 0.423 | K4  0.424 | K4c 0.422 | P0  1.006 | P0  1.006
+  eta official     22.23 | K0  0.961 | K1  0.961 | K2  0.961 | K3a 0.961 | K3b 0.961 | K3c 0.961 | K4  0.961 | K4c 0.961 | P0  0.961 | P0  1.000
+
+beam pT 65-inf GeV, class 'barrel with tilted, no disk' n=3374: s68 ratio to official
+  z0  official     1.277 | K0  0.834 | K1  0.752 | K2  0.682 | K3a 0.683 | K3b 0.683 | K3c 0.683 | K4  0.683 | K4c 0.683 | P0  0.995 | P0  1.002
+  phi official    0.1107 | K0  0.973 | K1  0.623 | K2  0.533 | K3a 0.533 | K3b 0.534 | K3c 0.534 | K4  0.535 | K4c 0.535 | P0  0.995 | P0  0.995
+  pt  official     3.098 | K0  0.940 | K1  0.553 | K2  0.473 | K3a 0.466 | K3b 0.466 | K3c 0.468 | K4  0.466 | K4c 0.468 | P0  0.980 | P0  0.996
+  eta official     23.46 | K0  0.858 | K1  0.803 | K2  0.742 | K3a 0.743 | K3b 0.743 | K3c 0.743 | K4  0.743 | K4c 0.743 | P0  0.974 | P0  0.998
+
+beam pT 65-inf GeV, class 'disks, PS only' n=1640: s68 ratio to official
+  z0  official     3.379 | K0  0.800 | K1  0.787 | K2  0.674 | K3a 0.675 | K3b 0.675 | K3c 0.675 | K4  0.674 | K4c 0.675 | P0  1.002 | P0  0.997
+  phi official    0.2113 | K0  0.781 | K1  0.783 | K2  0.658 | K3a 0.652 | K3b 0.655 | K3c 0.657 | K4  0.658 | K4c 0.658 | P0  0.987 | P0  0.987
+  pt  official     10.44 | K0  0.798 | K1  0.796 | K2  0.622 | K3a 0.621 | K3b 0.621 | K3c 0.622 | K4  0.621 | K4c 0.622 | P0  1.007 | P0  0.997
+  eta official        18 | K0  0.830 | K1  0.814 | K2  0.732 | K3a 0.732 | K3b 0.732 | K3c 0.732 | K4  0.732 | K4c 0.732 | P0  0.996 | P0  0.995
+
+beam pT 65-inf GeV, class 'with 2S disk stubs' n=6923: s68 ratio to official
+  z0  official     2.286 | K0  0.668 | K1  0.649 | K2  0.529 | K3a 0.530 | K3b 0.530 | K3c 0.529 | K4  0.530 | K4c 0.529 | P0  0.995 | P0  1.001
+  phi official    0.1355 | K0  0.828 | K1  0.761 | K2  0.643 | K3a 0.642 | K3b 0.642 | K3c 0.643 | K4  0.641 | K4c 0.641 | P0  0.976 | P0  0.976
+  pt  official     4.367 | K0  0.797 | K1  0.761 | K2  0.620 | K3a 0.620 | K3b 0.620 | K3c 0.619 | K4  0.620 | K4c 0.619 | P0  0.957 | P0  0.964
+  eta official     20.19 | K0  0.669 | K1  0.656 | K2  0.530 | K3a 0.528 | K3b 0.528 | K3c 0.528 | K4  0.529 | K4c 0.528 | P0  1.002 | P0  1.000
+
+free pT 65-inf GeV, class 'barrel flat only' n=3678: s68 ratio to official
+  d0  official     103.2 | K0  1.001 | K1  0.407 | K2  0.305 | K3a 0.303 | K3b 0.305 | K3c 0.305 | K4  0.305 | K4c 0.305 | P0  1.001 | P0  1.003
+  z0  official    0.9189 | K0  0.988 | K1  0.987 | K2  0.986 | K3a 0.986 | K3b 0.986 | K3c 0.986 | K4  0.986 | K4c 0.986 | P0  0.987 | P0  1.000
+  phi official    0.3504 | K0  0.997 | K1  0.420 | K2  0.320 | K3a 0.320 | K3b 0.320 | K3c 0.320 | K4  0.320 | K4c 0.320 | P0  0.997 | P0  0.997
+  pt  official     5.743 | K0  0.995 | K1  0.410 | K2  0.312 | K3a 0.313 | K3b 0.313 | K3c 0.313 | K4  0.313 | K4c 0.313 | P0  0.995 | P0  0.992
+  eta official     22.43 | K0  0.961 | K1  0.961 | K2  0.963 | K3a 0.963 | K3b 0.963 | K3c 0.963 | K4  0.963 | K4c 0.963 | P0  0.961 | P0  1.000
+
+free pT 65-inf GeV, class 'barrel with tilted, no disk' n=3351: s68 ratio to official
+  d0  official     112.2 | K0  1.005 | K1  0.645 | K2  0.528 | K3a 0.524 | K3b 0.524 | K3c 0.524 | K4  0.524 | K4c 0.524 | P0  1.008 | P0  0.998
+  z0  official     1.289 | K0  0.934 | K1  0.879 | K2  0.817 | K3a 0.816 | K3b 0.816 | K3c 0.816 | K4  0.816 | K4c 0.816 | P0  0.994 | P0  1.003
+  phi official    0.3883 | K0  1.011 | K1  0.605 | K2  0.502 | K3a 0.501 | K3b 0.501 | K3c 0.501 | K4  0.501 | K4c 0.501 | P0  0.999 | P0  0.999
+  pt  official     6.769 | K0  0.988 | K1  0.572 | K2  0.455 | K3a 0.454 | K3b 0.454 | K3c 0.455 | K4  0.454 | K4c 0.455 | P0  0.992 | P0  0.996
+  eta official     23.55 | K0  0.936 | K1  0.867 | K2  0.831 | K3a 0.832 | K3b 0.832 | K3c 0.832 | K4  0.832 | K4c 0.832 | P0  0.976 | P0  1.000
+
+free pT 65-inf GeV, class 'disks, PS only' n=1636: s68 ratio to official
+  d0  official     289.7 | K0  0.791 | K1  0.778 | K2  0.599 | K3a 0.601 | K3b 0.600 | K3c 0.600 | K4  0.600 | K4c 0.600 | P0  1.016 | P0  1.006
+  z0  official     3.413 | K0  0.833 | K1  0.826 | K2  0.788 | K3a 0.787 | K3b 0.787 | K3c 0.787 | K4  0.787 | K4c 0.787 | P0  0.991 | P0  0.996
+  phi official     1.508 | K0  0.796 | K1  0.767 | K2  0.609 | K3a 0.609 | K3b 0.610 | K3c 0.610 | K4  0.610 | K4c 0.610 | P0  1.004 | P0  1.004
+  pt  official     53.94 | K0  0.731 | K1  0.752 | K2  0.529 | K3a 0.529 | K3b 0.529 | K3c 0.530 | K4  0.529 | K4c 0.530 | P0  1.016 | P0  1.025
+  eta official     17.95 | K0  0.891 | K1  0.873 | K2  0.819 | K3a 0.818 | K3b 0.818 | K3c 0.818 | K4  0.818 | K4c 0.818 | P0  1.005 | P0  1.002
+
+free pT 65-inf GeV, class 'with 2S disk stubs' n=6961: s68 ratio to official
+  d0  official     143.5 | K0  0.888 | K1  0.786 | K2  0.639 | K3a 0.641 | K3b 0.639 | K3c 0.639 | K4  0.639 | K4c 0.639 | P0  0.987 | P0  0.986
+  z0  official      2.32 | K0  0.820 | K1  0.811 | K2  0.704 | K3a 0.704 | K3b 0.704 | K3c 0.703 | K4  0.704 | K4c 0.703 | P0  0.995 | P0  1.000
+  phi official    0.5561 | K0  0.882 | K1  0.796 | K2  0.648 | K3a 0.648 | K3b 0.647 | K3c 0.647 | K4  0.647 | K4c 0.647 | P0  0.984 | P0  0.984
+  pt  official     11.59 | K0  0.866 | K1  0.794 | K2  0.626 | K3a 0.625 | K3b 0.625 | K3c 0.625 | K4  0.625 | K4c 0.625 | P0  0.967 | P0  0.968
+  eta official     20.35 | K0  0.796 | K1  0.773 | K2  0.662 | K3a 0.662 | K3b 0.662 | K3c 0.662 | K4  0.662 | K4c 0.662 | P0  1.005 | P0  1.000
