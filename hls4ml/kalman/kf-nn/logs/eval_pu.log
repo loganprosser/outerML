@@ -1,0 +1,66 @@
+beam 39265 39265
+  FastFit vs official KF: 0/2/110
+  FastFit vs improved KF + LUT: 0/0/112
+  improved KF vs official KF: 100/10/2
+  improved KF vs improved KF + LUT: 0/91/21
+  official KF vs improved KF + LUT: 0/7/105
+  improved KF + LUT vs official KF: 105/7/0
+  official KF + LUT vs official KF: 19/93/0
+  official KF + LUT vs improved KF + LUT: 0/8/104
+  FastFit + LUT vs official KF: 0/2/110
+  FastFit + LUT vs improved KF + LUT: 0/1/111
+  a NN 8x8 vs official KF: 2/16/94
+  a NN 8x8 vs improved KF + LUT: 0/2/110
+  b_kf NN 8x8 vs official KF: 105/7/0
+  b_kf NN 8x8 vs improved KF + LUT: 7/105/0
+  b NN 8x8 vs official KF: 106/6/0
+  b NN 8x8 vs improved KF + LUT: 12/100/0
+  c NN 8x8 vs official KF: 106/6/0
+  c NN 8x8 vs improved KF + LUT: 31/81/0
+  d NN 8x8 vs official KF: 19/91/2
+  d NN 8x8 vs improved KF + LUT: 0/7/105
+  a NN 16x16 vs official KF: 10/40/62
+  a NN 16x16 vs improved KF + LUT: 0/6/106
+  b_kf NN 16x16 vs official KF: 106/6/0
+  b_kf NN 16x16 vs improved KF + LUT: 10/102/0
+  b NN 16x16 vs official KF: 106/6/0
+  b NN 16x16 vs improved KF + LUT: 23/89/0
+  c NN 16x16 vs official KF: 107/5/0
+  c NN 16x16 vs improved KF + LUT: 37/75/0
+  d NN 16x16 vs official KF: 22/90/0
+  d NN 16x16 vs improved KF + LUT: 0/8/104
+free 39445 39445
+  FastFit vs official KF: 0/7/21
+  FastFit vs improved KF + LUT: 0/0/28
+  improved KF vs official KF: 23/3/2
+  improved KF vs improved KF + LUT: 1/13/14
+  official KF vs improved KF + LUT: 0/2/26
+  improved KF + LUT vs official KF: 26/2/0
+  official KF + LUT vs official KF: 13/11/4
+  official KF + LUT vs improved KF + LUT: 0/3/25
+  FastFit + LUT vs official KF: 1/5/22
+  FastFit + LUT vs improved KF + LUT: 0/0/28
+  a NN 8x8 vs official KF: 0/8/20
+  a NN 8x8 vs improved KF + LUT: 0/1/27
+  b_kf NN 8x8 vs official KF: 28/0/0
+  b_kf NN 8x8 vs improved KF + LUT: 7/18/3
+  b NN 8x8 vs official KF: 28/0/0
+  b NN 8x8 vs improved KF + LUT: 8/17/3
+  c NN 8x8 vs official KF: 28/0/0
+  c NN 8x8 vs improved KF + LUT: 7/19/2
+  d NN 8x8 vs official KF: 7/21/0
+  d NN 8x8 vs improved KF + LUT: 0/2/26
+  a NN-direct-d0 8x8 vs official KF: 3/7/18
+  a NN-direct-d0 8x8 vs improved KF + LUT: 1/1/26
+  a NN 16x16 vs official KF: 6/5/17
+  a NN 16x16 vs improved KF + LUT: 0/2/26
+  b_kf NN 16x16 vs official KF: 28/0/0
+  b_kf NN 16x16 vs improved KF + LUT: 8/17/3
+  b NN 16x16 vs official KF: 28/0/0
+  b NN 16x16 vs improved KF + LUT: 11/15/2
+  c NN 16x16 vs official KF: 28/0/0
+  c NN 16x16 vs improved KF + LUT: 7/17/4
+  d NN 16x16 vs official KF: 11/17/0
+  d NN 16x16 vs improved KF + LUT: 3/2/23
+  a NN-direct-d0 16x16 vs official KF: 5/6/17
+  a NN-direct-d0 16x16 vs improved KF + LUT: 2/2/24

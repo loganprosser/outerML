@@ -1,0 +1,82 @@
+{
+ "trA": {
+  "shards": 80,
+  "events": 20000,
+  "muons_generated": 200000,
+  "cpu_h": {
+   "step1": 2.92,
+   "step2": 14.39,
+   "dump": 0.14,
+   "total": 17.45
+  },
+  "cpu_s_per_event": 3.14,
+  "max_shard_wall_min": 0
+ },
+ "trB": {
+  "shards": 80,
+  "events": 20000,
+  "muons_generated": 200000,
+  "cpu_h": {
+   "step1": 4.34,
+   "step2": 14.29,
+   "dump": 0.14,
+   "total": 18.77
+  },
+  "cpu_s_per_event": 3.38,
+  "max_shard_wall_min": 0
+ },
+ "dA": {
+  "shards": 20,
+  "events": 5000,
+  "muons_generated": 50000,
+  "cpu_h": {
+   "step1": 0.77,
+   "step2": 3.83,
+   "dump": 0.04,
+   "total": 4.64
+  },
+  "cpu_s_per_event": 3.34,
+  "max_shard_wall_min": 0
+ },
+ "dB": {
+  "shards": 20,
+  "events": 5000,
+  "muons_generated": 50000,
+  "cpu_h": {
+   "step1": 1.14,
+   "step2": 3.8,
+   "dump": 0.04,
+   "total": 4.98
+  },
+  "cpu_s_per_event": 3.58,
+  "max_shard_wall_min": 0
+ },
+ "wA": {
+  "shards": 40,
+  "events": 10000,
+  "muons_generated": 100000,
+  "cpu_h": {
+   "step1": 1.56,
+   "step2": 7.38,
+   "dump": 0.07,
+   "total": 9.01
+  },
+  "cpu_s_per_event": 3.24,
+  "max_shard_wall_min": 0
+ },
+ "wB": {
+  "shards": 40,
+  "events": 10000,
+  "muons_generated": 100000,
+  "cpu_h": {
+   "step1": 2.24,
+   "step2": 7.32,
+   "dump": 0.07,
+   "total": 9.63
+  },
+  "cpu_s_per_event": 3.47,
+  "max_shard_wall_min": 0
+ },
+ "disk_GB": 1.4,
+ "cpu_h_total": 64.5
+}
