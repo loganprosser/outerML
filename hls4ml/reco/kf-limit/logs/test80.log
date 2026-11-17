@@ -1,0 +1,5 @@
+B 80 done; NaN fraction per set (beam, z0): {'L0n': np.float64(0.0), 'L1n': np.float64(0.0), 'L2n': np.float64(0.0), 'L0': np.float64(0.0), 'L1': np.float64(0.0), 'L2': np.float64(0.0), 'L4': np.float64(0.0), 'L1m': np.float64(0.0), 'L2m': np.float64(0.0), 'L4m': np.float64(0.0), 'L4ms': np.float64(0.0), 'Xnp': np.float64(0.0), 'Xpl': np.float64(0.0), 'Xpb': np.float64(0.0), 'X2a': np.float64(0.0), 'X2b': np.float64(0.0), 'Xr3': np.float64(0.0), 'Xr3t': np.float64(0.0), 'Xr6': np.float64(0.0), 'Xr6t': np.float64(0.0)}
+
+real	0m7.096s
+user	0m14.716s
+sys	0m1.472s
