@@ -1,0 +1,10 @@
+modules 12904 barrel 7280
+shift: max over modules of the largest |stub - module median| [cm]: 0.09780120849609375  x-axis spread max 0.0
+  barrel=1 ps=1: n 2872, |Lorentz shift| um: median 27.7, min 11.8, max 38.7
+  barrel=1 ps=0: n 4408, |Lorentz shift| um: median 38.7, min 38.4, max 38.8
+  barrel=0 ps=1: n 2476, |Lorentz shift| um: median 0.2, min 0.1, max 0.4
+  barrel=0 ps=0: n 3148, |Lorentz shift| um: median 0.3, min 0.2, max 0.6
+stubs 454644 bend outside the decoded window: 0
+geometry covariance vs matched offline rechit covariance: max rel diff 2.570847724812909e-07  99.9 pct 2.5708477226494965e-07
+degrade: fraction of stubs whose code differs from the raw bend 0.147854145221316  rms error [half-strips] 0.2592229383984132  mean group size 1.2594425528545412
+modules with deviation > 5 um: 1913 of 12904 ; > 20 um: 1913

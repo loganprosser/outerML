@@ -1,0 +1,56 @@
+beam {'n_official': 39486, 'n_common': 19736, 'failed': {'P2 pre-kink 0.08 at 8cm': 0, 'D1 + disk radl x2': 0, 'D2 + disk radl x4': 0, 'D3 + disk radl x0.5': 0, 'R1 + removal(loo)': 0, 'R2 + removal(max share)': 0, 'N1 no bend (pre-kink)': 0, 'N2 W + Lorentz + bend + pre-kink 0.08 (no scattering kinks, W)': 0}}
+{
+ "P2 pre-kink 0.08 at 8cm + LUT vs official KF": {
+  "W": 105,
+  "T": 7,
+  "L": 0
+ },
+ "P2 pre-kink 0.08 at 8cm vs official KF": {
+  "W": 97,
+  "T": 13,
+  "L": 2
+ },
+ "P2 pre-kink 0.08 at 8cm + LUT vs official KF + LUT (fairness)": {
+  "W": 100,
+  "T": 12,
+  "L": 0
+ },
+ "P2 pre-kink 0.08 at 8cm vs official KF + LUT (fairness)": {
+  "W": 93,
+  "T": 15,
+  "L": 4
+ },
+ "P2 pre-kink 0.08 at 8cm + LUT vs firmware KF (bit-accurate; muons also with a firmware track)": {
+  "W": 110,
+  "T": 2,
+  "L": 0
+ },
+ "P2 pre-kink 0.08 at 8cm vs firmware KF (bit-accurate; muons also with a firmware track)": {
+  "W": 108,
+  "T": 2,
+  "L": 2
+ }
+}
+free {'n_official': 39616, 'n_common': 19809, 'failed': {'P2 pre-kink 0.08 at 8cm': 0, 'D1 + disk radl x2': 0, 'D2 + disk radl x4': 0, 'D3 + disk radl x0.5': 0, 'R1 + removal(loo)': 0, 'R2 + removal(max share)': 0, 'N1 no bend (pre-kink)': 0, 'N2 W + Lorentz + bend + pre-kink 0.08 (no scattering kinks, W)': 0}}
+{
+ "P2 pre-kink 0.08 at 8cm + LUT vs official KF": {
+  "W": 129,
+  "T": 11,
+  "L": 0
+ },
+ "P2 pre-kink 0.08 at 8cm vs official KF": {
+  "W": 119,
+  "T": 16,
+  "L": 5
+ },
+ "P2 pre-kink 0.08 at 8cm + LUT vs official KF + LUT (fairness)": {
+  "W": 122,
+  "T": 18,
+  "L": 0
+ },
+ "P2 pre-kink 0.08 at 8cm vs official KF + LUT (fairness)": {
+  "W": 109,
+  "T": 23,
+  "L": 8
+ }
+}

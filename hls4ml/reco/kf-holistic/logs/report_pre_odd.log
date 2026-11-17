@@ -1,0 +1,56 @@
+beam {'n_official': 39486, 'n_common': 19750, 'failed': {'P0 G (= row 3)': 0, 'P1 pre-kink x/X0 0.03 at r=8cm': 0, 'P2 pre-kink 0.08 at 8cm': 0, 'P3 pre-kink 0.2 at 8cm': 0, 'P4 pre-kink 0.08 at 15cm': 0, 'P5 pre-kink 0.2 at 15cm': 0}}
+{
+ "P0 G (= row 3) + LUT vs official KF": {
+  "W": 99,
+  "T": 13,
+  "L": 0
+ },
+ "P0 G (= row 3) vs official KF": {
+  "W": 94,
+  "T": 13,
+  "L": 5
+ },
+ "P0 G (= row 3) + LUT vs official KF + LUT (fairness)": {
+  "W": 97,
+  "T": 15,
+  "L": 0
+ },
+ "P0 G (= row 3) vs official KF + LUT (fairness)": {
+  "W": 92,
+  "T": 13,
+  "L": 7
+ },
+ "P0 G (= row 3) + LUT vs firmware KF (bit-accurate; muons also with a firmware track)": {
+  "W": 106,
+  "T": 6,
+  "L": 0
+ },
+ "P0 G (= row 3) vs firmware KF (bit-accurate; muons also with a firmware track)": {
+  "W": 104,
+  "T": 4,
+  "L": 4
+ }
+}
+free {'n_official': 39616, 'n_common': 19807, 'failed': {'P0 G (= row 3)': 0, 'P1 pre-kink x/X0 0.03 at r=8cm': 0, 'P2 pre-kink 0.08 at 8cm': 0, 'P3 pre-kink 0.2 at 8cm': 0, 'P4 pre-kink 0.08 at 15cm': 0, 'P5 pre-kink 0.2 at 15cm': 0}}
+{
+ "P0 G (= row 3) + LUT vs official KF": {
+  "W": 127,
+  "T": 13,
+  "L": 0
+ },
+ "P0 G (= row 3) vs official KF": {
+  "W": 119,
+  "T": 17,
+  "L": 4
+ },
+ "P0 G (= row 3) + LUT vs official KF + LUT (fairness)": {
+  "W": 123,
+  "T": 17,
+  "L": 0
+ },
+ "P0 G (= row 3) vs official KF + LUT (fairness)": {
+  "W": 114,
+  "T": 17,
+  "L": 9
+ }
+}
