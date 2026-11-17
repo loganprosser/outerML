@@ -1,0 +1,13 @@
+calibrated 180 nets (total widths {'inp': 18, 'wgt': 18, 'act': 20})
+  d0_ff_all_lr0.0003_seed1337.json: max-range {'inp': 9, 'wgt': 4, 'act': 10} -> holdout-calibrated {'inp': 8, 'wgt': 4, 'act': 10}
+  d0_ff_local_cl_eq_lr0.003_seed1337.json: max-range {'inp': 9, 'wgt': 6, 'act': 12} -> holdout-calibrated {'inp': 9, 'wgt': 6, 'act': 13}
+  d0_ff_lr0.001_seed1337.json: max-range {'inp': 9, 'wgt': 5, 'act': 13} -> holdout-calibrated {'inp': 8, 'wgt': 5, 'act': 12}
+  eta_ff_local_cl_eq_lr0.0003_seed1337.json: max-range {'inp': 9, 'wgt': 4, 'act': 11} -> holdout-calibrated {'inp': 5, 'wgt': 4, 'act': 13}
+  eta_ff_local_cl_lr0.003_seed1337.json: max-range {'inp': 9, 'wgt': 4, 'act': 12} -> holdout-calibrated {'inp': 9, 'wgt': 4, 'act': 5}
+  phi_ff_all_lr0.001_seed1337.json: max-range {'inp': 9, 'wgt': 5, 'act': 14} -> holdout-calibrated {'inp': 8, 'wgt': 5, 'act': 14}
+  phi_ff_local_cl_lr0.0003_seed1337.json: max-range {'inp': 9, 'wgt': 4, 'act': 12} -> holdout-calibrated {'inp': 7, 'wgt': 4, 'act': 12}
+  phi_ff_lr0.003_seed1337.json: max-range {'inp': 9, 'wgt': 5, 'act': 13} -> holdout-calibrated {'inp': 8, 'wgt': 5, 'act': 14}
+  pt_ff_local_cl_eq_lr0.001_seed1337.json: max-range {'inp': 9, 'wgt': 5, 'act': 13} -> holdout-calibrated {'inp': 7, 'wgt': 5, 'act': 15}
+  pt_ff_lr0.0003_seed1337.json: max-range {'inp': 9, 'wgt': 5, 'act': 10} -> holdout-calibrated {'inp': 7, 'wgt': 5, 'act': 15}
+  z0_ff_all_lr0.003_seed1337.json: max-range {'inp': 9, 'wgt': 4, 'act': 12} -> holdout-calibrated {'inp': 6, 'wgt': 4, 'act': 15}
+  z0_ff_local_cl_lr0.001_seed1337.json: max-range {'inp': 9, 'wgt': 3, 'act': 10} -> holdout-calibrated {'inp': 9, 'wgt': 3, 'act': 6}

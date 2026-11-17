@@ -1,0 +1,6 @@
+/nfs/cms/hw/logan/claude_autorun/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+16x16: trained 180 nets in 14.3 min
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/fpga-config/train.py:214: RuntimeWarning: overflow encountered in exp
+  res[f"{tag}_{nm}_sigma_um"] = np.exp(0.5 * lv[:, 0]) * ys[ti]
+16x16: done in 14.6 min

@@ -1,0 +1,26 @@
++ export FC_DATA=data_recow FC_RUNS=runs_recow FC_CLIP_WIDTHS=75 PYTHONPATH=small-NN:small-NN/z0d0_64x64 MPLCONFIGDIR=/tmp/lap284_mpl
++ FC_DATA=data_recow
++ FC_RUNS=runs_recow
++ FC_CLIP_WIDTHS=75
++ PYTHONPATH=small-NN:small-NN/z0d0_64x64
++ MPLCONFIGDIR=/tmp/lap284_mpl
++ PY=../venv/bin/python
++ RS=hls4ml/reco/reco-study
++ LG=hls4ml/reco/reco-wnets/logs
++ for h in 8x8 16x16
++ for h in 8x8 16x16
++ CUDA_VISIBLE_DEVICES=1
++ OMP_NUM_THREADS=4
++ wait
++ ../venv/bin/python hls4ml/reco/reco-study/train_g.py --hidden 8 8 --device cuda
++ CUDA_VISIBLE_DEVICES=1
++ OMP_NUM_THREADS=4
++ ../venv/bin/python hls4ml/reco/reco-study/train_g.py --hidden 16 16 --device cuda
++ for h in 8x8 16x16
++ OMP_NUM_THREADS=4
++ ../venv/bin/python hls4ml/reco/reco-study/quant_g.py '8x8/*.json'
++ for h in 8x8 16x16
++ OMP_NUM_THREADS=4
++ ../venv/bin/python hls4ml/reco/reco-study/quant_g.py '16x16/*.json'
++ echo ALL_DONE
+ALL_DONE

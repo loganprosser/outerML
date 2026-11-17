@@ -1,0 +1,51 @@
+1 canonical hits vs X[:, 5:35]: max |diff| 1.42e-14 cm, P99 1.42e-14 cm (float32 storage)
+  perigee round trip |params(from_perigee(to_perigee(W))) - W|, c 1e-3/GeV, eta/phi 1e-5, d0/z0 um: max 9.31e-06, P99 3.64e-08
+  rms xy distance hit - helix(W perigee, circle-projected s) per track [um]: median 29, P99 2773
+2 pull*sigma vs stored residuals (cols 81-104): max |diff| xy 0.000 um, z 0.000 um (float32 storage of the old columns)
+
+3 example: test_disp row 22, 6 hits, W = [ 0.029876 -1.146567  0.01199  -0.188876 -3.14951 ] [c, eta, phi, d0 cm, z0 cm]
+  hit xyz [cm]:
+ [[  25.246513   -0.        -38.913672]
+ [  38.378954    0.025216  -57.391254]
+ [  54.044399   -0.041457  -79.602907]
+ [  70.159263   -0.187397 -104.863149]
+ [  88.014785   -0.499921 -128.945007]
+ [ 104.867354   -0.848376 -152.764999]] 
+  sigma along residual direction: xy [um] [ 62.2  45.7  29.7  26.5 677.5 648.6]  z [um] [  211.8   243.    211.8 14505.9     5.      5. ]
+  pulls xy: [-0.8    1.2   -0.59   0.348 -0.639 -0.595]  z: [-2.214  2.291  0.379 -1.69  -0.618 -0.604]
+  d0_w2, d0_w3, z0_w2, z0_w3 [um rel. W] (code): [18.19 16.71 39.32 52.94]  classic d0_in2R, d0_in3, z0_in2, z0_in1: [ -250.73  -673.9  -2439.93  -468.84]
+  d0_w2 scipy: 18.19  d0_w3 scipy: 16.71
+    hit 0: q = z - tanl s = -3.196395 cm, sigma_q = 724.8 um, W z0 = -3.149510 cm
+    hit 1: q = z - tanl s = -3.093859 cm, sigma_q = 731.2 um, W z0 = -3.149510 cm
+  z0_w2, z0_w3 explicit: [39.32 52.94]
+  W sigma from (J^T J)^-1  [c rel, eta 1e-4, phi urad, d0 um, z0 um]: [   0.013    14.3515  300.9734  102.8644 1106.173 ]
+  Monte Carlo (400 refits of simulated hits, same V):                           [   0.0134   13.7372  300.2552  100.4866 1048.2625]
+  correlations code d0-z0 / c-d0 / c-phi: 0.558 -0.787 0.938  MC: 0.516 -0.789 0.942
+
+4 pull 1 sigma (P84.13 - P15.87)/2 and median, per slot (barrel hits | disk hits):
+  slot 0: xy barrel: 0.55 (med -0.03, n=2837); xy disk: 0.33 (med -0.00, n=162); z barrel: 2.99 (med -0.04, n=2837); z disk: 0.48 (med +0.03, n=162)
+  slot 1: xy barrel: 0.80 (med +0.04, n=2355); xy disk: 0.67 (med +0.03, n=645); z barrel: 2.71 (med +0.03, n=2355); z disk: 0.93 (med +0.01, n=645)
+  slot 2: xy barrel: 0.72 (med -0.01, n=1971); xy disk: 0.54 (med +0.02, n=1029); z barrel: 1.19 (med +0.00, n=1971); z disk: 0.57 (med +0.00, n=1029)
+  slot 3: xy barrel: 0.58 (med +0.01, n=1603); xy disk: 1.11 (med +0.01, n=1058); z barrel: 1.16 (med +0.03, n=1603); z disk: 1.05 (med +0.11, n=1058)
+  slot 4: xy barrel: 0.61 (med -0.01, n=1388); xy disk: 1.06 (med -0.07, n=951); z barrel: 1.16 (med -0.04, n=1388); z disk: 1.08 (med -0.05, n=951)
+  slot 5: xy barrel: 0.25 (med +0.00, n=1166); xy disk: 1.20 (med -0.17, n=398); z barrel: 1.13 (med -0.10, n=1166); z disk: 1.15 (med -0.49, n=398)
+
+4b d0_w2, d0_w3 with 1 instead of 3 iterations: rms diff [   0.   8609.61] um, P99 |diff| [   0.   2260.86] um; feature rms [233. 915.] um
+
+5a Spearman rank correlation, error-aware vs classic inner fit (test_disp): {'d0_w2 / d0_in2R': -0.376, 'd0_w3 / d0_in3': 0.107, 'z0_w2 / z0_in2': -0.403, 'z0_w3 / z0_in1': 0.177}
+  1 sigma of each inner-fit column minus the W error it should predict: error of (W + feature) [um], W alone:
+   d0_in2R  alone as estimator (W + feature - truth): 1 sigma 203 um   (W alone 147 um)
+   d0_w2    alone as estimator (W + feature - truth): 1 sigma 149 um   (W alone 147 um)
+   d0_in3   alone as estimator (W + feature - truth): 1 sigma 383 um   (W alone 147 um)
+   d0_w3    alone as estimator (W + feature - truth): 1 sigma 157 um   (W alone 147 um)
+   z0_in2   alone as estimator (W + feature - truth): 1 sigma 3538 um   (W alone 1645 um)
+   z0_w2    alone as estimator (W + feature - truth): 1 sigma 1695 um   (W alone 1645 um)
+   z0_in1   alone as estimator (W + feature - truth): 1 sigma 1810 um   (W alone 1645 um)
+   z0_w3    alone as estimator (W + feature - truth): 1 sigma 1658 um   (W alone 1645 um)
+
+5 W error / predicted sigma (all 12126 test_disp tracks; sigma from the covariance, no scattering): 1 sigma by pT bin
+  pT 0-5 GeV: n=481  d0 error/sigma 4.33  z0 error/sigma 1.58   median predicted sigma d0 157 um, z0 2446 um; measured 1 sigma d0 789 um, z0 3961 um
+  pT 5-10 GeV: n=688  d0 error/sigma 2.10  z0 error/sigma 1.23   median predicted sigma d0 147 um, z0 2080 um; measured 1 sigma d0 378 um, z0 2717 um
+  pT 10-30 GeV: n=2972  d0 error/sigma 1.31  z0 error/sigma 1.12   median predicted sigma d0 133 um, z0 2086 um; measured 1 sigma d0 237 um, z0 2441 um
+  pT 30-100 GeV: n=5706  d0 error/sigma 1.00  z0 error/sigma 1.10   median predicted sigma d0 95 um, z0 1275 um; measured 1 sigma d0 110 um, z0 1546 um
+  pT 100-1000000000.0 GeV: n=2279  d0 error/sigma 0.85  z0 error/sigma 1.11   median predicted sigma d0 63 um, z0 834 um; measured 1 sigma d0 58 um, z0 986 um

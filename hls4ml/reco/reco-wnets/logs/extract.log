@@ -1,0 +1,5 @@
+d0 {'size': '16x16', 'inputs': 'ff_local_cl_eq', 'lr': '0.003', 'seeds': [42, 1337, 2024], 'hold_nll': -1.5989776055018108, 'dsp': 193}
+z0 {'size': '8x8', 'inputs': 'ff_all', 'lr': '0.003', 'seeds': [42, 1337, 2024], 'hold_nll': 0.6201243003209432, 'dsp': 100}
+phi {'size': '8x8', 'inputs': 'ff_local_cl_eq', 'lr': '0.001', 'seeds': [42, 1337, 2024], 'hold_nll': 0.814228375752767, 'dsp': 84}
+pt {'size': '8x8', 'inputs': 'ff_all', 'lr': '0.003', 'seeds': [42, 1337, 2024], 'hold_nll': 0.7866067091623942, 'dsp': 100}
+eta {'size': '8x8', 'inputs': 'ff_all', 'lr': '0.003', 'seeds': [42, 1337, 2024], 'hold_nll': 0.5593385497728983, 'dsp': 100}
