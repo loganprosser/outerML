@@ -1,0 +1,34 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+
+# LaTeX build files
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# bulk data: lives on lnx4555 (/nfs/cms/tracktrigger/logan/claude_autorun) and locally only
+*.npz
+*.npy
+*.zst
+*.joblib
+*.pkl
+*.tar.gz
+*.root
+*.h5
+*.parquet
+
+# files over 25 MB (GitHub limit is 100 MB per file); regenerate with:
+#   find . \( -name venv -o -name .venv -o -name .git \) -prune -o -type f -size +25M -print | sed 's|^\./|/|'
+/d0-recovery/recovering-d0/full_hits_output/full_hits_long.csv
+/d0-recovery/overnight/data/clean_hits_long.csv
+/hls4ml/reco/reco-hits/filtered_particles_reco.csv
+/small-NN/eta-vs-param/raw_data/filtered_particles_noEta.csv
+/small-NN/data/filtered_particles_noEta.csv
+/d0-recovery/overnight/data/displaced_hits_long.csv
