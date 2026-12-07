@@ -1,0 +1,2 @@
+hold_disp 4850 rows; |sim - reco| hit distance [um] median 526.9622800115314 P99 24157.690429687496
+train_disp 1397056 rows; |sim - reco| hit distance [um] median 524.1465274736256 P99 24207.2105406199

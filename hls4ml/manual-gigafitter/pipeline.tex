@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,enumitem,array,tabularx,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\pT}{p_T}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % plain TeX input: \input inside a tabular breaks \bottomrule
+\definecolor{lone}{HTML}{7570B3}\definecolor{off}{HTML}{1B9E77}
+
+\title{The gigafitter: what it is fed and what it puts out}
+\author{Logan Austin Prosser \and Claude Opus 5.5 (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\section{The two paths}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, text width=6.6cm, align=left, font=\footnotesize, inner sep=4pt},
+  slot/.style={box, dashed, draw=gray, text=gray},
+  gf/.style={box, very thick},
+  hd/.style={font=\small\bfseries, text width=6.8cm, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, text width=15cm, align=center] (mod) {\textbf{Tracker module}: two sensors a few mm apart (PS: macro-pixel + strip; 2S: strip + strip).
+  A muon fires a cluster of strips or macro-pixels in each sensor.};
+\node[hd, text=lone, below=6mm of mod.south west, anchor=north west, xshift=2mm] (hl) {L1 trigger: FPGA, every bunch crossing (40\,MHz)\\[-1pt]\normalfont\footnotesize this is where the gigafitter would run};
+\node[hd, text=off, below=6mm of mod.south east, anchor=north east, xshift=-2mm] (hr) {Offline: CPU, only after an L1 accept (up to 750\,kHz)\\[-1pt]\normalfont\footnotesize the first paper's reco-hit studies};
+% L1 column
+\node[box, below=2mm of hl] (l1) {\textbf{Stub}, made on the module: the lower sensor's cluster position + the \emph{bend} (offset to the upper cluster).
+  Sent only if the bend is small enough (about 2\,GeV and up).};
+\node[box, below=3mm of l1] (l2) {\textbf{DTC}: stub position in global $(r, \phi, z)$.};
+\node[box, below=3mm of l2] (l3) {\textbf{Track finding} (tracklet): a seed helix from a pair of stubs, and the 4--6 stubs that match it.};
+\node[gf, draw=lone, below=3mm of l3] (l4) {\textbf{Gigafitter}\\[1pt]
+  (a) per stub: Lorentz shift and error ellipse, looked up by module\\
+  (b) starting helix: FastFit, or the tracklet's seed\\
+  (c) 2 weighted Gauss--Newton steps\\
+  (d) bias table (LUT); networks can go before, between or after the fits (Section~\ref{sec:nets})\\[1pt]
+  \emph{Today the CMS Kalman filter sits here.}};
+\node[box, below=3mm of l4] (l5) {\textbf{L1 track}: $\pT$, $\phi$, $\eta$, $z_0$ (4-parameter fit with the beam line); $d_0$ (5-parameter fit).
+  Example: Tables~\ref{tab:l1hits}--\ref{tab:l1steps}.};
+% offline column
+\node[box, below=2mm of hr] (r1) {\textbf{Full readout}: every cluster of both sensors.};
+\node[box, below=3mm of r1] (r2) {\textbf{Reco hits}: cluster position + $3\times3$ error matrix (CMSSW), one per sensor. The first paper used the lower sensor.};
+\node[slot, below=3mm of r2] (r2b) {network slot NN1 (on each hit)};
+\node[box, below=3mm of r2b] (r3) {\textbf{FastFit}: least-squares circle in $x$--$y$ and line in $r$--$z$ $\to$ starting helix.};
+\node[slot, below=3mm of r3] (r3b) {network slot NN2 (best place in the first paper)};
+\node[gf, draw=off, below=3mm of r3b] (r4) {\textbf{Gigafitter}: 2 weighted Gauss--Newton steps.};
+\node[slot, below=3mm of r4] (r4b) {network slot NN3};
+\node[box, below=3mm of r4b] (r5) {\textbf{Track}: the same 5 parameters. Example: Tables~\ref{tab:recohits}--\ref{tab:recosteps}.};
+\foreach \a/\b in {l1/l2, l2/l3, l3/l4, l4/l5, r1/r2, r2/r2b, r2b/r3, r3/r3b, r3b/r4, r4/r4b, r4b/r5} \draw[arr] (\a) -- (\b);
+\draw[arr, lone] (mod.south -| l1.north) -- (hl.north);
+\draw[arr, off] (mod.south -| r1.north) -- (hr.north);
+\end{tikzpicture}
+\caption{Left: the L1 path, where a gigafitter would replace the Kalman filter. It only ever sees stubs. Right: the offline path, where reco hits exist.
+Both paths start from the same clusters; the full data reach the offline path only if L1 keeps the event.}
+\label{fig:paths}
+\end{figure}
+
+\section{One muon in L1}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\emph{Fed in}: the 6 stubs that L1 track finding grouped for one muon (no pileup; barrel; true $\pT$ 40--60\,GeV, the muon with the median $\pT$ error among those).
+Position after the per-module Lorentz shift. Error ellipse: pitch$/\sqrt{12}$ across and length$/\sqrt{12}$ along the strip, with 5\um\ added in quadrature in every direction.
+The stub's bend is not used.}
+\label{tab:l1hits}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+part & module & $r$ [cm] & $\phi$ [rad] & $z$ [cm] & $\sigma$ across [\textmu m] & $\sigma$ along [mm] & Lorentz shift [\textmu m] \\
+\midrule
+\rawinput{pl_l1_hits.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\emph{Put out}: the same muon after each step of the gigafitter (4-parameter fit with the beam line), and the two CMS Kalman filters (KF) on the same muon. $\Delta$ = estimate $-$ truth.}
+\label{tab:l1steps}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & $\pT$ [GeV] & $\Delta$ [\% of $\pT$] & $\phi$ [rad] & $\Delta$ [mrad] & $\eta$ & $\Delta$ [$10^{-4}$] & $z_0$ [mm] & $\Delta$ [mm] \\
+\midrule
+\rawinput{pl_l1_steps.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item FastFit's straight line in $r$--$z$ starts this muon 6.61\,mm off in $z_0$ and $-250 \times 10^{-4}$ off in $\eta$; the first Gauss--Newton step brings that to $-0.81$\,mm
+  and $+22.5 \times 10^{-4}$. The second step changes nothing visible for this muon. The LUT moves the $\pT$ error from $-0.57$ to $-0.51$\,\% of $\pT$.
+\item On this one muon the two Kalman filters land as close as the gigafitter ($\pT$ $+0.40$ and $+0.48$\,\%). One muon is noise; the $1\sigma$ over all muons is in \texttt{compare.pdf}.
+\end{itemize}
+
+\section{All L1 muons: the 1$\sigma$ of each fit}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_stubs.pdf}
+\caption{The official L1 stubs, all $|\eta|$: the two CMS Kalman filters, the gigafitter (Lorentz shift + LUT) and the best possible (Cramér--Rao limit with the official track's
+stubs), $1\sigma$ against the true $\pT$. $d_0$ from the 5-parameter fit (39,616 muons), the rest from the 4-parameter fit (39,447 muons). From \texttt{compare.pdf}.}
+\label{fig:cmpall}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_stubs_barrel.pdf}
+\caption{As Figure~\ref{fig:cmpall}, barrel only ($|\eta| < 0.9$): 14,669 muons; $d_0$: 14,739.}
+\label{fig:cmpbarrel}
+\end{figure}
+
+\begin{itemize}
+\item At $\pT \geq 135$\,GeV, all $|\eta|$: $\pT$ 3.07\,\% of $\pT$ for the gigafitter, 4.93\,\% for the official and 9.35\,\% for the firmware Kalman filter; best possible 2.49\,\%.
+  Barrel: 1.65, 3.50 and 4.00\,\%; best possible 1.38\,\%.
+\item Bins (7 $\pT$ bins $\times$ 4 $|\eta|$ regions per parameter): the gigafitter is better than the official filter in 116 of 140 and worse in 11, all at 2--10\,GeV in $z_0$,
+  $\phi$ and $\eta$; in the barrel 28 of 35 better, 3 worse.
+\end{itemize}
+
+\section{One track offline (reco hits)}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\emph{Fed in}: the 6 reco hits (lower sensor) of one test track of the first paper's sample (another sample than Table~\ref{tab:l1hits}; barrel; true $\pT$ 40--60\,GeV,
+median $\pT$ error). Error ellipse: CMSSW's error matrix of each cluster, which has the same values as the stubs' (Section~\ref{sec:err}).}
+\label{tab:recohits}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+part & module & $r$ [cm] & $\phi$ [rad] & $z$ [cm] & $\sigma$ across [\textmu m] & $\sigma$ along [mm] \\
+\midrule
+\rawinput{pl_reco_hits.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\emph{Put out}: the same track after each step (5-parameter fit, no beam line). $\Delta$ = estimate $-$ truth.}
+\label{tab:recosteps}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & $\pT$ [GeV] & $\Delta$ [\% of $\pT$] & $\phi$ [rad] & $\Delta$ [mrad] & $\eta$ & $\Delta$ [$10^{-4}$] & $z_0$ [mm] & $\Delta$ [mm] \\
+\midrule
+\rawinput{pl_reco_steps.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item The same pattern: FastFit starts 12.57\,mm off in $z_0$, one Gauss--Newton step brings it to $-0.08$\,mm.
+\end{itemize}
+
+\section{The error we feed it}
+\label{sec:err}
+
+\begin{itemize}
+\item Per hit the gigafitter gets a position and an error ellipse: $V = \sigma_n^2\, n n^\top + \sigma_a^2\, a a^\top + \sigma_l^2\, l l^\top$, with $n$ the module normal, $a$ the direction
+  across the strip and $l$ along it. Each Gauss--Newton step weights the residuals $r$ with $W = V^{-1}$: $\Delta q = (J^\top W J)^{-1} J^\top W r$.
+\item A small $\sigma$ in one direction means that hit pulls the helix hard in that direction. In the barrel the strip runs along $z$: a 2S strip (14.5\,mm along) says almost
+  nothing about $z$, a PS macro-pixel (0.42\,mm) does. In the disks the strip runs radially, so ``along'' is $r$.
+\item What is fed in: pitch$/\sqrt{12}$ across (28.9\um\ PS, 26.0\um\ 2S) and length$/\sqrt{12}$ along (0.42\,mm PS, 14.5\,mm 2S), with 5\um\ added in quadrature in every
+  direction: $\sigma_a$ = 29.3\um\ (PS), 26.5\um\ (2S), $\sigma_n$ = 5\um.
+\item Both paths feed the same ellipses. Stubs: a lookup by module type; all 226,712 stubs take one of the two values. Reco hits: CMSSW's error matrix, which for these clusters gives
+  the same values: 99.96\,\% of the 63,096 test hits have $\sigma_a$ 29.3\um\ (PS) or 26.2--26.6\um\ (2S). What differs between the paths is the position (raw stub + Lorentz table vs
+  the reconstructed cluster) and the number of sensors, not the errors.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The gigafitter on every stub-dump muon with the error ellipse changed (39,486 muons for $\pT$, $z_0$, $\phi$, $\eta$; 39,616 for $d_0$; Lorentz shift, no LUT).
+$1\sigma$, all $|\eta|$. The first row reproduces the stored fit exactly.}
+\label{tab:err}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+error ellipse fed in & \multicolumn{2}{c}{$\pT$ [\% of $\pT$]} & \multicolumn{2}{c}{$d_0$ [\textmu m]} & \multicolumn{2}{c}{$z_0$ [mm]} & \multicolumn{2}{c}{$\phi$ [mrad]} & \multicolumn{2}{c}{$\eta$ [$10^{-4}$]} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+ & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135\,GeV \\
+\midrule
+\rawinput{pl_err.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Every error $\times 2$: almost no change.} Only the ratios of the errors matter. The 5-parameter fit ($d_0$) is identical; the 4-parameter fit moves a little
+  ($\phi$ at 2--5\,GeV 1.42 $\to$ 1.41\,mrad) because the beam line keeps its 10\um.
+\item \textbf{Strip read as a point} (along = across): the fit trusts the strip centre as a $z$ (barrel) or $r$ (disks) measurement. At $\geq 135$\,GeV $z_0$ goes from 1.25 to 11.9\,mm,
+  $\eta$ from 16.1 to 159 $\times 10^{-4}$, $\pT$ from 3.25 to 15.9\,\% and $d_0$ from 90.6 to 428\um\ (not split by region).
+\item \textbf{Along-strip direction ignored} (1\,m): the fit no longer uses the PS macro-pixels' $z$ (barrel) or the strips' $r$ (disks): $z_0$ 3.71\,mm, $\eta$ 48.4 $\times 10^{-4}$,
+  $\pT$ 3.88\,\%, $d_0$ 154\um\ at $\geq 135$\,GeV (not split by region).
+\item \textbf{Unweighted} (1\,cm in every direction): $\pT$ 10.9\,\%, $d_0$ 240\um, $z_0$ 10.0\,mm at $\geq 135$\,GeV.
+\item Small mismatches cost little. The real stub errors are smaller than pitch$/\sqrt{12}$ (measured 17.5--27.4\um\ across); fitting with pitch$/\sqrt{12}$ anyway raises the best possible
+  $1\sigma$ by at most 1.7\,\% in any bin (\texttt{reco/kf-limit}).
+\end{itemize}
+
+\section{Where a network can go}
+\label{sec:nets}
+
+Reco-hit numbers in this section are the first paper's: $z_0$ on prompt tracks, the other four parameters on displaced copies (true $d_0$ flat in $\pm2$\,mm). The stub numbers are prompt muons ($d_0$: extended tracks). The two do not compare.
+
+\begin{table}[H]
+\centering\small
+\caption{The three places for a network (first paper). Each is a $16\times16$ multilayer perceptron; each configuration is one pipeline per parameter. With NN1 or NN2 each
+parameter needs its own fit, so the fit counts five times in the DSPs.}
+\label{tab:slots}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}p{3.6cm}>{\raggedright}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& runs & sees & changes \\
+\midrule
+NN1 & once per hit, before FastFit & the hit & its position along both strip axes and the scale of its errors \\
+NN2 & once per track, between FastFit and the Gauss--Newton steps & FastFit's helix and its errors, the hit residuals and errors & the errors of every hit, and an estimate of the
+  5 parameters added to the fit as one more measurement \\
+NN3 & once per track, after the fit & the fitted helix, its errors and $\chi^2$ & a correction of the parameter and of its error \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item Tested on reco hits: every placement and every combination (first paper). Tested on the L1 stubs: NN1, NN2, NN3 and all three, each for the 5 parameters with 5 seeds,
+  100 trainings (NN2, NN3 and all three in the follow-up; NN1 added here with the same recipe).
+\end{itemize}
+
+\subsection{On reco hits (the first paper)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/nets_reco.pdf}
+\caption{Reco hits, 12,126 test tracks: the plain gigafitter, each network placement and all three ($16\times16$, one network = mean over its 5 seeds), and our implementation of
+the official Kalman filter's model on the same hits (\texttt{kf-reco} O5). NN3's $\pT$ correction as in the first paper (in \% of the true $\pT$).}
+\label{fig:netsreco}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The first paper's Table 2: $1\sigma$ over all test tracks. Single networks: mean over 5 seeds $\pm$ the spread between seeds. Bins: better than the plain fit (mean over seeds,
+range) / worse, of 100. DSP of NN2 and the rows with it: lower bounds (NN2's inputs need one more matrix solve per pipeline, not counted).}
+\label{tab:placement}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+configuration & DSP & bins better / worse & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $\pT$ [\% of $\pT$] & $\eta$ [$10^{-4}$] \\
+\midrule
+\rawinput{table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Best single place: NN2}, between FastFit and the Gauss--Newton steps: better than the plain fit in 54.8 of 100 bins, worse in none; $d_0$ 147.1 $\to$ 124.2\um,
+  $\phi$ 0.671 $\to$ 0.549\,mrad, $\pT$ 3.72 $\to$ 3.14\,\% of $\pT$; at least 3,545 DSPs.
+\item All three gain only 2.4 bins more (57.2) for at least 7,945 DSPs. NN3 alone gets 34.4 bins for 1,827 DSPs. NN1 alone does almost nothing (2.0 better, 2.2 worse).
+\item The official filter's model on the same hits is worse than the plain gigafitter in 46 of 100 bins and tied in 54 (Figure~\ref{fig:netsreco}, black).
+\item The follow-up found what the networks learn (a weaker field at large $|z|$, bad hits, the second sensor) and built the fit to cover it: both sensors and one hit removal, with a bias table (1,137 DSPs; the field correction in place of the table ties it, 1,185 DSPs), beat one NN2 network in 59.8 bins and lose in none.
+\end{itemize}
+
+\subsection{More on the placements (reco hits)}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Bins better / worse than the plain fit, per parameter (20 bins each: 4 $|\eta|$ regions $\times$ 5 $\pT$ groups) and in all (100), $16\times16$, mean over 5 seeds.}
+\label{tab:placeparam}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+configuration & $d_0$ & $z_0$ & $\phi$ & $\pT$ & $\eta$ & all \\
+\midrule
+\rawinput{pl_place_param.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{$1\sigma$ by $|\eta|$ region (barrel $< 0.9$, transition 0.9--1.6, endcap $\geq 1.6$), all $\pT$, $16\times16$, mean over 5 seeds.}
+\label{tab:placeregion}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+configuration & all & barrel & transition & endcap \\
+\rawinput{pl_place_region.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The first paper's Table 3: $1\sigma$ by $\pT$ group, all $|\eta|$, $16\times16$. Plain fit: $\pm$ its bootstrap standard error. Networks: mean over seeds (5; deck: 10
+single networks) $\pm$ the spread between seeds.}
+\label{tab:placept}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{$\pT$ [GeV]} \\
+\cmidrule(l){3-7}
+parameter & configuration & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135 \\
+\midrule
+\rawinput{table_pt.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item NN2 gains in every parameter; most in $d_0$ (14.2 of 20 bins), $\phi$ (14.0) and $\pT$ (12.2). Restricted to rescaling the hit errors (``error scales only'') it keeps 47.2 of its 54.8 bins:
+  most of what NN2 does is reweight the hits.
+\item NN3 gains least in $\pT$ (3.2 of 20 bins). NN1 gains only in $d_0$ (2.0) and loses a little in $z_0$ and $\pT$.
+\item Pairs add little to NN2: NN2 + NN3 56.4 bins, all three 57.2; NN1 + NN2 (52.8) is below NN2 alone.
+\item By region, the largest $d_0$ gain in \textmu m is in the endcap: 319.3 $\to$ 279.3\um\ with NN2 and 269.0 with NN3 (barrel: 63.4 $\to$ 56.2 and 60.9).
+\end{itemize}
+
+\subsection{Network size (reco hits)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{plots/size.pdf}
+\caption{The first paper's Figure 5: $1\sigma$ against hidden width (two hidden layers; none = no hidden layer; 3$\times$256 = three layers of 256), all $|\eta|$, for $\pT < 30$\,GeV
+(left) and $\pT \geq 135$\,GeV (right). Points: mean over 5 seeds; bars: lowest and highest seed. Gray band: plain fit $\pm$ its bootstrap standard error. Dashed: one deck network.}
+\label{fig:size}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The first paper's Table 5: bins better (mean over 5 seeds, range between seeds) / worse (mean) than the plain fit, of 100, against hidden width (two hidden layers unless stated).
+Loss: all three, $\pT$ target, mean over seeds.}
+\label{tab:size}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+hidden width & NN1 & NN2 & NN3 & all three & training loss & holdout loss \\
+\midrule
+\rawinput{table_size.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{DSP of each size tried (the first paper's rule: multiplications $\times$ 22/108, rounded up per network, NN1 once per hit; fit 392 in \texttt{lin.py}'s counting, five
+times with NN1 or NN2; NN2's extra solve not counted). --: not run.}
+\label{tab:sizedsp}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+hidden width & NN1 & NN2 & NN3 & all three \\
+\midrule
+\rawinput{pl_size_dsp.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item The largest networks tried: $512\times512$ (NN3 and all three) and three layers of 256 (NN3). For NN2, NN3 and all three none is better in more bins than $16\times16$ (NN1: 2.0 to 2.6 better at every size): NN3 34.4 bins at $16\times16$,
+  22.8 at $512\times512$; all three 57.2 against 51.6; NN2 54.8 against 51.4 at $256\times256$. The holdout loss of all three is lowest at $64\times64$ (0.743) and
+  $16\times16$ (0.748), so the larger networks do not generalise better.
+\item The cost grows with the square of the width: all three at $512\times512$ would take about 2.05 million DSPs, against 7,945 at $16\times16$.
+\item On the L1 stubs only $16\times16$ networks were trained.
+\end{itemize}
+
+\subsection{On the L1 stubs (follow-up)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/nets_stubs.pdf}
+\caption{Official L1 stubs: the gigafitter variants against each other. All use the Lorentz shift; the LUT and the networks are alternatives, each on the gigafitter without a
+correction. One network = mean over its 5 seeds; the band (often thinner than the line) runs from the lowest to the highest seed. NN1: added after the follow-up, same recipe.}
+\label{fig:netsstubs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/nets_kf.pdf}
+\caption{The same stubs: the gigafitter with its bias table and with all three networks, against the two CMS Kalman filters and the best possible.}
+\label{fig:netskf}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The follow-up's Table 2: official L1 stubs, $1\sigma$ in the lowest and highest $\pT$ bin, all $|\eta|$. DSP: per fit, as \texttt{kf-improve/cost.py} counts; each row
+counts one mode (4-parameter or $d_0$). Improved filter and Frankenstein: ours, not CMS's. One net: mean over 5 seeds. The NN1 row is added here: 5 fits + its networks, without the
+extra solve, as for NN2 (\texttt{evaluate\_nets.py} counts that solve too: 5,251). Network rows count the networks of all five parameters.}
+\label{tab:netsstubs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$\pT$ [\% of $\pT$]} & \multicolumn{2}{c}{$z_0$ [mm]} & \multicolumn{2}{c}{$\phi$ [mrad]} & \multicolumn{2}{c}{$d_0$ [\textmu m]} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+ & DSP & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 GeV \\
+\midrule
+\rawinput{fu_stubs.tex}
+gigafitter + NN1, one net (added here) & 4,586 & 1.46 & 3.27 & 2.59 & 1.24 & 1.344 & 0.084 & 524 & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{NN1 alone barely helps on stubs}: against the gigafitter without a correction it is better in 27.2 of the 112 bins of the 4-parameter fit ($\pT$, $z_0$, $\phi$, $\eta$; $d_0$ counted apart, of 28) and worse in 5.4; against the gigafitter with its bias
+  table it is better in 12.4 and worse in 23.2 ($d_0$: 3.0 better, 12.0 worse of 28), for 4,586 DSPs. At 2--5\,GeV $\pT$ is 1.46\,\% of $\pT$ with NN1 and 1.15\,\% with the bias table;
+  at $\geq 135$\,GeV 3.27 against 3.07\,\%. As on reco hits, the network on the individual hits is the least useful place.
+\item \textbf{How close the gigafitter variants are} (Figure~\ref{fig:netsstubs}): above 10\,GeV the bias table and the three networks lie on top of each other. At $\geq 135$\,GeV $\pT$ is
+  3.07\,\% with the bias table and 3.09--3.13\,\% with NN2, NN3 or all three, and $d_0$ is 85\um\ with the bias table against 90--91\um. The networks gain at low $\pT$: $z_0$ at 2--5\,GeV
+  2.66\,mm with the bias table, 1.75--1.90\,mm with a network; $\phi$ 1.32 against 1.03--1.07\,mrad.
+\item Against the gigafitter with its bias table, one NN2, NN3 or all-three network is better in 57.8 to 69.8 of the 112 bins of the 4-parameter fit and worse in 1.4 to 2.2 ($d_0$: 11.2 to 11.8 of 28 better, 3.4 to 3.8 worse).
+\item Every variant beats the official Kalman filter: the bias table in 92 of 112 bins (worse in 11), NN2, NN3 or all three in 102 to 106 (worse in at most 1; NN1: 87.2 better, 13.8 worse). None reaches our improved Kalman filter
+  with its bias table (NN2, NN3 or all three are worse in 71 to 84 bins, NN1 in 102.2).
+\item \textbf{Best configuration on stubs}: for the cost, the gigafitter with its bias table (265 DSPs per fit, 0 for the table). A network buys low-$\pT$ $z_0$, $\phi$ and $\eta$;
+  NN3 (1,700 DSPs) gets most of it, NN2 (at least 2,910) and all three (at least 7,606) a little more.
+\end{itemize}
+
+\subsection{Fixed point (follow-up, \texttt{stubs/fixedpoint/})}
+\begin{itemize}
+\item A numpy emulation of the gigafitter on stubs (FastFit seed outputs, 2 Gauss--Newton steps, beam row, Lorentz table, bias table) in signed fixed point, one binary point per
+  matrix entry: 22 to 36 bits per class (inputs: $r$ 24, $\phi$ 35, $z$ 22 bits) keep the float resolution, 0 of 112 bins (beam) and 0 of 28 ($d_0$) worse; no track saturates.
+\item The CMS stub format (DTC: $r$ 12, $\phi$ 15, $z$ 14 bits) is not enough here: 47 of 112 bins worse (worst +7.7\,\%). Uniform widths: 32 bits fails in beam mode, 36 passes.
+\item Firmware-level cost (DSP48E2 slices from the operand widths, same 22/108 sharing): 1,378 DSPs per fit, against 265 in the multiply count (350 for this dataflow at one slice
+  per multiply; the widths cost a factor 3.9). Latency about 1.5\,\textmu s at 360\,MHz (model, no synthesis). The improved Kalman filter needs a floating exponent instead
+  (\texttt{reco/kf-next/fixedpoint}: 762 DSPs).
+\end{itemize}
+
+\section{Not checked}
+\begin{itemize}
+\item The tracklet's seed in place of FastFit: not tested.
+\item One example each, chosen as the median $|\pT$ error$|$ of barrel tracks with 6 hits and true $\pT$ 40--60\,GeV (767 L1 muons, 519 reco tracks); other tracks differ.
+\item The L1 chain (DTC, tracklet, Kalman filter) is from the CMSSW code read in \texttt{reco/kf-firmware} and \texttt{reco/kf-compare}; 40\,MHz, 750\,kHz and the 2\,GeV bend cut are
+  the CMS Phase-2 design values, not checked here.
+\item Error variants: stubs only, no LUT, no networks; the reco-hit path was not rerun with changed errors.
+\item NN1 on stubs: the five $d_0$ trainings skipped 5 to 7 of 8,000 steps on a non-finite loss (the other networks skipped none). Cause (\texttt{stubs/nn1\_skips.md}):
+  on a few forward tracks ($|\eta|$ 1.7--2.1) NN1 moves the hits by under 2$\sigma$, the FastFit circle collapses (radius 15--28\,cm instead of 1.2--42\,m), and without the beam line
+  (free mode, $d_0$ only) the two Gauss--Newton steps diverge and the final solve fails. A guard (zero step where the solve fails) removes every skipped step; $d_0$ changes by
+  $+0.4\,\%$ (5-seed mean), within the seed spread, so the NN1 result above stands.
+\end{itemize}
+
+\section{Code}
+\begin{itemize}
+\item \texttt{stubs/pipeline\_examples.py} (cluster, \texttt{bash run.sh pipeline\_examples.py}): \texttt{pipeline.json}, \texttt{pl\_l1\_*}, \texttt{pl\_reco\_*}, \texttt{pl\_err.tex}. \texttt{make\_place\_tables.py} (local): \texttt{pl\_place\_*.tex}, \texttt{pl\_size\_dsp.tex}. \texttt{plot\_nets.py} (cluster): \texttt{plots/nets\_*.pdf}.
+\item Checks: step 2 of the L1 example equals the stored fit of that muon (to $10^{-14}$); the first row of Table~\ref{tab:err} equals the stored fit of every muon (difference 0).
+\end{itemize}
+
+\end{document}

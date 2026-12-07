@@ -1,0 +1,17 @@
+500 train 1.4256 hold 1.4490 hold s68 0.1896  40s
+1000 train 1.1472 hold 1.1709 hold s68 0.1816  82s
+1500 train 1.1559 hold 1.1486 hold s68 0.1764  124s
+2000 train 1.1104 hold 1.1254 hold s68 0.1746  167s
+2500 train 1.1165 hold 1.1223 hold s68 0.1742  209s
+3000 train 1.0861 hold 1.1158 hold s68 0.1743  251s
+3500 train 1.1676 hold 1.1179 hold s68 0.1739  293s
+4000 train 1.1248 hold 1.1118 hold s68 0.1734  336s
+4500 train 1.0922 hold 1.1108 hold s68 0.1748  378s
+5000 train 1.1163 hold 1.1112 hold s68 0.1746  420s
+5500 train 1.1030 hold 1.1085 hold s68 0.1742  462s
+6000 train 1.0965 hold 1.1087 hold s68 0.1736  505s
+6500 train 1.0883 hold 1.1086 hold s68 0.1738  547s
+7000 train 1.0916 hold 1.1071 hold s68 0.1739  589s
+7500 train 1.0643 hold 1.1067 hold s68 0.1742  628s
+8000 train 1.0760 hold 1.1067 hold s68 0.1741  668s
+{"cfg": "123", "target": "phi", "hidden": [16, 16], "seed": 4, "lr": 0.003, "steps": 8000, "mults": {"nn1": 560, "nn2": 1552, "nn3": 1408}, "nhits": 5.744349343994594, "n_train": 354973, "skipped": 0, "mode": "beam", "n_hold": 39498, "NS": 6, "train_loop_s": 663.1115322113037, "s_per_1000_steps": 82.88894152641296, "gpu_max_allocated_MB": 1554.773504, "gpu_max_reserved_MB": 1631.584256, "train_loss": 1.5482051035809192, "train_bad": 0, "hold_loss": 1.1066502434884704, "hold_bad": 23, "hold_s68": 0.17413622694873893, "test_loss": 1.100392206370759, "test_bad": 19, "test_s68": 0.1743618520438261, "pu_loss": 1.1315565623855803, "pu_bad": 12, "pu_s68": 0.17610647554973266, "time_s": 671.1156985759735}

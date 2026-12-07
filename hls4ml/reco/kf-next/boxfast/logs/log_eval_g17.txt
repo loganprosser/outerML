@@ -1,0 +1,14 @@
+beam {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 355180, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39486, 'n_common': 39447}
+   bf ep/tab/both/lut0.25 it1 + LUT vs improved KF + LUT {'W': 40, 'T': 72, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs kf-holistic final + test-fitted LUT {'W': 45, 'T': 67, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs gigafit + Lorentz + LUT {'W': 110, 'T': 2, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs official KF {'W': 108, 'T': 4, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs box sampler eps0.1 + LUT {'W': 4, 'T': 106, 'L': 2}
+   bf ep/tab/both/lut0.25 it1 + LUT vs holistic Gaussian (rerun) + LUT {'W': 47, 'T': 65, 'L': 0}
+free {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 167227, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39616, 'n_common': 39616}
+   bf ep/tab/both/lut0.25 it1 + LUT vs improved KF + LUT {'W': 5, 'T': 23, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs kf-holistic final + test-fitted LUT {'W': 7, 'T': 21, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs gigafit + Lorentz + LUT {'W': 28, 'T': 0, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs official KF {'W': 27, 'T': 1, 'L': 0}
+   bf ep/tab/both/lut0.25 it1 + LUT vs box sampler eps0.1 + LUT {'W': 0, 'T': 27, 'L': 1}
+   bf ep/tab/both/lut0.25 it1 + LUT vs holistic Gaussian (rerun) + LUT {'W': 8, 'T': 20, 'L': 0}

@@ -1,0 +1,31 @@
+5966 tracks, coll 0
+k4c  F1 smo 18 state 16                               bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  F1 smo 20 state 16                               bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  F1 smo 22 state 16                               bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  F1 smo 24 state 16                               bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  F1 smo 20 state 20                               bad(>1.02)   2  worst c 1.038 eta 1.010 phi 1.052 z0 1.014
+k4c  F1 smo 24 state 20                               bad(>1.02)   2  worst c 1.038 eta 1.010 phi 1.052 z0 1.014
+k4c  F1 smo 24 state 24                               bad(>1.02)   2  worst c 1.038 eta 1.010 phi 1.052 z0 1.014
+k4c  F3 smo fx 36 state fx 28                         bad(>1.02)   1  worst c 1.031 eta 1.009 phi 1.017 z0 1.017
+k4c  F3 smo fx 44 state fx 28                         bad(>1.02)   1  worst c 1.031 eta 1.009 phi 1.017 z0 1.017
+k4c  F3 smo fx 44 state fx 36                         bad(>1.02)   1  worst c 1.031 eta 1.009 phi 1.017 z0 1.017
+rts  F1 smo 18 state 16                               bad(>1.02)  75  worst c 1.344 eta 1.294 phi 1.151 z0 1.205
+rts  F1 smo 20 state 16                               bad(>1.02)  29  worst c 1.108 eta 1.059 phi 1.013 z0 1.129
+rts  F1 smo 22 state 16                               bad(>1.02)   7  worst c 1.031 eta 1.044 phi 1.022 z0 1.011
+rts  F1 smo 24 state 16                               bad(>1.02)   2  worst c 1.030 eta 1.012 phi 1.008 z0 1.022
+rts  F1 smo 20 state 20                               bad(>1.02)  33  worst c 1.065 eta 1.073 phi 1.017 z0 1.129
+rts  F1 smo 24 state 20                               bad(>1.02)   2  worst c 1.034 eta 1.012 phi 1.008 z0 1.022
+rts  F1 smo 24 state 24                               bad(>1.02)   1  worst c 1.034 eta 1.012 phi 1.008 z0 1.014
+rts  F3 smo fx 36 state fx 28                         bad(>1.02)   0  worst c 1.006 eta 1.018 phi 1.011 z0 1.017
+rts  F3 smo fx 44 state fx 28                         bad(>1.02)   0  worst c 1.006 eta 1.018 phi 1.011 z0 1.017
+rts  F3 smo fx 44 state fx 36                         bad(>1.02)   0  worst c 1.005 eta 1.018 phi 1.011 z0 1.017
+b1   F1 smo 18 state 16                               bad(>1.02)   3  worst c 1.009 eta 1.038 phi 1.020 z0 1.020
+b1   F1 smo 20 state 16                               bad(>1.02)   1  worst c 1.011 eta 1.028 phi 1.018 z0 1.017
+b1   F1 smo 22 state 16                               bad(>1.02)   2  worst c 1.010 eta 1.051 phi 1.021 z0 1.019
+b1   F1 smo 24 state 16                               bad(>1.02)   2  worst c 1.011 eta 1.056 phi 1.022 z0 1.012
+b1   F1 smo 20 state 20                               bad(>1.02)   1  worst c 1.011 eta 1.028 phi 1.017 z0 1.017
+b1   F1 smo 24 state 20                               bad(>1.02)   1  worst c 1.011 eta 1.056 phi 1.019 z0 1.010
+b1   F1 smo 24 state 24                               bad(>1.02)   1  worst c 1.011 eta 1.056 phi 1.019 z0 1.010
+b1   F3 smo fx 36 state fx 28                         bad(>1.02)   5  worst c 1.021 eta 1.026 phi 1.025 z0 1.023
+b1   F3 smo fx 44 state fx 28                         bad(>1.02)   6  worst c 1.021 eta 1.026 phi 1.025 z0 1.025
+b1   F3 smo fx 44 state fx 36                         bad(>1.02)   6  worst c 1.021 eta 1.027 phi 1.025 z0 1.025

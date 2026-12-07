@@ -1,0 +1,2 @@
+queue_claim.sh: line 13: syntax error near unexpected token `done'
+queue_claim.sh: line 13: `done < ${JOBS:-jobs.txt}'

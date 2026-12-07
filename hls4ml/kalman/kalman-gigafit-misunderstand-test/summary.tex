@@ -1,0 +1,34 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=1.0cm,top=0.8cm,bottom=0.8cm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,enumitem,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newcommand{\um}{\,\textmu m}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textbf{Where the network sits in the track fit, and what it learns there}}\\[1pt]
+{\small Improved Kalman fit on the official L1 stubs (CMSSW\_17\_0\_0). Training 394,678 prompt + 185,750 displaced muons; test gun17 (39,486; 39,616 for $d_0$).
+1$\sigma$ resolution $=\tfrac12(P_{84.13}-P_{15.87})$ of $x_\mathrm{pred}-x_\mathrm{true}$; the 0-DSP bias table (LUT) is on every row.}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.32cm, box/.style={draw,rounded corners=2pt,inner sep=3pt,font=\footnotesize,align=center},
+  nn/.style={box,fill=blue!8,draw=blue!60}, >={Stealth[length=4pt]}]
+\node[box] (h) {stubs\\[-1pt]\scriptsize(Lorentz-corrected,\\[-2pt]\scriptsize bend pseudo-hit)};
+\node[nn,right=of h] (n1) {\textbf{NN1}\\[-1pt]\scriptsize per stub: offset,\\[-2pt]\scriptsize error scale};
+\node[box,right=of n1] (f1) {fit 1\\[-1pt]\scriptsize weighted least squares\\[-2pt]\scriptsize (no scattering)};
+\node[nn,right=of f1] (n2) {\textbf{NN2}\\[-1pt]\scriptsize error + scattering scales,\\[-2pt]\scriptsize own estimate};
+\node[box,right=of n2] (f2) {fit 2\\[-1pt]\scriptsize improved Kalman fit\\[-2pt]\scriptsize (scattering, beam line)};
+\node[nn,right=of f2] (n3) {\textbf{NN3}\\[-1pt]\scriptsize correction of\\[-2pt]\scriptsize the parameter};
+\node[box,right=of n3] (o) {$z_0,\phi,p_T,\eta$\\[-1pt]$d_0$};
+\foreach \a/\b in {h/n1,n1/f1,f1/n2,n2/f2,f2/n3,n3/o} \draw[->] (\a) -- (\b);
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+{\footnotesize Both fits are the improved Kalman fit's own algebra in torch (equal to it within $10^{-8}\sigma$); nets trained end to end through them, one pipeline per parameter, Gaussian likelihood; a net switched off passes its input unchanged.}
+
+\input{body.tex}
+
+\end{document}

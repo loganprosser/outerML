@@ -1,0 +1,22 @@
+parity {"variant": "U0", "tracks": 12126, "lin_failed": 0, "median_sigma": 2.0275363443412557e-07, "p99_sigma": 1.662132833325941e-05, "max_sigma": 0.2233113285463114, "n_above_1e3_sigma": 19}
+parity {"variant": "U1", "tracks": 12126, "lin_failed": 0, "median_sigma": 1.0019444768685553e-06, "p99_sigma": 4.058345038957099e-05, "max_sigma": 0.19838966380157835, "n_above_1e3_sigma": 21}
+parity {"variant": "U2", "tracks": 12126, "lin_failed": 0, "median_sigma": 3.879571050630005e-05, "p99_sigma": 0.0150066000765811, "max_sigma": 115.48797050524311, "n_above_1e3_sigma": 1875, "removal_tracks_lin": 1933, "removal_tracks_mine": 1933, "removal_decision_differs": 0, "n_above_1e3_sigma_with_same_decision": 1875}
+parity {"variant": "U2L", "tracks": 12126, "lin_failed": 0, "median_sigma": 4.28521691087716e-06, "p99_sigma": 0.016098593939498883, "max_sigma": 25.738021690445557, "n_above_1e3_sigma": 1491, "removal_tracks_lin": 914, "removal_tracks_mine": 914, "removal_decision_differs": 0, "n_above_1e3_sigma_with_same_decision": 1491}
+parity {"variant": "U4", "tracks": 12126, "lin_failed": 0, "median_sigma": 7.291043431200424e-06, "p99_sigma": 0.011898074142438621, "max_sigma": 31.975826998752257, "n_above_1e3_sigma": 1612, "removal_tracks_lin": 1196, "removal_tracks_mine": 1196, "removal_decision_differs": 0, "n_above_1e3_sigma_with_same_decision": 1612}
+parity {"variant": "U4b", "tracks": 12126, "lin_failed": 0, "median_sigma": 4.392835798529102e-05, "p99_sigma": 0.012857355771948504, "max_sigma": 36.82842953165133, "n_above_1e3_sigma": 1862, "removal_tracks_lin": 2081, "removal_tracks_mine": 2081, "removal_decision_differs": 0, "n_above_1e3_sigma_with_same_decision": 1862}
+jacobian 4.514897833260651e-14
+U0 test_disp 1 sigma: {'d0': 147.0814, 'z0': 1.6487, 'phi': 0.671, 'pt': 3.7223, 'eta': 21.8508}
+U1 test_disp 1 sigma: {'d0': 141.1386, 'z0': 1.6337, 'phi': 0.6777, 'pt': 3.4983, 'eta': 21.6191}
+U2 test_disp 1 sigma: {'d0': 112.1847, 'z0': 1.4853, 'phi': 0.5188, 'pt': 3.0238, 'eta': 20.1333}
+U1 tracks above 1e-3 / 1e-2 / 1e-1 / 1 sigma: [np.int64(21), np.int64(11), np.int64(2), np.int64(0)] max 0.19838966380157835
+  track 269 diff sigma 0.19838966380157835 hits 12 pt 16.411303 eta 1.199914 lin chi max None drop None sd d0 um 140.49235598314596
+  track 3930 diff sigma 0.1198170364262168 hits 12 pt 83.60021 eta 1.1996169 lin chi max None drop None sd d0 um 147.3181745949887
+  track 7726 diff sigma 0.0807621083201506 hits 10 pt 30.79122 eta 1.2131371 lin chi max None drop None sd d0 um 429.325668251936
+  track 2648 diff sigma 0.062328209090984056 hits 12 pt 73.79801 eta 0.7317944 lin chi max None drop None sd d0 um 10.675096445035894
+  track 23 diff sigma 0.05470220169994061 hits 10 pt 67.54319 eta 1.4047773 lin chi max None drop None sd d0 um 266.0628912825027
+U2 tracks above 1e-3 / 1e-2 / 1e-1 / 1 sigma: [np.int64(1875), np.int64(210), np.int64(8), np.int64(2)] max 115.48797050524311
+  track 10935 diff sigma 115.48797050524311 hits 10 pt 55.478436 eta 1.9213092 lin chi max 207009916240.39127 drop 9.0 sd d0 um 157.97423322521422
+  track 2648 diff sigma 17.593042912295655 hits 12 pt 73.79801 eta 0.7317944 lin chi max 304664496675.164 drop 5.0 sd d0 um 62.383034435033984
+  track 9316 diff sigma 0.23172074954948177 hits 8 pt 32.42206 eta 2.152622 lin chi max 5.454179138160284 drop -1.0 sd d0 um 170.65286296008452
+  track 6085 diff sigma 0.2187639707963703 hits 10 pt 54.32845 eta 1.3695078 lin chi max 6.974316813404628 drop -1.0 sd d0 um 89.50278522268948
+  track 8378 diff sigma 0.14962266782218725 hits 10 pt 35.348606 eta 1.8790601 lin chi max 9.90751354302026 drop -1.0 sd d0 um 129.77042852071725

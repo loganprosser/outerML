@@ -1,0 +1,8 @@
+test_prompt: 12126 rows, hits/track 10.402 (lower 5.203); lower hits vs manual-gigafitter: max |diff| 0.00e+00 cm, tracks with a different hit count 0, with |diff| > 1e-9 cm 0
+  lin.py fits failed: u1 0, u2 0, l2r 0; U2 removed a hit on 0.159 of tracks
+test_disp: 12126 rows, hits/track 10.402 (lower 5.203); lower hits vs manual-gigafitter: max |diff| 0.00e+00 cm, tracks with a different hit count 0, with |diff| > 1e-9 cm 0
+  lin.py fits failed: u1 0, u2 0, l2r 0; U2 removed a hit on 0.159 of tracks
+hold_disp: 4850 rows, hits/track 10.355 (lower 5.180); lower hits vs manual-gigafitter: max |diff| 0.00e+00 cm, tracks with a different hit count 0, with |diff| > 1e-9 cm 0
+train_disp: 1397056 rows, hits/track 10.383 (lower 5.194); lower hits vs manual-gigafitter: max |diff| 0.00e+00 cm, tracks with a different hit count 0, with |diff| > 1e-9 cm 0
+test_prompt_oneper: 12126 rows, lower hits/track 6.078 (reco-allhits: 6.08), all hits 11.276, max lower 9, fits failed u4 0 u4b 0
+test_disp_oneper: 12126 rows, lower hits/track 6.078 (reco-allhits: 6.08), all hits 11.276, max lower 9, fits failed u4 0 u4b 0

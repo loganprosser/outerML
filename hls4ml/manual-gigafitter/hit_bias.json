@@ -1,0 +1,27 @@
+{
+ "2S|barrel flat": {
+  "n": 16877,
+  "median_across_um": 0.6256564120136557,
+  "median_along_um": -533.14208984375
+ },
+ "2S|disk": {
+  "n": 8703,
+  "median_across_um": 0.6660373037448153,
+  "median_along_um": -1588.5917806538962
+ },
+ "PS|barrel flat": {
+  "n": 7637,
+  "median_across_um": 0.6161831629469968,
+  "median_along_um": -35.78186035156249
+ },
+ "PS|barrel tilted": {
+  "n": 15083,
+  "median_across_um": -0.12307052347340468,
+  "median_along_um": -11.405944824218748
+ },
+ "PS|disk": {
+  "n": 14796,
+  "median_across_um": -0.08906459953550439,
+  "median_along_um": 15.698471992351415
+ }
+}

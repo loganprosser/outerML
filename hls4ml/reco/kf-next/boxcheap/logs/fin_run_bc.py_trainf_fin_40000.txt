@@ -1,0 +1,2 @@
+trainf 40000 jobs 6 rows
+coll 1 NaN fraction per row: [0.0058 0.0058 0.0058 0.0058 0.0058 0.0058]

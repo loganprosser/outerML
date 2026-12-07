@@ -1,0 +1,4 @@
+coll 0: muons compared 494 of 500, max |diff| per param (c, eta, phi, d0, z0): [0. 0. 0. 0. 0.] NaN pattern equal: True
+coll 1: muons compared 495 of 500, max |diff| per param (c, eta, phi, d0, z0): [0. 0. 0. 0. 0.] NaN pattern equal: True
+stored kf-holistic final, coll 0: compared 494, max |diff| [0. 0. 0. 0. 0.]
+stored kf-holistic final, coll 1: compared 495, max |diff| [0. 0. 0. 0. 0.]

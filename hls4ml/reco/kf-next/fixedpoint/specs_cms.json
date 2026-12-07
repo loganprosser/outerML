@@ -1,0 +1,1 @@
+[{"name": "float", "spec": {}, "hk": null}, {"name": "CMS widths start", "spec": {"in": ["fx", 20], "proc": ["fx", 18], "state": ["fx", 18], "cov": ["fx", 20], "S": ["fx", 27], "inv": ["fl", 18], "gain": ["fx", 18], "smo": ["fx", 20], "ep": ["fx", 18]}, "hk": [-5, -15, -5], "rc": {"A": 10, "nr": 1, "nrw": 20, "tw": 16}}]

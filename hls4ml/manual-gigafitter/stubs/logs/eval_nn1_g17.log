@@ -1,0 +1,105 @@
+{
+ "beam": {
+  "mean_stubs": 5.741579293926962,
+  "mults_2steps": 1298.8327001975385,
+  "dsp_2steps": 265,
+  "mults_3steps": 1948.2490502963078,
+  "dsp_3steps": 397
+ },
+ "free": {
+  "mean_stubs": 5.753533925686591,
+  "mults_2steps": 1299.199717285945,
+  "dsp_2steps": 265,
+  "mults_3steps": 1948.7995759289179,
+  "dsp_3steps": 397
+ },
+ "lin_py_odr_2steps_dsp": 392,
+ "kf_improve_reference_dsp": {
+  "improved KF (K4', outside-in only)": 185,
+  "improved KF (K4, with smoother)": 308,
+  "holistic GN with kink priors, 2 steps": 683,
+  "GN without kink priors, 2 steps (W + Lorentz + bend)": 496
+ }
+}
+beam common 39447 without nets 39447 incomplete 0
+   NN1 16x16, one net (mean over seeds) vs official KF {'W': '87.2', 'T': '11.0', 'L': '13.8'}
+   NN1 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '9.8', 'L': '102.2'}
+   NN1 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '27.2', 'T': '79.4', 'L': '5.4'}
+   NN1 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '12.4', 'T': '76.4', 'L': '23.2'}
+   NN1 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '4.0', 'L': '108.0'}
+   NN1 16x16, 5-seed mean prediction vs official KF {'W': 88, 'T': 10, 'L': 14}
+   NN1 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 10, 'L': 102}
+   NN1 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 25, 'T': 81, 'L': 6}
+   NN1 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 13, 'T': 74, 'L': 25}
+   NN1 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 3, 'L': 109}
+   NN2 16x16, one net (mean over seeds) vs official KF {'W': '105.0', 'T': '7.0', 'L': '0.0'}
+   NN2 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '34.6', 'L': '77.4'}
+   NN2 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '73.2', 'T': '38.8', 'L': '0.0'}
+   NN2 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '58.4', 'T': '52.0', 'L': '1.6'}
+   NN2 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '23.4', 'L': '88.6'}
+   NN2 16x16, 5-seed mean prediction vs official KF {'W': 106, 'T': 6, 'L': 0}
+   NN2 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 36, 'L': 76}
+   NN2 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 77, 'T': 35, 'L': 0}
+   NN2 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 65, 'T': 46, 'L': 1}
+   NN2 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 25, 'L': 87}
+   NN3 16x16, one net (mean over seeds) vs official KF {'W': '102.2', 'T': '8.8', 'L': '1.0'}
+   NN3 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '27.6', 'L': '84.4'}
+   NN3 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '72.4', 'T': '39.6', 'L': '0.0'}
+   NN3 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '57.8', 'T': '52.0', 'L': '2.2'}
+   NN3 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '13.8', 'L': '98.2'}
+   NN3 16x16, 5-seed mean prediction vs official KF {'W': 102, 'T': 9, 'L': 1}
+   NN3 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 35, 'L': 77}
+   NN3 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 78, 'T': 34, 'L': 0}
+   NN3 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 64, 'T': 46, 'L': 2}
+   NN3 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 17, 'L': 95}
+   NN123 16x16, one net (mean over seeds) vs official KF {'W': '106.4', 'T': '5.6', 'L': '0.0'}
+   NN123 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.2', 'T': '40.8', 'L': '71.0'}
+   NN123 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '82.8', 'T': '29.2', 'L': '0.0'}
+   NN123 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '69.8', 'T': '40.8', 'L': '1.4'}
+   NN123 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '29.0', 'L': '83.0'}
+   NN123 16x16, 5-seed mean prediction vs official KF {'W': 108, 'T': 4, 'L': 0}
+   NN123 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 41, 'L': 71}
+   NN123 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 87, 'T': 25, 'L': 0}
+   NN123 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 75, 'T': 35, 'L': 2}
+   NN123 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 32, 'L': 80}
+free common 39616 without nets 39616 incomplete 0
+   NN1 16x16, one net (mean over seeds) vs official KF {'W': '21.0', 'T': '3.4', 'L': '3.6'}
+   NN1 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '0.0', 'L': '28.0'}
+   NN1 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '6.8', 'T': '21.2', 'L': '0.0'}
+   NN1 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '3.0', 'T': '13.0', 'L': '12.0'}
+   NN1 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '0.0', 'L': '28.0'}
+   NN1 16x16, 5-seed mean prediction vs official KF {'W': 21, 'T': 4, 'L': 3}
+   NN1 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 0, 'L': 28}
+   NN1 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 6, 'T': 22, 'L': 0}
+   NN1 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 3, 'T': 13, 'L': 12}
+   NN1 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 0, 'L': 28}
+   NN2 16x16, one net (mean over seeds) vs official KF {'W': '27.0', 'T': '1.0', 'L': '0.0'}
+   NN2 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '7.4', 'L': '20.6'}
+   NN2 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '14.0', 'T': '14.0', 'L': '0.0'}
+   NN2 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '11.8', 'T': '12.8', 'L': '3.4'}
+   NN2 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '3.6', 'L': '24.4'}
+   NN2 16x16, 5-seed mean prediction vs official KF {'W': 27, 'T': 1, 'L': 0}
+   NN2 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 8, 'L': 20}
+   NN2 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 15, 'T': 13, 'L': 0}
+   NN2 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 12, 'T': 13, 'L': 3}
+   NN2 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 4, 'L': 24}
+   NN3 16x16, one net (mean over seeds) vs official KF {'W': '27.0', 'T': '1.0', 'L': '0.0'}
+   NN3 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '7.8', 'L': '20.2'}
+   NN3 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '13.0', 'T': '15.0', 'L': '0.0'}
+   NN3 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '11.2', 'T': '13.0', 'L': '3.8'}
+   NN3 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '2.6', 'L': '25.4'}
+   NN3 16x16, 5-seed mean prediction vs official KF {'W': 27, 'T': 1, 'L': 0}
+   NN3 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 8, 'L': 20}
+   NN3 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 13, 'T': 15, 'L': 0}
+   NN3 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 12, 'T': 12, 'L': 4}
+   NN3 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 3, 'L': 25}
+   NN123 16x16, one net (mean over seeds) vs official KF {'W': '27.2', 'T': '0.8', 'L': '0.0'}
+   NN123 16x16, one net (mean over seeds) vs improved KF + LUT {'W': '0.0', 'T': '7.8', 'L': '20.2'}
+   NN123 16x16, one net (mean over seeds) vs gigafit + Lorentz {'W': '13.8', 'T': '14.2', 'L': '0.0'}
+   NN123 16x16, one net (mean over seeds) vs gigafit + Lorentz + LUT {'W': '11.8', 'T': '12.6', 'L': '3.6'}
+   NN123 16x16, one net (mean over seeds) vs Frankenstein c 16x16 {'W': '0.0', 'T': '2.8', 'L': '25.2'}
+   NN123 16x16, 5-seed mean prediction vs official KF {'W': 28, 'T': 0, 'L': 0}
+   NN123 16x16, 5-seed mean prediction vs improved KF + LUT {'W': 0, 'T': 8, 'L': 20}
+   NN123 16x16, 5-seed mean prediction vs gigafit + Lorentz {'W': 15, 'T': 13, 'L': 0}
+   NN123 16x16, 5-seed mean prediction vs gigafit + Lorentz + LUT {'W': 14, 'T': 10, 'L': 4}
+   NN123 16x16, 5-seed mean prediction vs Frankenstein c 16x16 {'W': 0, 'T': 3, 'L': 25}

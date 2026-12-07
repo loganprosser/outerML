@@ -1,0 +1,56 @@
+{
+ "O5 (official model, 5 par), 3D-hit form, 2 linearisations": {
+  "per_hit": 165,
+  "mults": 1722.1,
+  "dsp": 351
+ },
+ "O4 (official model, 4 par), 3D-hit form, 2 linearisations": {
+  "per_hit": 129,
+  "mults": 1347.5,
+  "dsp": 275
+ },
+ "I1 (improved, 1 linearisation), 3D-hit form": {
+  "per_hit": 179,
+  "mults": 936.4,
+  "dsp": 191
+ },
+ "I2 (improved, 2 linearisations), 3D-hit form": {
+  "per_hit": 179,
+  "mults": 1867.8,
+  "dsp": 381
+ },
+ "gigafit fit 2 (2 GN steps), cost.py counting (88 + 11 per hit, 80 per solve), 5.203 hits": {
+  "mults": 1190.3,
+  "dsp": 243
+ },
+ "gigafit 1 GN step, cost.py counting, 5.203 hits": {
+  "mults": 595.1,
+  "dsp": 122
+ },
+ "gigafit fit 2 (2 GN steps), lin.py counting (150 per hit, 60 per solve), 5.203 hits": {
+  "mults": 1681.0,
+  "dsp": 343
+ },
+ "gigafit fit 2 (2 GN steps), lin.py counting, 6 hits (lin.json: 392 DSP, the figure in the paper tables)": {
+  "mults": 1920,
+  "dsp": 392
+ },
+ "gigafit 1 GN step, lin.py counting, 5.203 hits": {
+  "mults": 840.5,
+  "dsp": 172
+ },
+ "I2, 3D-hit form, 6 hits": {
+  "mults": 2153,
+  "dsp": 439
+ },
+ "O5 sparse stub form, 2 linearisations": {
+  "mults_per_update": 93.0,
+  "mults": 972.8,
+  "dsp": 199
+ },
+ "O4 sparse stub form, 2 linearisations": {
+  "mults_per_update": 66.0,
+  "mults": 691.8,
+  "dsp": 141
+ }
+}

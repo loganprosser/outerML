@@ -1,0 +1,6 @@
+coll 0 k4c: 39486/40000 compared, NaN pattern equal True; max|diff| c 1.12e-11, eta 4.3e-12, phi 9.22e-13, d0 7.28e-12, z0 3.31e-10; 99.9 pct 1.5e-12, 1.3e-12, 2e-13, 3.6e-12, 1.1e-10
+coll 0 rts: 39486/40000 compared, NaN pattern equal True; max|diff| c 2.25e-11, eta 9.55e-11, phi 9.46e-13, d0 7.28e-12, z0 1.48e-09; 99.9 pct 4.5e-12, 1.7e-11, 1.8e-13, 3.6e-12, 5.8e-10
+coll 0 b1: 39486/40000 compared, NaN pattern equal True; max|diff| c 1.59e-08, eta 1.14e-08, phi 1.33e-09, d0 3.11e-09, z0 7.01e-07; 99.9 pct 1.3e-09, 1.7e-09, 1.7e-10, 8.5e-11, 1.4e-07
+coll 1 k4c: 39616/40000 compared, NaN pattern equal True; max|diff| c 1.28e-11, eta 2.11e-11, phi 4.93e-12, d0 1.86e-09, z0 9.14e-10; 99.9 pct 1.3e-12, 1e-12, 6.2e-13, 1.4e-11, 7.9e-11
+coll 1 rts: 39616/40000 compared, NaN pattern equal True; max|diff| c 1.47e-11, eta 1.91e-11, phi 9.17e-13, d0 1.86e-09, z0 9.87e-10; 99.9 pct 4.9e-12, 9.1e-12, 3.8e-13, 7.3e-12, 2.8e-10
+coll 1 b1: 39616/40000 compared, NaN pattern equal True; max|diff| c 2.17e-08, eta 6.31e-09, phi 7.56e-09, d0 1.16e-07, z0 5.75e-07; 99.9 pct 1.5e-09, 1.6e-09, 6.3e-10, 1.1e-08, 1.3e-07

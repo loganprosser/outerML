@@ -1,0 +1,37 @@
+{
+ "mode": "free",
+ "tol": 0,
+ "boot_B": 100,
+ "FX_PQ": 100.0,
+ "widths": {
+  "hit": 20,
+  "arg": 31,
+  "pos": 29,
+  "res": 32,
+  "W": 27,
+  "J": 32,
+  "WJ": 32,
+  "N": 33,
+  "schur": 30,
+  "sN": 33,
+  "piv": 30,
+  "L": 33,
+  "y": 32,
+  "dp": 23,
+  "par": 29,
+  "s": 32,
+  "in_r": 21,
+  "in_phi": 30,
+  "in_z": 20,
+  "lor": 27
+ },
+ "lut": {
+  "A_trig": 14,
+  "F_trig": 34,
+  "A_rcp": 14,
+  "F_rcp": 34,
+  "nr": 1,
+  "interp": true
+ },
+ "note": "recovered from the log's last pass line (scan.py json dump failed on the saturation counters)"
+}

@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 0.7987 hold 0.7841 hold s68 23.85  42s
+1000 train 0.6501 hold 0.6550 hold s68 22.08  84s
+1500 train 0.6091 hold 0.6306 hold s68 21.72  125s
+2000 train 0.5705 hold 0.6189 hold s68 21.7  167s
+2500 train 0.5860 hold 0.6188 hold s68 21.68  208s
+3000 train 0.5589 hold 0.6157 hold s68 21.6  250s
+3500 train 0.5912 hold 0.6211 hold s68 21.47  291s
+4000 train 0.5607 hold 0.6204 hold s68 21.54  333s
+4500 train 0.5977 hold 0.6228 hold s68 21.56  374s
+5000 train 0.5834 hold 0.6237 hold s68 21.54  415s
+5500 train 0.5688 hold 0.6300 hold s68 21.63  456s
+6000 train 0.6057 hold 0.6205 hold s68 21.54  498s
+6500 train 0.5860 hold 0.6196 hold s68 21.63  539s
+7000 train 0.5712 hold 0.6226 hold s68 21.66  581s
+7500 train 0.5652 hold 0.6214 hold s68 21.6  622s
+8000 train 0.5483 hold 0.6210 hold s68 21.63  661s
+{"cfg": "123", "target": "eta", "hidden": [16, 16], "seed": 3, "lr": 0.003, "steps": 8000, "mults": {"nn1": 560, "nn2": 1552, "nn3": 1408}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.5885405359261658, "train_bad": 0, "hold_loss": 0.6157003719808157, "hold_bad": 13, "hold_s68": 21.595501529601663, "test_loss": 0.6149738313869216, "test_bad": 29, "test_s68": 20.977352315915063, "time_s": 662.783191204071}

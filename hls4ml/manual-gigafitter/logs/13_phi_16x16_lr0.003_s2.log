@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 1.1355 hold 1.1478 hold s68 0.6879  32s
+1000 train 0.8599 hold 0.9217 hold s68 0.6423  63s
+1500 train 0.8459 hold 0.8703 hold s68 0.6424  93s
+2000 train 0.8392 hold 0.8312 hold s68 0.6449  123s
+2500 train 0.8014 hold 0.8122 hold s68 0.6443  154s
+3000 train 0.7361 hold 0.7945 hold s68 0.6262  184s
+3500 train 0.7186 hold 0.7796 hold s68 0.6247  215s
+4000 train 0.7728 hold 0.7779 hold s68 0.6148  245s
+4500 train 0.7420 hold 0.7723 hold s68 0.6073  275s
+5000 train 0.7719 hold 0.7717 hold s68 0.6011  306s
+5500 train 0.7409 hold 0.7701 hold s68 0.6132  336s
+6000 train 0.7738 hold 0.7690 hold s68 0.5932  366s
+6500 train 0.7596 hold 0.7691 hold s68 0.5898  397s
+7000 train 0.7678 hold 0.7673 hold s68 0.589  427s
+7500 train 0.7804 hold 0.7665 hold s68 0.5961  458s
+8000 train 0.7670 hold 0.7663 hold s68 0.5925  487s
+{"cfg": "13", "target": "phi", "hidden": [16, 16], "seed": 2, "lr": 0.003, "steps": 8000, "mults": {"nn1": 560, "nn3": 1408}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.7367712698355181, "train_bad": 0, "hold_loss": 0.7662902565249218, "hold_bad": 13, "hold_s68": 0.5925455467141448, "test_loss": 0.7708955112935988, "test_bad": 29, "test_s68": 0.5845216907820048, "time_s": 488.4506571292877}

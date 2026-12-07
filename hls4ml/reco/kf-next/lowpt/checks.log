@@ -1,0 +1,11 @@
+mat_A row 'base' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+mat2_A row 'base' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+rep_A row 'real' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+mat_B row 'base' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+mat2_B row 'base' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+rep_B row 'real' vs kf-holistic final: max |difference| per parameter [0. 0. 0. 0. 0.]
+A: stubs of the official tracks whose detId is a lower-sensor simhit detId of the same muon: 227230 of 227230
+B: stubs of the official tracks whose detId is a lower-sensor simhit detId of the same muon: 227412 of 227414
+A: median actual / field-predicted turn on OT segments with |prediction| > 1 mrad: 1.00009 (113934 segments)
+B: median actual / field-predicted turn on OT segments with |prediction| > 1 mrad: 1.00015 (67845 segments)
+muons 40000 with fit and truth 39486 | max |pT(TP) - pT(SimTrack)| / pT: 1.1919773723612082e-07

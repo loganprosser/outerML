@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,tikz,enumitem,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\pT}{p_T}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % plain TeX input: \input inside a tabular breaks \bottomrule
+
+\title{Where to place a neural-network correction\\in the weighted track fit of outer-tracker reco hits}
+\author{Logan Austin Prosser \and Claude Opus 5.5 (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The fit studied here takes the reco hits of a track through FastFit, a least-squares circle and line fit, and then two Gauss--Newton steps of a helix fit weighted by the hit error matrices.
+We place a small neural network at each of three points in this chain (on the individual hits, between the two fits, after the fit) and in every combination of them, and train each
+configuration end to end through both fits, five times with different seeds. Of the three single placements, a $16\times16$ network between the two fits gives the largest gain: averaged over the seeds it is better than
+the plain fit in 54.8 of 100 (parameter, $\pT$, $|\eta|$) cells and worse in none, with $d_0$ improving from 147.1 to 124.2\um, $\phi$ from 0.671 to 0.549\,mrad and the $\pT$ resolution
+from 3.72 to 3.14\,\% of $\pT$; networks at the other points add at most 2.4 cells. One network on the individual hits is better in 2.0 cells and worse in 2.2; one after the fit is better
+in 34.4, about as many as one of the reco deck's Step~5 networks (35.5). No network wider than $16\times16$ is better in more cells. After the fit, the networks pull a $d_0$ fitted near
+or beyond 2\,mm back toward the $\pm2$\,mm range in which the samples draw the true $d_0$ (a gain that needs test tracks drawn the same way), remove a curvature-odd bias of the fit in
+$d_0$ and $\phi$ and a $\pT$ over-estimate that grows with $|\eta|$, and use the r--z residuals of the innermost hits for $\eta$ and $z_0$.
+\end{abstract}
+
+\section{Introduction}
+
+The fit of the reco hits runs in two steps (Fig.~\ref{fig:chain}). Fit~1 is FastFit, a least-squares circle in the transverse plane and a line in $z$. Fit~2 starts from it and takes two
+Gauss--Newton steps of a helix fit in which each hit is weighted by its error matrix; it is the two-step version of the ``weighted fit'' of Step~4 of the reco deck, which iterates to
+convergence. In the reco deck, small networks sit after the
+converged weighted fit (Step~5). This note answers three questions:
+\begin{enumerate}
+\item Where in the chain should the network sit: on the individual hits (NN1), between the two fits (NN2), or after the fit (NN3)?
+\item Does a wider network help?
+\item What does the network after the fit learn, and do the deck's Step~5 networks learn the same?
+\end{enumerate}
+Section~\ref{sec:setup} describes the data, the fits and the networks, Section~\ref{sec:results} the results and what each network learns, and Section~\ref{sec:checks} what was and was not checked.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.35cm, box/.style={draw,rounded corners=2pt,inner sep=4pt,font=\small,align=center,minimum height=1.25cm},
+  nn/.style={box,fill=blue!8,draw=blue!60}, >={Stealth[length=5pt]}]
+\node[box] (h) {reco hits\\\footnotesize position,\\\footnotesize error matrix};
+\node[nn,right=of h] (n1) {\textbf{NN1}\\\footnotesize per hit: offset,\\\footnotesize error scale};
+\node[box,right=of n1] (f1) {\textbf{fit 1}: FastFit\\\footnotesize circle + line,\\\footnotesize least squares};
+\node[nn,right=of f1] (n2) {\textbf{NN2}\\\footnotesize error scale per hit,\\\footnotesize own estimate};
+\node[box,right=of n2] (f2) {\textbf{fit 2}: weighted fit\\\footnotesize 2 Gauss--Newton steps,\\\footnotesize hits weighted by errors};
+\node[nn,right=of f2] (n3) {\textbf{NN3}\\\footnotesize correction of\\\footnotesize the parameter};
+\node[box,right=of n3] (o) {$d_0, z_0, \phi$\\$\pT, \eta$};
+\foreach \a/\b in {h/n1,n1/f1,f1/n2,n2/f2,f2/n3,n3/o} \draw[->] (\a) -- (\b);
+\end{tikzpicture}}
+\caption{The fit chain and the three network placements (blue). Without networks the chain is the plain fit: fit~1 + fit~2.}
+\label{fig:chain}
+\end{figure}
+
+\section{Setup}\label{sec:setup}
+
+\subsection{Data}
+Muons from a muon-gun sample (CMSSW\_12\_2\_0\_pre2). Each track has up to six reco hits in the outer tracker, 5.2 on average, taken on the lower sensor of each module,
+with the error matrix from CMSSW. Training uses 43,658 tracks, each with 32 displaced copies in which the true $d_0$ is drawn flat in $\pm2$\,mm. A holdout set of the same kind is used
+for the losses. The test set has 12,126 tracks: $d_0$, $\phi$, $\pT$ and $\eta$ are measured on their displaced copies, $z_0$ on the prompt tracks.
+
+\subsection{Fits}
+Fit~1 (FastFit) fits a circle to the transverse hit positions (Kåsa method) and then the line $z = z_0 + s\tan\lambda$ along it, with equal weights. Fit~2 starts from fit~1 and takes two
+Gauss--Newton steps that minimise
+\begin{equation}
+\chi^2(\mathbf p) = \sum_i \mathbf r_i^{\mathsf T} C_i^{-1} \mathbf r_i, \qquad \mathbf r_i = \mathbf h_i - \mathbf P(\mathbf p, s_i),
+\end{equation}
+where $\mathbf h_i$ is the position of hit $i$, $C_i$ its error matrix, $\mathbf P$ the point of the helix $\mathbf p = (\kappa, \phi_0, d_0, z_0, \tan\lambda)$ at transverse arc length
+$s_i$; the arc lengths are fitted together with $\mathbf p$. This is \texttt{reco-study/lin.py} (``odr 2 steps''), 392~DSPs. Both fits are written in PyTorch (float64) and reproduce
+\texttt{lin.py} (Section~\ref{sec:checks}), so every network is trained on the error of the final parameter, through both fits. The residual of hit $i$ splits into a transverse part
+$r_i$ and an r--z part $n_i$ (along $z$ in the barrel, along $r$ in the disks); hits are numbered from the inside out.
+
+\subsection{Networks}
+Table~\ref{tab:nets} lists the three networks. Each is a multilayer perceptron with ReLU activations, by default two hidden layers of 16. The output layer starts at zero, so every
+configuration starts as the plain fit. Each configuration is one pipeline per target parameter, five in all. We test each network alone, each pair, all three, and NN2 without its own
+estimate (``error scales only'').
+
+\begin{table}[h]
+\centering\small
+\caption{The three networks.}
+\label{tab:nets}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& runs & inputs & outputs \\
+\midrule
+NN1 & once per hit & the hit & offset of the hit along both strip axes; \\
+& (shared weights) & & scale of both hit errors (used by both fits) \\[2pt]
+NN2 & once per track & fit 1: parameters, their errors, & scale of both errors of every hit; \\
+& & hit residuals, positions, errors & an estimate of the 5 parameters with its errors, \\
+& & and pattern & added to fit 2 as one more measurement \\[2pt]
+NN3 & once per track & fit 2: the same, & correction of the target parameter; \\
+& & + correlations, $\chi^2/\mathrm{ndf}$ & scale of its predicted error \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training}
+The loss is the Gaussian negative log-likelihood of the final error $e = x_\mathrm{pred} - x_\mathrm{true}$ of the target parameter,
+\begin{equation}
+L = \ln\sigma + \frac{e^2}{2\sigma^2}, \qquad \sigma = s\,\sigma_\mathrm{fit},
+\end{equation}
+with $\sigma_\mathrm{fit}$ the error the plain fit predicts (the same for every configuration) and $s$ a learned scale (NN3's second output, or a separate output when there is no NN3); $s$ does not change the estimate. NN3's
+correction is added to $e$ (Section~\ref{sec:checks} for $\pT$). Errors are clipped at $15\,\sigma_\mathrm{fit}$. Optimiser: AdamW (weight decay $10^{-5}$) with a one-cycle schedule, 8000 steps of 2048
+tracks, peak learning rate $3\times10^{-3}$ ($10^{-3}$ for widths of 128 and above). Every configuration and width is trained with 5 seeds; numbers are the mean over the 5 single networks,
+with the spread between seeds. Training leaves out the 0.27\,\% of tracks whose plain fit is broken (FastFit circle radius below 1\,m, or a fitted $|d_0| > 3$\,cm or $|z_0| > 50$\,cm);
+they stay in every resolution.
+
+\subsection{Evaluation}
+The \emph{1$\sigma$ resolution} is half the 16th--84th percentile range of $e$,
+\begin{equation}
+\sigma_{68} = \tfrac12\left(P_{84.13} - P_{15.87}\right),
+\end{equation}
+equal to $\sigma$ for a Gaussian. Units: $d_0$ in \textmu m, $z_0$ in mm, $\phi$ in mrad, $\eta$ in $10^{-4}$, $\pT$ in \% of $\pT$.
+
+A \emph{cell} is one parameter in one $\pT$ group (0--30, 30--65, 65--100, 100--135, $\geq$135\,GeV) and one $|\eta|$ region (all, $<$0.9, 0.9--1.6, $\geq$1.6): 100 cells in all. In each
+cell a paired bootstrap (2000 resamples) of the difference in $\sigma_{68}$ against the plain fit calls the network better or worse when the 95\,\% interval excludes zero, equal
+otherwise. Three ($\pT$, $|\eta|$) combinations hold fewer than 20 test tracks (no endcap track above 100\,GeV, 3 transition tracks above 135\,GeV); their 15 cells count as equal, so at most
+85 cells can be better.
+
+DSPs are estimated, not synthesised: 392 for the fit plus $\lceil\text{multiplications per track}\times22/108\rceil$ per network (as in \texttt{fpga-config}), with NN1 counted 5.19 times
+(the mean number of hits). With NN1 or NN2 each parameter has its own pipeline, because its networks change the hits or the hit weights of its own fit, so the fit
+counts five times (5 $\times$ 392; FastFit is not counted); with NN3 alone, and in the deck, the five networks read one fit. NN2's inputs need one more normal-matrix solve per pipeline, not counted, so the NN2
+rows are lower bounds. The deck rows also count 392 for the deck's fit.
+
+The reference is the reco deck's Step~5: networks of $4\times4$ to $16\times16$ after the deck's converged weighted fit (the W fit), trained on its error. The W fit's 1$\sigma$ agrees with
+the plain fit's within 0.3\,\% in every parameter, but its estimate differs by more than 1\,\% of the 1$\sigma$ on 2.2--3.5\,\% of the tracks, so the deck networks' corrections are measured against the W fit. The deck's
+published Step~5 numbers are the mean prediction of 10 seeds. We compare one network here with one deck network (mean over its 10 seeds), and the mean prediction of our seeds with the
+deck's; a mean prediction of $n$ seeds costs $n$ times the network DSPs, and with NN1 or NN2 also $n$ times the fits.
+
+\section{Results}\label{sec:results}
+
+\subsection{Placement}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{$16\times16$ networks, 1$\sigma$ resolution over all test tracks. Single networks: mean over 5 seeds (deck: over its 10 single networks) $\pm$ the standard deviation between
+seeds. Cells: better than the plain fit, mean over seeds (range between seeds) / worse, of 100. Mean prediction: one estimate from the outputs averaged over the seeds. Statistical
+standard error of the plain fit's 1$\sigma$ (bootstrap): 2.7\um, 0.021\,mm, 0.016\,mrad, 0.05\,\% of $\pT$, $0.20\times10^{-4}$; differences on the same tracks are known better.}
+\label{tab:placement}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+configuration & DSP & cells better / worse & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $\pT$ [\% of $\pT$] & $\eta$ [$10^{-4}$] \\
+\midrule
+\rawinput{table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:placement} compares the configurations.
+\begin{itemize}
+\item \textbf{NN2 is the best single placement}: better in 54.8 cells (53 to 58 between seeds), worse in none. $d_0$ improves from 147.1 to 124.2\um, $\phi$ from 0.671 to 0.549\,mrad,
+  $\pT$ from 3.72 to 3.14\,\% of $\pT$, $z_0$ from 1.650 to 1.586\,mm and $\eta$ from $21.85$ to $21.15\times10^{-4}$.
+\item Adding NN3 (56.4 cells) or NN1 and NN3 (57.2 cells) adds at most 2.4 cells, for 1,435 and 4,400 more DSPs.
+\item NN3 alone, after the fit, is better in 34.4 cells; one deck network, also after the fit, in 35.5 (32 to 40). NN3 alone is ahead in $d_0$ (129.7 against 136.1\um), the deck network in
+  $\pT$ (3.24 against 3.31\,\% of $\pT$).
+\item NN1 alone is better in 2.0 cells and worse in 2.2.
+\item \textbf{Single networks vary between seeds} by up to 9 cells (NN1 + NN3: 29 to 38) and up to 7\,\% in 1$\sigma$ over all tracks (all three, $\phi$: 0.542 to 0.581\,mrad).
+  Differences of a few cells between configurations are within this spread.
+\item \textbf{The mean prediction of the seeds} adds 7 to 14 cells: 62 for NN2, 48 for NN3 and 70 for all three (5 seeds each), against 49 for the deck's 10-seed mean prediction, its
+  published numbers. It costs 5 or 10 times the network DSPs (with NN2 also 5 times the fits).
+\end{itemize}
+Table~\ref{tab:pt} gives the resolution by $\pT$ group. One NN2 against one deck network: at 135\,GeV and above NN2 has the lower mean in every parameter ($d_0$: 47.8 against 53.2\um);
+below 30\,GeV it is ahead in $d_0$ (253.0 against 261.3\um) and $\pT$ (2.95 against 3.00\,\% of $\pT$), level in $\phi$ (1.376 against 1.370\,mrad), and behind in $z_0$ (2.561 against
+2.490\,mm) and $\eta$ (24.22 against $24.08\times10^{-4}$).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{1$\sigma$ resolution by $\pT$ group, all $|\eta|$, $16\times16$ networks. Plain fit: $\pm$ its bootstrap standard error. Networks: mean over seeds (5; deck: 10 single networks)
+$\pm$ the standard deviation between seeds.}
+\label{tab:pt}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{$\pT$ [GeV]} \\
+\cmidrule(l){3-7}
+parameter & configuration & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135 \\
+\midrule
+\rawinput{table_pt.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the networks learn}
+
+\paragraph{NN1: hit errors.}
+Across the strips the reco hits are unbiased: the median of reco $-$ sim hit position is at most 0.7\um\ in every hit class. Along the strips it is $-0.53$ and $-1.59$\,mm
+in the 2S barrel and disks (0.04 and 0.11 of the median stated error of 14.5\,mm) and at most 36\um\ in the PS modules. The stated error across the strips is too large: the measured
+1$\sigma$ of reco $-$ sim is 0.65--0.66 of the stated error in the flat barrel, 0.77 in the tilted barrel and 0.95--0.98 in the disks. A factor common to all hits of a track does not change
+a weighted fit; only the ratios between a track's hits do, here barrel against disk. NN1 does not learn these ratios (Fig.~\ref{fig:nn1}) and is better in 2.0 cells, worse in 2.2.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{plots/nn1.pdf}
+\caption{NN1 alone, $16\times16$, seed with the lowest holdout loss: median error scale it puts on each hit (across the strips) per hit class, divided by its median over all hits; one marker per target parameter.
+Gray: measured over stated error (1$\sigma$ of reco $-$ sim hit), same normalisation.}
+\label{fig:nn1}
+\end{figure}
+
+\paragraph{NN2: hit weights and a shift.}
+NN2 sets each hit's error from the result of fit~1 (Fig.~\ref{fig:nn2}). For $d_0$ below 30\,GeV the error scale rises from 0.84 at the innermost hit to 1.18 at the fifth, a pattern
+consistent with multiple scattering (not tested); at 135\,GeV and above it does not rise. For $\phi$ below 30\,GeV the error of the first and sixth hit is about halved (0.54 and 0.45). Its own estimate enters fit~2
+with a small weight (median at most 0.04, where 0 ignores it and 1 replaces the fit), yet it matters: without it (``error scales only'') the
+$\pT$ resolution is 3.50 instead of 3.14\,\% of $\pT$, $d_0$ 130.8 instead of 124.2\um\ and $\phi$ 0.586 instead of 0.549\,mrad; $z_0$ and $\eta$ change by less than 1\,\%.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{plots/nn2.pdf}
+\caption{NN2 alone, $16\times16$, seed with the lowest holdout loss: median scale it puts on the stated error of each hit (across the strips), by position along the track, for $\pT < 30$\,GeV (a) and $\pT \geq 135$\,GeV (b).}
+\label{fig:nn2}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{plots/nn3.pdf}
+\caption{What the network after the fit learns: median correction (added to the estimate) of NN3 alone ($16\times16$, mean over 5 seeds; band: 16th--84th percentile) and of the deck's Step~5
+networks (mean over 10 seeds; for $\pT$ the network's own relative change), in bins of one fit variable, against minus the median plain-fit error (dashed). Gray in (e) and (f): $|n_1| < 1$\,mm.}
+\label{fig:nn3}
+\end{figure}
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{A simple rule per parameter, 1$\sigma$ on the held-out half of the test tracks (6,063 tracks; $\pT$: all tracks, the table fitted on the other half). NN3: mean correction of
+seeds 1--3; deck: mean correction of 10 seeds, on its W fit. Share of NN3's gain: on the half shown, and the mean over 6 to 10 random half splits (the $d_0$ rule was chosen on
+these splits). $\pT$: NN3 as trained (Section~\ref{sec:checks}); applied without truth its gain is larger and the rule's share about 72\,\%. $z_0$: the rule's 95\,\% interval on the
+half shown includes zero.}
+\label{tab:nn3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}ccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{plain fit} & \multicolumn{2}{c}{W fit} & \multicolumn{2}{c}{share [\%]} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+parameter & simple rule & alone & + NN3 & + rule & alone & + deck & half & splits \\
+\midrule
+\rawinput{table_nn3.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{NN3 and the deck's Step~5 networks: corrections after the fit.}
+Figure~\ref{fig:nn3} shows the median correction of NN3 alone and of the deck networks against the fit variable it depends on most, with minus the median error of the plain fit, the
+correction that would remove the median bias. Table~\ref{tab:nn3} gives a simple rule for each parameter, fitted to NN3's correction (for $\pT$: to minus the plain-fit error) on half of the test tracks and applied to
+the plain fit on the other half. NN3 and the deck networks follow the same main functions (Fig.~\ref{fig:nn3}) and differ in detail.
+\begin{itemize}
+\item \textbf{$d_0$: shrinkage and a curvature-odd bias} (Fig.~\ref{fig:nn3}a, b). Tracks fitted near or beyond $|d_0| = 2$\,mm are pulled back toward the $\pm2$\,mm range in which the
+  samples draw the true $d_0$; this gain needs test tracks drawn the same way. A Bayes estimate with nothing fitted (true $d_0$ flat in $\pm2$\,mm, Gaussian measurement with the fit's predicted error) alone gives 129.3\um\ on the held-out
+  half. Beyond 2.5\,mm only the deck networks keep pulling (Fig.~\ref{fig:nn3}a). For $|d_0^\mathrm{fit}| < 1.5$\,mm the plain fit's median error is $-60$\um\ for curvature $c < -0.043$\,GeV$^{-1}$ and
+  $+59$\um\ for $c > +0.043$\,GeV$^{-1}$, also on prompt tracks ($-47$ and $+58$\um); both networks remove most of it (the deck leaves $+15$\um\ at $c > +0.043$\,GeV$^{-1}$). NN3 also uses the transverse residuals of hits 1 to 3 (about
+  $+0.4\,r_1 - 0.35\,r_2$ for $|c| < 0.1$\,GeV$^{-1}$); the deck networks use $c$, $\phi$ relative to the first hit and $\chi^2/\mathrm{ndf}$ instead. The rule gets 75 to 81\,\% of NN3's gain over
+  all tracks but is worse than the plain fit above 65\,GeV (by 3.4 to 3.6\um), where NN3's gain of about 2\um\ is not significant.
+\item \textbf{$\phi$: the same curvature bias} (Fig.~\ref{fig:nn3}c). For $|d_0^\mathrm{fit}| < 1.8$\,mm (Fig.~\ref{fig:nn3}c: 1.5\,mm) the plain fit's $\phi$ error falls by 4.83\,mrad per GeV$^{-1}$ of $c$ (W fit: the same);
+  NN3 corrects by $+5.01$ and the deck networks by $+4.93$\,mrad per GeV$^{-1}$; the slope comes from tracks below 65\,GeV. For NN3 the $\phi$ correction is the $d_0$ correction carried along
+  the fit's error ellipse, $\Delta\phi = -\rho_{\phi d}\,(\sigma_\phi/\sigma_{d})\,\Delta d_0$ ($R^2$ at slope 1: 0.98 over all tracks, 0.84 for $|d_0^\mathrm{fit}| < 1.8$\,mm); for the deck networks it does not hold on most tracks
+  ($R^2 < 0$ for $|d_0^\mathrm{fit}| < 1.8$\,mm) and holds at half the slope on the 4.3\,\% of tracks with $|d_0^\mathrm{fit}| \geq 2.2$\,mm. Those tracks are badly mismeasured (median $|d_0^\mathrm{fit} - d_0^\mathrm{true}|$ 2.3\,mm) and carry 97\,\% (NN3) and 96\,\% (deck) of the variance of the correction; on
+  them $\phi$ has a 1$\sigma$ of 16.7\,mrad (plain fit), 8.7 (NN3) and 3.3 (deck).
+\item \textbf{$\pT$: a bias table} (Fig.~\ref{fig:nn3}d). The plain fit over-estimates $\pT$, by more at larger $|\eta|$: the median correction is 0 below $|\eta| = 0.6$, about $-1.5$\,\% of $\pT$
+  at 1.2--1.6 and $-2.8$ to $-3.7$\,\% of $\pT$ above 1.6. A 20-bin table of the plain fit's median error in fitted $|\eta|$, with no network, gives 3.37\,\% of $\pT$ against 3.72 (plain) and 3.27
+  (NN3, mean of seeds 1--3): 77\,\% of NN3's gain on this split, 80\,\% over 10 splits. At fixed $|\eta| \geq 2.0$ NN3's correction grows with fitted $\pT$ ($-3.0$ to $-7.3$\,\% of $\pT$ from 0--20 to 45--100\,GeV at $|\eta|$ = 2.0--2.4), which the table misses.
+\item \textbf{$\eta$: outlier r--z hits in the inner modules} (Fig.~\ref{fig:nn3}e). Within $\pm1$\,mm of r--z residual of hits 1 and 3 the median correction is about zero; beyond it, it
+  removes most of the $\eta$ error the outlier hit causes up to 5\,mm (median at $n_1$ = 1--2, 2--5, 5--10\,mm: NN3 $-46$, $-115$, $-221$; deck $-34$, $-113$, $-259\times10^{-4}$; opposite sign for
+  hit 3). About 5\,\% of tracks have such a hit. For NN3, at a 1\,mm threshold, the other 95\,\% of tracks carry as much of the gain (0.46 against $0.36\times10^{-4}$; for the deck 0.30 against 0.47); no simple rule found
+  reproduces that part.
+  The rule, a function of $u = n_1 - n_3$, gets 52\,\% of NN3's gain, all of it on the outlier tracks.
+\item \textbf{$z_0$: a function of the inner r--z residuals} (Fig.~\ref{fig:nn3}f). The correction depends on $n_1$, $n_2$, $n_3$: boosted trees on these three alone reproduce 65\,\% of
+  NN3's correction (tracks between the 1st and 99th percentile), the fit parameters and their errors alone nothing. It follows minus the median error against $n_1$ up to about 5\,mm, beyond which only the deck
+  networks do (Fig.~\ref{fig:nn3}f), with interactions between the hits. About 60\,\% of NN3's gain comes from tracks within 3$\sigma$ of the truth; the deck networks gain mostly on the tails. A 2D table
+  gets 24 to 28\,\% of NN3's gain: $z_0$ is where NN3 learns the least simple function.
+\end{itemize}
+
+
+\FloatBarrier
+\subsection{Network size}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{plots/size.pdf}
+\caption{1$\sigma$ resolution against hidden width (two hidden layers; none = no hidden layer; 3$\times$256 = three layers of 256), all $|\eta|$, for $\pT < 30$\,GeV (left) and
+$\pT \geq 135$\,GeV (right). Points: mean over 5 seeds; bars: lowest and highest seed. Gray band: plain fit $\pm$ its bootstrap standard error. Dashed: one deck network, mean over 10 seeds.}
+\label{fig:size}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Cells better (mean over 5 seeds, range between seeds) / worse (mean) than the plain fit, of 100, against hidden width (two hidden layers unless stated). Loss: all three, $\pT$
+target, mean over seeds.}
+\label{tab:size}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+hidden width & NN1 & NN2 & NN3 & all three & training loss & holdout loss \\
+\midrule
+\rawinput{table_size.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:size} and Fig.~\ref{fig:size} vary the hidden width.
+\begin{itemize}
+\item The cell count does not grow with width. NN3 alone peaks at $16\times16$ (34.4 cells) and falls to 22.8 at $512\times512$; all three has 57.0 and 57.2 at $8\times8$ and $16\times16$
+  and 51.6 at $512\times512$; NN2 alone has 54.8, 51.6 and 51.4 at 16, 64 and 256.
+\item The widest networks overfit. For all three on $\pT$ the holdout loss is 0.748 at $16\times16$, 0.743 at $64\times64$, 0.757 at $256\times256$ and 0.769 at $512\times512$,
+  while the training loss falls to 0.647; there are 43,658 distinct training tracks.
+\item Without a hidden layer the networks are worse than the plain fit in 20.8 (NN3) and 5.2 (all three) cells.
+\item At 135\,GeV and above, wider all-three networks gain a little in $z_0$ (0.896\,mm at $16\times16$, 0.867 at $256\times256$); below 30\,GeV they do not.
+\end{itemize}
+
+
+\section{Conclusions}
+\begin{enumerate}
+\item \textbf{Place the network between the two fits (NN2).} One NN2 is better than the plain fit in 54.8 of 100 cells and worse in none, and better than one of the current networks after
+  the fit in $d_0$, $\phi$ and $\pT$ over all tracks (124.2 against 136.1\um, 0.549 against 0.587\,mrad, 3.14 against 3.24\,\% of $\pT$), for 3,545 instead of 977 DSPs.
+\item \textbf{A network on the individual hits gains little}: better in 2.0 cells, worse in 2.2. The hits are unbiased across the strips; their stated errors are too large by a
+  factor that differs between barrel and disks, and NN1 does not learn it.
+\item \textbf{After the fit, NN3 and the deck networks learn the same main functions}: $d_0$ shrinkage toward the $\pm2$\,mm range of the samples (valid only for test tracks drawn
+  the same way), a curvature-odd bias of the fit in $d_0$ and $\phi$, a $\pT$ over-estimate of the fit that grows with $|\eta|$, and the r--z residuals of the innermost hits for $\eta$ and
+  $z_0$ (for $\eta$, NN3 gains about half on tracks without an outlier hit). Simple rules recover 58 to 81\,\% of NN3's gain for $d_0$, $\phi$ and $\pT$, about half for $\eta$ and a
+  quarter for $z_0$. NN2 learns a re-weighting of the hits and a shift of the result.
+\item \textbf{$8\times8$ to $16\times16$ is enough}: no wider network is better in more cells, and from $256\times256$ on they overfit the 43,658 training tracks.
+\item \textbf{Compare like with like.} Single networks vary by up to 9 cells between seeds; the deck's published Step~5 numbers are a 10-seed mean prediction, which is better in 13.5 more cells
+  than one deck network.
+\end{enumerate}
+
+\section{Checks and limitations}\label{sec:checks}
+\textbf{Checked.}
+\begin{itemize}
+\item The PyTorch fits reproduce \texttt{lin.py}: fit~1 parameters agree within $5\times10^{-7}\sigma$ (all 635 runs), and the 1$\sigma$ resolutions of all five parameters agree to four digits. The deck's
+  Step~5 numbers are reproduced on these test tracks. Restricted to the seeds of the first evaluation, the seed-aware evaluation reproduces it exactly.
+\item \textbf{1$\sigma$ and the tails.} We compared each configuration and seed at $16\times16$, each deck network and the deck's mean prediction with the plain fit in all five parameters,
+  over all tracks and in each $\pT$ group: 1,530 comparisons. In 1,079 the 1$\sigma$ is significantly smaller; none of these has a significantly larger half-width of the 95\,\% interval,
+  $\tfrac12(P_{97.5} - P_{2.5})$, or more tracks beyond 3 times the plain fit's 1$\sigma$. The tails shrink more than the core: for $d_0$ over all tracks the 95\,\% half-width is 1,122\um\
+  (plain fit), 728 (one NN2, mean over 5 seeds) and 810 (one deck network, mean over 10), and 12.6, 9.0 and 10.5\,\% of tracks lie beyond 3$\sigma$. The only tail damage anywhere is one NN1 seed in $\pT$.
+\item \textbf{$\pT$ correction after the fit.} NN3's correction is added to the error in \% of the true $\pT$, as for the other parameters. Applied as an estimate that needs no truth,
+  $\pT^\mathrm{fit}/(1 - c_3/100)$ with $c_3$ the correction, the $\pT$ 1$\sigma$ of every configuration with NN3 is 0.05\,\% of $\pT$ (1.5 to 1.7\,\%) lower, so its $\pT$ numbers here are
+  slightly conservative. The deck networks' $\pT$ numbers need no truth.
+\item The analysis of what NN3 and the deck networks learn was recomputed independently, and its claims were challenged, twice per parameter; claims that did not survive are not in
+  this note. A few numbers in Section~\ref{sec:results} come from those checks (\texttt{verify/} on the cluster): the prompt-track $d_0$ bias, the $\pT$ trend at fixed $|\eta|$, the
+  $\phi$ tail slope and mismeasurement, and the $\eta$ rule's gain on outlier tracks. Every number in this note was then checked against its source once more.
+\item 68 of 635 runs skipped training steps because a fit failed inside the batch: at most 27 of 8000, except one NN1 run ($\eta$, $64\times64$) with 234.
+\end{itemize}
+
+\textbf{Not checked.} Fixed-point arithmetic, pileup, firmware synthesis (the DSP numbers are multiplication estimates; the deck's fit is counted at the 392 of the two-step fit),
+the Cramér--Rao limit, the physical origin of the curvature-odd bias in $d_0$ and $\phi$, and how much of the $d_0$ gain of NN2 relies on the flat $\pm2$\,mm $d_0$ of the samples. The analysis of what NN3 learns uses its seeds 1--3; Fig.~\ref{fig:nn3} uses all 5.
+
+{\sloppy\textbf{Code.} \texttt{hls4ml/manual-gigafitter}: \texttt{gf.py} (fits, training), \texttt{evaluate*.py}, \texttt{tails.py}, \texttt{pt\_realizable.py}, \texttt{explain.py}, \texttt{learn\_*.py}, \texttt{make\_*.py}; see its \texttt{README.md}.\par}
+
+\end{document}

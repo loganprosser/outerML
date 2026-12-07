@@ -1,0 +1,399 @@
+{
+ "min (this mode)": {
+  "widths": {
+   "hit": 31,
+   "arg": 31,
+   "pos": 32,
+   "res": 25,
+   "W": 34,
+   "J": 34,
+   "WJ": 34,
+   "N": 36,
+   "schur": 31,
+   "sN": 32,
+   "piv": 28,
+   "L": 29,
+   "y": 32,
+   "dp": 28,
+   "par": 30,
+   "s": 29,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "min, LUT retrained on the fixed-point fit": {
+  "widths": {
+   "hit": 31,
+   "arg": 31,
+   "pos": 32,
+   "res": 25,
+   "W": 34,
+   "J": 34,
+   "WJ": 34,
+   "N": 36,
+   "schur": 31,
+   "sN": 32,
+   "piv": 28,
+   "L": 29,
+   "y": 32,
+   "dp": 28,
+   "par": 30,
+   "s": 29,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "retrain_lut": true
+ },
+ "min (joint beam + free: class-wise maximum)": {
+  "widths": {
+   "hit": 31,
+   "arg": 31,
+   "pos": 32,
+   "res": 32,
+   "W": 34,
+   "J": 34,
+   "WJ": 34,
+   "N": 36,
+   "schur": 31,
+   "sN": 33,
+   "piv": 30,
+   "L": 33,
+   "y": 32,
+   "dp": 28,
+   "par": 30,
+   "s": 32,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 27
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "min + CMS DTC stub input (r 12, phi 15, z 14)": {
+  "widths": {
+   "hit": 31,
+   "arg": 31,
+   "pos": 32,
+   "res": 25,
+   "W": 34,
+   "J": 34,
+   "WJ": 34,
+   "N": 36,
+   "schur": 31,
+   "sN": 32,
+   "piv": 28,
+   "L": 29,
+   "y": 32,
+   "dp": 28,
+   "par": 30,
+   "s": 29,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "in": [
+   12,
+   15,
+   14
+  ]
+ },
+ "min + CMS TTTrack output word": {
+  "widths": {
+   "hit": 31,
+   "arg": 31,
+   "pos": 32,
+   "res": 25,
+   "W": 34,
+   "J": 34,
+   "WJ": 34,
+   "N": 36,
+   "schur": 31,
+   "sN": 32,
+   "piv": 28,
+   "L": 29,
+   "y": 32,
+   "dp": 28,
+   "par": 30,
+   "s": 29,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "out": "cms"
+ },
+ "CMS stub input + 20-bit internal classes + CMS output word": {
+  "widths": {
+   "hit": 20,
+   "arg": 20,
+   "pos": 20,
+   "res": 20,
+   "W": 20,
+   "J": 20,
+   "WJ": 20,
+   "N": 20,
+   "schur": 20,
+   "sN": 20,
+   "piv": 20,
+   "L": 20,
+   "y": 20,
+   "dp": 20,
+   "par": 20,
+   "s": 20,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "out": "cms",
+  "in": [
+   12,
+   15,
+   14
+  ]
+ },
+ "20-bit internal classes, min inputs": {
+  "widths": {
+   "hit": 20,
+   "arg": 20,
+   "pos": 20,
+   "res": 20,
+   "W": 20,
+   "J": 20,
+   "WJ": 20,
+   "N": 20,
+   "schur": 20,
+   "sN": 20,
+   "piv": 20,
+   "L": 20,
+   "y": 20,
+   "dp": 20,
+   "par": 20,
+   "s": 20,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "uniform 28 bits (all classes), min inputs": {
+  "widths": {
+   "hit": 28,
+   "arg": 28,
+   "pos": 28,
+   "res": 28,
+   "W": 28,
+   "J": 28,
+   "WJ": 28,
+   "N": 28,
+   "schur": 28,
+   "sN": 28,
+   "piv": 28,
+   "L": 28,
+   "y": 28,
+   "dp": 28,
+   "par": 28,
+   "s": 28,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "uniform 32 bits (all classes), min inputs": {
+  "widths": {
+   "hit": 32,
+   "arg": 32,
+   "pos": 32,
+   "res": 32,
+   "W": 32,
+   "J": 32,
+   "WJ": 32,
+   "N": 32,
+   "schur": 32,
+   "sN": 32,
+   "piv": 32,
+   "L": 32,
+   "y": 32,
+   "dp": 32,
+   "par": 32,
+   "s": 32,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "uniform 36 bits (all classes), min inputs": {
+  "widths": {
+   "hit": 36,
+   "arg": 36,
+   "pos": 36,
+   "res": 36,
+   "W": 36,
+   "J": 36,
+   "WJ": 36,
+   "N": 36,
+   "schur": 36,
+   "sN": 36,
+   "piv": 36,
+   "L": 36,
+   "y": 36,
+   "dp": 36,
+   "par": 36,
+   "s": 36,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "uniform 40 bits (all classes), min inputs": {
+  "widths": {
+   "hit": 40,
+   "arg": 40,
+   "pos": 40,
+   "res": 40,
+   "W": 40,
+   "J": 40,
+   "WJ": 40,
+   "N": 40,
+   "schur": 40,
+   "sN": 40,
+   "piv": 40,
+   "L": 40,
+   "y": 40,
+   "dp": 40,
+   "par": 40,
+   "s": 40,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "uniform 44 bits (all classes), min inputs": {
+  "widths": {
+   "hit": 44,
+   "arg": 44,
+   "pos": 44,
+   "res": 44,
+   "W": 44,
+   "J": 44,
+   "WJ": 44,
+   "N": 44,
+   "schur": 44,
+   "sN": 44,
+   "piv": 44,
+   "L": 44,
+   "y": 44,
+   "dp": 44,
+   "par": 44,
+   "s": 44,
+   "in_r": 24,
+   "in_phi": 35,
+   "in_z": 22,
+   "lor": 21
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ }
+}

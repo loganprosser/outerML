@@ -1,0 +1,37 @@
+{
+ "mode": "beam",
+ "tol": 0,
+ "boot_B": 100,
+ "FX_PQ": 100.0,
+ "widths": {
+  "hit": 31,
+  "arg": 31,
+  "pos": 32,
+  "res": 25,
+  "W": 34,
+  "J": 34,
+  "WJ": 34,
+  "N": 36,
+  "schur": 31,
+  "sN": 32,
+  "piv": 28,
+  "L": 29,
+  "y": 32,
+  "dp": 28,
+  "par": 30,
+  "s": 29,
+  "in_r": 24,
+  "in_phi": 35,
+  "in_z": 22,
+  "lor": 21
+ },
+ "lut": {
+  "A_trig": 14,
+  "F_trig": 34,
+  "A_rcp": 14,
+  "F_rcp": 34,
+  "nr": 1,
+  "interp": true
+ },
+ "note": "recovered from the log's last pass line (scan.py json dump failed on the saturation counters)"
+}

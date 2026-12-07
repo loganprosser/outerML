@@ -1,0 +1,6 @@
+pu_0 raw beam 39265 tracks, finite 39265 0 s
+pu_0 lor beam 39265 tracks, finite 39265 0 s
+pu_1 raw free 39445 tracks, finite 39445 0 s
+pu_1 lor free 39445 tracks, finite 39445 0 s
+tr_0 lor beam 394678 tracks, finite 394678 3 s
+w_1 lor free 185750 tracks, finite 185750 1 s

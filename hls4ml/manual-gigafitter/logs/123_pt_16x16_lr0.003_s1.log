@@ -1,0 +1,20 @@
+check {'seed_vs_lin_max_sigma': 3.414736249039855e-07, 'fit_vs_lin_median_sigma': 9.859491036638083e-08, 'fit_vs_lin_p99_sigma': 2.2514592232805377e-05, 'fit_vs_lin_max_sigma': 0.2233123539762989, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 2.0892915889881636e-14, 'lin_failed': 0}
+/nfs/cms/tracktrigger/logan/claude_autorun/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+500 train 1.1122 hold 1.1640 hold s68 3.709  67s
+1000 train 0.8688 hold 0.9027 hold s68 3.497  133s
+1500 train 0.8002 hold 0.8335 hold s68 3.258  201s
+2000 train 0.7729 hold 0.7847 hold s68 3.189  268s
+2500 train 0.7337 hold 0.7684 hold s68 3.161  335s
+3000 train 0.6905 hold 0.7705 hold s68 3.126  402s
+3500 train 0.6585 hold 0.7709 hold s68 3.123  469s
+4000 train 0.6422 hold 0.7621 hold s68 3.048  537s
+4500 train 0.7230 hold 0.7535 hold s68 3.139  604s
+5000 train 0.6729 hold 0.7551 hold s68 3.103  671s
+5500 train 0.6220 hold 0.7541 hold s68 3.119  739s
+6000 train 0.6206 hold 0.7537 hold s68 3.133  807s
+6500 train 0.6620 hold 0.7536 hold s68 3.118  875s
+7000 train 0.6123 hold 0.7526 hold s68 3.144  943s
+7500 train 0.6237 hold 0.7534 hold s68 3.147  1011s
+8000 train 0.6197 hold 0.7535 hold s68 3.125  1078s
+{"cfg": "123", "target": "pt", "hidden": [16, 16], "seed": 1, "lr": 0.003, "steps": 8000, "mults": {"nn1": 560, "nn2": 1552, "nn3": 1408}, "check": {"seed_vs_lin_max_sigma": 3.414736249039855e-07, "fit_vs_lin_median_sigma": 9.859491036638083e-08, "fit_vs_lin_p99_sigma": 2.2514592232805377e-05, "fit_vs_lin_max_sigma": 0.2233123539762989, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 2.0892915889881636e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.643693891248767, "train_bad": 0, "hold_loss": 0.7525914538838061, "hold_bad": 13, "hold_s68": 3.1441120679458487, "test_loss": 0.7900230030935662, "test_bad": 29, "test_s68": 3.1298226779417613, "time_s": 1080.0439426898956}

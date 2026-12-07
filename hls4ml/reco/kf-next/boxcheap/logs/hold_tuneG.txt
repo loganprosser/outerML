@@ -1,0 +1,2 @@
+hold 6000 jobs 5 rows
+coll 0 NaN fraction per row: [0.0057 0.0057 0.0057 0.0057 0.0057]

@@ -1,0 +1,4 @@
+max |plain (manual-gigafitter runs/0_*) - U0| per track: {'d0': 2.9050264856778085e-05, 'z0': 6.169030939418008e-07, 'phi': 7.283293967930149e-07, 'pt': 0.00011138542322441936, 'eta': 2.5164627004414797e-06}
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/manual-gigafitter/upgrade/evaluate_upgrade.py:121: RuntimeWarning: Mean of empty slice
+  rows[name] = dict(seeds=sorted(per), s68={k: float(np.nanmean([per[s][k] for s in per])) for k in keys}, s68_seeds={str(s): per[s] for s in per} if len(per) > 1 else None)
+wrote results_upgrade.json

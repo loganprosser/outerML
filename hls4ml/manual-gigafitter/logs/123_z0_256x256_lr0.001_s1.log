@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 2.712562472900311e-07, 'fit_vs_lin_median_sigma': 9.918553731374402e-08, 'fit_vs_lin_p99_sigma': 2.245232777612007e-05, 'fit_vs_lin_max_sigma': 0.24008004492890841, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 3.501423595508868e-10, 0.0], 'jac_rel_maxdiff': 2.13653241518955e-14, 'lin_failed': 0}
+500 train 0.6442 hold 0.6350 hold s68 1.73  42s
+1000 train 0.5274 hold 0.5868 hold s68 1.664  83s
+1500 train 0.4410 hold 0.6254 hold s68 1.65  124s
+2000 train 0.3050 hold 1.0485 hold s68 1.732  165s
+2500 train 0.1893 hold 1.3938 hold s68 1.777  206s
+3000 train 0.1441 hold 1.8765 hold s68 1.783  248s
+3500 train -0.0376 hold 3.8453 hold s68 1.822  291s
+4000 train -0.2678 hold 5.6959 hold s68 1.81  333s
+4500 train -0.3170 hold 9.8907 hold s68 1.823  375s
+5000 train -0.4782 hold 20.2313 hold s68 1.813  417s
+5500 train -0.6295 hold 30.3837 hold s68 1.858  459s
+6000 train -0.8411 hold 75.1989 hold s68 1.847  502s
+6500 train -0.9290 hold 152.0933 hold s68 1.839  544s
+7000 train -1.2267 hold 387.6205 hold s68 1.83  586s
+7500 train -1.2955 hold 803.1737 hold s68 1.824  628s
+8000 train -1.3445 hold 1044.7831 hold s68 1.829  671s
+{"cfg": "123", "target": "z0", "hidden": [256, 256], "seed": 1, "lr": 0.001, "steps": 8000, "mults": {"nn1": 70400, "nn2": 86272, "nn3": 83968}, "check": {"seed_vs_lin_max_sigma": 2.712562472900311e-07, "fit_vs_lin_median_sigma": 9.918553731374402e-08, "fit_vs_lin_p99_sigma": 2.245232777612007e-05, "fit_vs_lin_max_sigma": 0.24008004492890841, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 3.501423595508868e-10, 0.0], "jac_rel_maxdiff": 2.13653241518955e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 696672, "skipped": 0, "train_loss": 0.5463597098193619, "train_bad": 0, "hold_loss": 0.5868193497594976, "hold_bad": 13, "hold_s68": 1.663559408926313, "test_loss": 0.5925975695190573, "test_bad": 29, "test_s68": 1.5743041036998688, "time_s": 672.6754558086395}

@@ -1,0 +1,66 @@
+beam {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 355180, 'n_base': 39265, 'n_common': 39008} 257
+  [a] B1 + net c 16x16 s42 vs B1 + LUT: 23/89/0  21/91/0
+  [b] K4c + net c 16x16 s42 vs improved KF + LUT: 42/70/0  40/72/0
+  [c] B1 + net c 16x16 s42 vs K4c + net c 16x16 s42: 38/73/1  41/70/1
+  [a] B1 + net c 16x16 s1337 vs B1 + LUT: 20/91/1  20/91/1
+  [b] K4c + net c 16x16 s1337 vs improved KF + LUT: 35/77/0  36/76/0
+  [c] B1 + net c 16x16 s1337 vs K4c + net c 16x16 s1337: 41/71/0  44/68/0
+  [a] B1 + net c 16x16 s2024 vs B1 + LUT: 21/91/0  22/90/0
+  [b] K4c + net c 16x16 s2024 vs improved KF + LUT: 39/72/1  41/70/1
+  [c] B1 + net c 16x16 s2024 vs K4c + net c 16x16 s2024: 36/74/2  35/76/1
+  [a] B1 + net c 16x16 mean3 vs B1 + LUT: 25/87/0  22/90/0
+  [b] K4c + net c 16x16 mean3 vs improved KF + LUT: 42/70/0  42/70/0
+  [c] B1 + net c 16x16 mean3 vs K4c + net c 16x16 mean3: 38/74/0  39/73/0
+  [a] B1 + net c 16x16 best9 vs B1 + LUT: 21/91/0  23/89/0
+  [b] K4c + net c 16x16 best9 vs improved KF + LUT: 40/72/0  38/74/0
+  [c] B1 + net c 16x16 best9 vs K4c + net c 16x16 best9: 40/70/2  39/71/2
+  [a] B1 + net c 8x8 s42 vs B1 + LUT: 23/89/0  19/93/0
+  [b] K4c + net c 8x8 s42 vs improved KF + LUT: 29/82/1  31/80/1
+  [c] B1 + net c 8x8 s42 vs K4c + net c 8x8 s42: 44/68/0  42/70/0
+  [a] B1 + net c 8x8 s1337 vs B1 + LUT: 16/96/0  16/96/0
+  [b] K4c + net c 8x8 s1337 vs improved KF + LUT: 34/77/1  33/78/1
+  [c] B1 + net c 8x8 s1337 vs K4c + net c 8x8 s1337: 35/77/0  37/75/0
+  [a] B1 + net c 8x8 s2024 vs B1 + LUT: 14/97/1  14/97/1
+  [b] K4c + net c 8x8 s2024 vs improved KF + LUT: 32/79/1  30/81/1
+  [c] B1 + net c 8x8 s2024 vs K4c + net c 8x8 s2024: 37/75/0  36/76/0
+  [a] B1 + net c 8x8 mean3 vs B1 + LUT: 18/94/0  18/94/0
+  [b] K4c + net c 8x8 mean3 vs improved KF + LUT: 33/78/1  33/78/1
+  [c] B1 + net c 8x8 mean3 vs K4c + net c 8x8 mean3: 32/80/0  33/79/0
+  [a] B1 + net c 8x8 best9 vs B1 + LUT: 20/91/1  19/92/1
+  [b] K4c + net c 8x8 best9 vs improved KF + LUT: 32/79/1  33/78/1
+  [c] B1 + net c 8x8 best9 vs K4c + net c 8x8 best9: 38/74/0  38/74/0
+  [base] B1 + LUT vs improved KF + LUT: 48/63/1  49/62/1
+  [kfnn] Frankenstein c 16x16 vs improved KF + LUT: 39/73/0  34/78/0
+free {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 167227, 'n_base': 39445, 'n_common': 39181} 264
+  [a] B1 + net c 16x16 s42 vs B1 + LUT: 6/19/3  6/19/3
+  [b] K4c + net c 16x16 s42 vs improved KF + LUT: 7/19/2  7/19/2
+  [c] B1 + net c 16x16 s42 vs K4c + net c 16x16 s42: 8/19/1  7/19/2
+  [a] B1 + net c 16x16 s1337 vs B1 + LUT: 7/18/3  6/18/4
+  [b] K4c + net c 16x16 s1337 vs improved KF + LUT: 8/19/1  8/19/1
+  [c] B1 + net c 16x16 s1337 vs K4c + net c 16x16 s1337: 7/21/0  6/22/0
+  [a] B1 + net c 16x16 s2024 vs B1 + LUT: 4/21/3  4/21/3
+  [b] K4c + net c 16x16 s2024 vs improved KF + LUT: 8/19/1  8/19/1
+  [c] B1 + net c 16x16 s2024 vs K4c + net c 16x16 s2024: 3/24/1  3/24/1
+  [a] B1 + net c 16x16 mean3 vs B1 + LUT: 6/19/3  5/21/2
+  [b] K4c + net c 16x16 mean3 vs improved KF + LUT: 8/19/1  9/18/1
+  [c] B1 + net c 16x16 mean3 vs K4c + net c 16x16 mean3: 5/23/0  3/25/0
+  [a] B1 + net c 16x16 best9 vs B1 + LUT: 4/21/3  4/21/3
+  [b] K4c + net c 16x16 best9 vs improved KF + LUT: 8/19/1  8/19/1
+  [c] B1 + net c 16x16 best9 vs K4c + net c 16x16 best9: 6/22/0  6/22/0
+  [a] B1 + net c 8x8 s42 vs B1 + LUT: 4/21/3  5/22/1
+  [b] K4c + net c 8x8 s42 vs improved KF + LUT: 7/19/2  7/19/2
+  [c] B1 + net c 8x8 s42 vs K4c + net c 8x8 s42: 5/23/0  5/23/0
+  [a] B1 + net c 8x8 s1337 vs B1 + LUT: 5/20/3  5/21/2
+  [b] K4c + net c 8x8 s1337 vs improved KF + LUT: 6/20/2  6/20/2
+  [c] B1 + net c 8x8 s1337 vs K4c + net c 8x8 s1337: 5/23/0  6/22/0
+  [a] B1 + net c 8x8 s2024 vs B1 + LUT: 4/21/3  4/21/3
+  [b] K4c + net c 8x8 s2024 vs improved KF + LUT: 6/21/1  6/21/1
+  [c] B1 + net c 8x8 s2024 vs K4c + net c 8x8 s2024: 4/24/0  5/23/0
+  [a] B1 + net c 8x8 mean3 vs B1 + LUT: 5/19/4  5/21/2
+  [b] K4c + net c 8x8 mean3 vs improved KF + LUT: 7/20/1  8/19/1
+  [c] B1 + net c 8x8 mean3 vs K4c + net c 8x8 mean3: 3/25/0  5/23/0
+  [a] B1 + net c 8x8 best9 vs B1 + LUT: 4/21/3  4/21/3
+  [b] K4c + net c 8x8 best9 vs improved KF + LUT: 6/21/1  6/21/1
+  [c] B1 + net c 8x8 best9 vs K4c + net c 8x8 best9: 4/24/0  5/23/0
+  [base] B1 + LUT vs improved KF + LUT: 9/19/0  8/20/0
+  [kfnn] Frankenstein c 16x16 vs improved KF + LUT: 9/18/1  9/18/1

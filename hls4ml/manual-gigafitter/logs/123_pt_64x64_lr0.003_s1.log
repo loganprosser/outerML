@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 0.9003 hold 0.9533 hold s68 3.596  43s
+1000 train 0.7457 hold 0.8124 hold s68 3.186  85s
+1500 train 0.6674 hold 0.7654 hold s68 3.124  127s
+2000 train 0.6521 hold 0.7387 hold s68 3.108  168s
+2500 train 0.6183 hold 0.7732 hold s68 3.134  210s
+3000 train 0.6311 hold 0.7648 hold s68 3.181  252s
+3500 train 0.5375 hold 0.8388 hold s68 3.177  294s
+4000 train 0.5370 hold 0.9010 hold s68 3.175  335s
+4500 train 0.5567 hold 0.9213 hold s68 3.225  377s
+5000 train 0.5060 hold 1.0673 hold s68 3.247  419s
+5500 train 0.4391 hold 1.2015 hold s68 3.265  460s
+6000 train 0.3999 hold 1.4102 hold s68 3.271  502s
+6500 train 0.3955 hold 1.6498 hold s68 3.302  544s
+7000 train 0.3544 hold 1.9568 hold s68 3.313  585s
+7500 train 0.3424 hold 2.1969 hold s68 3.316  627s
+8000 train 0.3635 hold 2.2411 hold s68 3.332  668s
+{"cfg": "123", "target": "pt", "hidden": [64, 64], "seed": 1, "lr": 0.003, "steps": 8000, "mults": {"nn1": 5312, "nn2": 9280, "nn3": 8704}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.6366708859288123, "train_bad": 0, "hold_loss": 0.7386665384285903, "hold_bad": 13, "hold_s68": 3.1076651081536943, "test_loss": 0.7755268645952672, "test_bad": 29, "test_s68": 3.1923071693341063, "time_s": 669.9070694446564}

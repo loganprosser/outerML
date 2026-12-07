@@ -1,0 +1,54 @@
+\fcolorbox{black!40}{black!3}{\begin{minipage}{0.975\linewidth}
+\textbf{Bottom line}
+\begin{itemize}
+\item \textbf{Every placement gains in $z_0$ and $\eta$; none closes the gap at low $p_T$.} Cells better (of 140): all three 73, NN1 + NN3 71, NN2 alone 54, NN3 alone (kf-nn's net) 47; 0 worse.
+\item \textbf{The nets mostly correct the Kalman fit's error model and biases}: stubs more precise, scattering larger (NN1, NN2; Fig.~1); NN3 for $p_T$, $\phi$, $d_0$ is 73--91\,\% a bias table.
+  Only NN3 for $z_0$, $\eta$ is nonlinear (in the stub residuals).
+\item \textbf{Larger nets do not help} (Fig.~2): above $16\times16$ the training loss falls, the holdout loss does not. At $p_T\geq135$\,GeV the nets reach the Cram\'er--Rao limit;
+  at 2--5\,GeV every net stays 2\,\% ($\phi$) to 38\,\% ($p_T$) above it.
+\end{itemize}
+\end{minipage}}
+
+\vspace{2pt}
+{\footnotesize\textbf{Table 1.} $16\times16$ nets, best of 3 seeds (2 for pairs and ``scales only'') on the holdout. Better / equal / worse than the improved Kalman fit + LUT at 95\,\% confidence
+(paired bootstrap) in 140 cells = 5 parameters $\times$ 7 $p_T$ bins $\times$ 4 $|\eta|$ regions (28 per parameter). DSP: 5 nets, $\lceil$multiplies per track $\times\,22/108\rceil$; NN1 runs on each of a track's 11.5 measurements.}\\[1pt]
+\centerline{\footnotesize
+\begin{tabular}{lrcccccc}
+\toprule
+placement & DSP & all & $z_0$ & $\phi$ & $p_T$ & $\eta$ & $d_0$ \\
+\midrule
+\input{table.tex}
+\bottomrule
+\end{tabular}}
+
+\centerline{\includegraphics[width=\linewidth]{plots/learned.pdf}}
+\vspace{-2pt}
+{\footnotesize\textbf{Figure 1.} $16\times16$, one net per parameter. (a) NN1's median scale on the stated stub error across the strips (pitch$/\sqrt{12}$); gray: measured / stated on the same stubs (kf-limit, $p_T>100$\,GeV).
+(b) NN2's median scale on the Highland scattering width.\par}
+
+\vspace{2pt}
+\textbf{What each net learns} ($16\times16$, alone)
+\begin{itemize}
+\item \textbf{NN1} (one stub at a time): for $z_0$, $\phi$, $\eta$, $d_0$, error across the strips $\times$0.45--0.66 on barrel modules, $\times$0.54--0.91 on disks (measured: 0.65--0.78, 0.95--0.99); median offsets $\leq$\,2.7\um.
+  The $p_T$ net inflates disk errors $\times$2.4 and loses 9 $p_T$ cells above 10\,GeV (transition, endcap).
+\item \textbf{NN2} (after fit 1): scattering $\times$1.45--1.75 above 10\,GeV for $z_0$, $\phi$, $\eta$, $d_0$; $\times$0.58 at 2--5\,GeV for $p_T$. Its own estimate: weight 0 on $z_0$, $\tan\lambda$ (it only re-weights),
+  0.49 ($2$--$5$\,GeV) to 0.32 ($\geq$135\,GeV) on the curvature for $p_T$; without it (``scales only'') 11 $p_T$ cells are lost.
+\item \textbf{NN3} (after fit 2): a table on (charge, $|\eta|$, $|c|$) reproduces 91 / 73 / 73\,\% of its $p_T$ / $\phi$ / $d_0$ correction, $<$1\,\% for $z_0$, $\eta$, where a linear fit on its inputs reaches 6--8\,\%
+  and shuffling the stub residuals costs 6.2\,\% ($z_0$) and 3.6\,\% ($\eta$) in 1$\sigma$. A linear NN3: 7 better, 8 worse cells.
+\end{itemize}
+
+\centerline{\includegraphics[width=\linewidth]{plots/size.pdf}}
+\vspace{-2pt}
+{\footnotesize\textbf{Figure 2.} 1$\sigma$ resolution against hidden width (2 layers; lin = no hidden layer; 3$\times$256 = 3 layers), all $|\eta|$. Black: improved Kalman fit + LUT; dashed: Cram\'er--Rao limit on the same stubs, measured stub errors (kf-limit).\par}
+
+\vspace{2pt}
+\textbf{Larger nets}
+\begin{itemize}
+\item Better cells (hidden width: cells), NN3 alone: lin 7, 8: 30, 16: \textbf{47}, 32: 44, 64: 40, 128: 42, 256: 41, 512: 38, 3$\times$256: 41. All three: lin 46, 8: 70, 16: \textbf{73}, 64: 55, 256: 53, 512: 56.
+  NN1 alone 47, 43, 40 and NN2 alone 54, 46, 42 at 16, 64, 256.
+\item NN3, $z_0$: holdout loss 0.461 at $16\times16$, 0.459--0.461 up to $512\times512$; training loss 0.452\,$\to$\,0.419. Large all-three nets memorise ($512\times512$, $d_0$, last step: training $-$1.44, holdout 462; the holdout-best checkpoint is kept).
+\item With NN1 and NN2 in place, linear nets already get 46 cells: most of the gain is a better error model, not a nonlinear correction.
+\end{itemize}
+
+{\scriptsize Checked: torch fits = improved Kalman fit ($10^{-8}\sigma$); no-net row = kf-nn's improved KF + LUT to the digit; NN3 alone = kf-nn's net ($z_0$ 1.71/1.05\,mm vs 1.71/1.04 at 2--5/$\geq$135\,GeV); seed spread $<$1\,\%.
+Not checked: fixed point, pileup, synthesis (DSP = multiply count). Code: \texttt{hls4ml/manual-gigafitter}.\par}

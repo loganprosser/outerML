@@ -1,0 +1,23 @@
+{
+ "beam": {
+  "mean_stubs": 5.741579293926962,
+  "mults_2steps": 1298.8327001975385,
+  "dsp_2steps": 265,
+  "mults_3steps": 1948.2490502963078,
+  "dsp_3steps": 397
+ },
+ "free": {
+  "mean_stubs": 5.753533925686591,
+  "mults_2steps": 1299.199717285945,
+  "dsp_2steps": 265,
+  "mults_3steps": 1948.7995759289179,
+  "dsp_3steps": 397
+ },
+ "lin_py_odr_2steps_dsp": 392,
+ "kf_improve_reference_dsp": {
+  "improved KF (K4', outside-in only)": 185,
+  "improved KF (K4, with smoother)": 308,
+  "holistic GN with kink priors, 2 steps": 683,
+  "GN without kink priors, 2 steps (W + Lorentz + bend)": 496
+ }
+}

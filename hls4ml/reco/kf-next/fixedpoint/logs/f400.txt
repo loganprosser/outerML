@@ -1,0 +1,3 @@
+test 400 jobs 1 cfgs ['k4c', 'rts', 'b1']
+coll 0 NaN fraction per cfg: [0.01]
+coll 1 NaN fraction per cfg: [0.0075]

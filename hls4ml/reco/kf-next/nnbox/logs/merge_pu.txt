@@ -1,0 +1,2 @@
+coll 0: K4c ok 39265, B1 ok 39008, both 39008 of 39468
+coll 1: K4c ok 39445, B1 ok 39181, both 39181 of 39468

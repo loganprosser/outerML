@@ -1,0 +1,4 @@
+hold 6000 jobs 4 cfgs ['k4c', 'b1']
+coll 0 NaN fraction per cfg: [0.0057 0.0057 0.0057 0.0057]
+trainf 4000 jobs 4 cfgs ['k4c', 'b1']
+coll 1 NaN fraction per cfg: [0.005 0.005 0.005 0.005]

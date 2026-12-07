@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 0.7344 hold 0.7192 hold s68 133.4  49s
+1000 train 0.5621 hold 0.6640 hold s68 128.4  98s
+1500 train 0.4882 hold 0.6854 hold s68 129.3  147s
+2000 train 0.4160 hold 0.8206 hold s68 129.2  195s
+2500 train 0.3160 hold 1.1139 hold s68 134.1  244s
+3000 train 0.1971 hold 1.5582 hold s68 138.5  292s
+3500 train 0.0583 hold 2.7703 hold s68 140  341s
+4000 train -0.1554 hold 5.4916 hold s68 142.6  390s
+4500 train -0.2557 hold 8.0413 hold s68 145.6  438s
+5000 train -0.4417 hold 14.3061 hold s68 145.3  487s
+5500 train -0.5860 hold 24.8098 hold s68 147.8  536s
+6000 train -0.7706 hold 47.1194 hold s68 145.5  584s
+6500 train -1.0357 hold 99.9527 hold s68 148  633s
+7000 train -1.2127 hold 295.6590 hold s68 148.9  681s
+7500 train -1.4280 hold 706.1541 hold s68 147.9  730s
+8000 train -1.4710 hold 942.3801 hold s68 148  776s
+{"cfg": "123", "target": "d0", "hidden": [512, 512], "seed": 1, "lr": 0.001, "steps": 8000, "mults": {"nn1": 271872, "nn2": 303616, "nn3": 299008}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.5711061510623715, "train_bad": 0, "hold_loss": 0.6640345173281215, "hold_bad": 13, "hold_s68": 128.40946704290383, "test_loss": 0.6701452397099295, "test_bad": 29, "test_s68": 123.69655154802763, "time_s": 777.1654844284058}

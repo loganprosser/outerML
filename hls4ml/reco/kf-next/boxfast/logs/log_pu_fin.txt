@@ -1,0 +1,43 @@
+pu 39468 jobs 8 variants
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: overflow encountered in multiply
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: overflow encountered in multiply
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: overflow encountered in multiply
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:30: RuntimeWarning: overflow encountered in exp
+  pa, pb = np.exp(-0.5 * a * a - LOG2PI - lz), np.exp(-0.5 * b * b - LOG2PI - lz)
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: invalid value encountered in subtract
+  var = 1 + a * pa - b * pb - d * d
+/nfs/cms/hw/logan/claude_autorun/outerML/hls4ml/reco/kf-next/boxfast/bflib.py:32: RuntimeWarning: overflow encountered in multiply
+  var = 1 + a * pa - b * pb - d * d
+coll 0 NaN fraction per row: [0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117
+ 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117 0.0117
+ 0.0117 0.0117 0.0117 0.0117 0.0117]
+coll 1 NaN fraction per row: [0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073
+ 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0073 0.0074 0.0073
+ 0.0073 0.0074 0.0073 0.0073 0.0073]

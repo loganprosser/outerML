@@ -1,0 +1,239 @@
+{
+ "min (this mode)": {
+  "widths": {
+   "hit": 42,
+   "arg": 43,
+   "pos": 40,
+   "res": 41,
+   "W": 42,
+   "J": 41,
+   "WJ": 42,
+   "N": 42,
+   "schur": 38,
+   "sN": 37,
+   "piv": 40,
+   "L": 40,
+   "y": 42,
+   "dp": 40,
+   "par": 42,
+   "s": 33,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "min, LUT retrained on the fixed-point fit": {
+  "widths": {
+   "hit": 42,
+   "arg": 43,
+   "pos": 40,
+   "res": 41,
+   "W": 42,
+   "J": 41,
+   "WJ": 42,
+   "N": 42,
+   "schur": 38,
+   "sN": 37,
+   "piv": 40,
+   "L": 40,
+   "y": 42,
+   "dp": 40,
+   "par": 42,
+   "s": 33,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "retrain_lut": true
+ },
+ "min (joint beam + free: class-wise maximum)": {
+  "widths": {
+   "hit": 42,
+   "arg": 43,
+   "pos": 40,
+   "res": 41,
+   "W": 42,
+   "J": 41,
+   "WJ": 42,
+   "N": 42,
+   "schur": 41,
+   "sN": 40,
+   "piv": 40,
+   "L": 40,
+   "y": 42,
+   "dp": 40,
+   "par": 42,
+   "s": 39,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ },
+ "min + CMS DTC stub input (r 12, phi 15, z 14)": {
+  "widths": {
+   "hit": 42,
+   "arg": 43,
+   "pos": 40,
+   "res": 41,
+   "W": 42,
+   "J": 41,
+   "WJ": 42,
+   "N": 42,
+   "schur": 38,
+   "sN": 37,
+   "piv": 40,
+   "L": 40,
+   "y": 42,
+   "dp": 40,
+   "par": 42,
+   "s": 33,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "in": [
+   12,
+   15,
+   14
+  ]
+ },
+ "min + CMS TTTrack output word": {
+  "widths": {
+   "hit": 42,
+   "arg": 43,
+   "pos": 40,
+   "res": 41,
+   "W": 42,
+   "J": 41,
+   "WJ": 42,
+   "N": 42,
+   "schur": 38,
+   "sN": 37,
+   "piv": 40,
+   "L": 40,
+   "y": 42,
+   "dp": 40,
+   "par": 42,
+   "s": 33,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "out": "cms"
+ },
+ "CMS stub input + 20-bit internal classes + CMS output word": {
+  "widths": {
+   "hit": 20,
+   "arg": 20,
+   "pos": 20,
+   "res": 20,
+   "W": 20,
+   "J": 20,
+   "WJ": 20,
+   "N": 20,
+   "schur": 20,
+   "sN": 20,
+   "piv": 20,
+   "L": 20,
+   "y": 20,
+   "dp": 20,
+   "par": 20,
+   "s": 20,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "out": "cms",
+  "in": [
+   12,
+   15,
+   14
+  ]
+ },
+ "20-bit internal classes, min inputs": {
+  "widths": {
+   "hit": 20,
+   "arg": 20,
+   "pos": 20,
+   "res": 20,
+   "W": 20,
+   "J": 20,
+   "WJ": 20,
+   "N": 20,
+   "schur": 20,
+   "sN": 20,
+   "piv": 20,
+   "L": 20,
+   "y": 20,
+   "dp": 20,
+   "par": 20,
+   "s": 20,
+   "in_r": 43,
+   "in_phi": 39,
+   "in_z": 39,
+   "lor": 34
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  }
+ }
+}

@@ -1,0 +1,23 @@
+5966 tracks, coll 0
+k4c  combo low (M 14-22)                              bad(>1.02)   4  worst c 1.034 eta 1.008 phi 1.034 z0 1.019
+k4c  combo safe (M 16-24)                             bad(>1.02)   2  worst c 1.039 eta 1.009 phi 1.052 z0 1.014
+k4c  all M=28                                         bad(>1.02)   0  worst c 1.007 eta 1.009 phi 1.005 z0 1.008
+k4c  all M=32                                         bad(>1.02)   0  worst c 1.007 eta 1.009 phi 1.005 z0 1.007
+k4c  safe + 1/x table A=6 nr=2 nrw=28                 bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  safe + 1/x table A=8 nr=2 nrw=28                 bad(>1.02)   2  worst c 1.038 eta 1.009 phi 1.052 z0 1.014
+k4c  safe + 1/x table A=8 nr=1 nrw=28                 bad(>1.02)  16  worst c 1.056 eta 1.016 phi 1.044 z0 1.018
+k4c  safe + 1/x table A=11 nr=1 nrw=28                bad(>1.02)   1  worst c 1.014 eta 1.009 phi 1.012 z0 1.023
+k4c  safe + 1/x table A=12 nr=1 nrw=28                bad(>1.02)   2  worst c 1.039 eta 1.009 phi 1.052 z0 1.014
+k4c  safe + 1/x table A=12 nr=1 nrw=24                bad(>1.02)   3  worst c 1.044 eta 1.009 phi 1.052 z0 1.023
+k4c  safe + 1/x table A=10 nr=2 nrw=24                bad(>1.02)   3  worst c 1.039 eta 1.009 phi 1.052 z0 1.021
+b1   combo low (M 14-22)                              bad(>1.02)  20  worst c 1.039 eta 1.050 phi 1.056 z0 1.088
+b1   combo safe (M 16-24)                             bad(>1.02)   0  worst c 1.010 eta 1.014 phi 1.005 z0 1.016
+b1   all M=28                                         bad(>1.02)   0  worst c 1.011 eta 1.009 phi 1.004 z0 1.013
+b1   all M=32                                         bad(>1.02)   0  worst c 1.011 eta 1.009 phi 1.004 z0 1.013
+b1   safe + 1/x table A=6 nr=2 nrw=28                 bad(>1.02)   2  worst c 1.008 eta 1.029 phi 1.005 z0 1.019
+b1   safe + 1/x table A=8 nr=2 nrw=28                 bad(>1.02)   0  worst c 1.006 eta 1.013 phi 1.005 z0 1.010
+b1   safe + 1/x table A=8 nr=1 nrw=28                 bad(>1.02)  13  worst c 1.035 eta 1.046 phi 1.035 z0 1.030
+b1   safe + 1/x table A=11 nr=1 nrw=28                bad(>1.02)   5  worst c 1.014 eta 1.047 phi 1.006 z0 1.028
+b1   safe + 1/x table A=12 nr=1 nrw=28                bad(>1.02)   0  worst c 1.006 eta 1.017 phi 1.005 z0 1.019
+b1   safe + 1/x table A=12 nr=1 nrw=24                bad(>1.02)   2  worst c 1.010 eta 1.055 phi 1.009 z0 1.020
+b1   safe + 1/x table A=10 nr=2 nrw=24                bad(>1.02)   1  worst c 1.019 eta 1.018 phi 1.006 z0 1.027

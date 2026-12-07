@@ -1,0 +1,2 @@
+test_prompt 12126 rows; |sim - reco| hit distance [um] median 525.5699157714844 P99 24242.271423339847
+test_disp 12126 rows; |sim - reco| hit distance [um] median 525.5699157714844 P99 24242.271423106766

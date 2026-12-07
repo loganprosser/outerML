@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,enumitem,array,tabularx,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\pT}{p_T}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % plain TeX input: \input inside a tabular breaks \bottomrule
+
+\title{Beyond the Kalman filter on the L1 stubs:\\five fit experiments}
+\author{Logan Austin Prosser \and Claude Opus 5.5 (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\section*{Results in short}
+\begin{itemize}
+\item On the official L1 stubs our improved Kalman filter with its bias table already beats the gigafitter (better in 110 of 112 bins) and sits at the Cram\'er--Rao limit in $\pT$,
+  $\phi$ and $d_0$ at $\pT \geq 135$\,GeV. What is left are two gaps every fit shares: $\pT$ at low $\pT$ (1.04 vs 0.752\,\% of $\pT$ at 2--5\,GeV) and $z_0$, $\eta$ at every $\pT$.
+\item \textbf{The $z_0$/$\eta$ gap comes from treating the along-strip position as Gaussian.} A fit that treats it as a box (the crossing is anywhere along the strip) and takes the
+  posterior mean improves $z_0$ and $\eta$ by 4--8\,\% above 10\,GeV, beats the improved Kalman filter in 43 of 112 bins and loses none, and reaches the limit in $z_0$ at
+  $\geq 135$\,GeV (1.021 vs 1.022\,mm).
+\item One truncated-Gaussian step plus one extra Gauss--Newton step (``boxfast'') keeps that gain (40 bins better, none worse; 200 pileup: 44 better, 3 worse) for about 1,041 DSPs instead of
+  about 11,000. \textbf{On the improved Kalman filter the same correction (``B1'') keeps it for 538 DSPs}, 1.5 times the filter as emulated (360 DSPs): against its own base
+  with the same bias table, $z_0$ $-6.9$\,\% and $\eta$ $-6.8$\,\% at $\geq 135$\,GeV.
+\item \textbf{The low-$\pT$ gap does not come from scattering tails}: heavy-tailed kinks change nothing beyond noise (2 bins better, none worse, against the same fit without them).
+\item A linearized fit with trained constants is cheap (52--189 DSPs) but worse than the gigafitter (loses 72 of 112 bins even with one weighted step).
+\item \textbf{Follow-up (Section~\ref{sec:follow}): the low-$\pT$ gap is physics the Gaussian limit leaves out, not a fit problem.} With every stub moved onto the muon's Geant4
+  trajectory, $\pT$ at 2--5\,GeV stays at 1.04\,\%; the excess over the limit comes from the tails of the real scattering angles, energy-loss straggling, the field and where the
+  material really sits. No change of the fit's model recovers any of it.
+\item \textbf{Follow-up: fixed point.} The improved Kalman filter and B1 keep their resolution (0 worse bins) only with a floating exponent and 20--26 mantissa bits; at firmware level
+  (DSP48E2 slices from the operand widths) they cost 762 and 1,127 DSPs instead of 360 and 538. B1's $z_0$/$\eta$ gain survives.
+\end{itemize}
+
+\section{What was tried}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The five experiments (folders under \texttt{hls4ml/reco/kf-next/}). Each started from the existing fits, used the same muons, stubs and evaluation as the earlier stub studies,
+and was checked by an independent verifier; the verifiers' corrections are recorded at the end of each \texttt{report.md}.}
+\label{tab:exps}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+experiment & idea & aimed at \\
+\midrule
+linear & track parameters as a trained linear function of the stub coordinates per sector and hit pattern (as in pattern-based trigger fits); one matrix--vector product per track &
+  the improved filter's resolution for few DSPs \\
+tails & Student-$t$ or two-Gaussian priors on the scattering kinks of the holistic fit, so one hard scatter does not pull the whole track & the low-$\pT$ $\pT$ gap \\
+box & the along-strip error as a box (PS macro-pixel 1.467\,mm, 2S strip 5.025\,cm) instead of a Gaussian of width length$/\sqrt{12}$; posterior mean by sampling around the holistic fit &
+  the $z_0$/$\eta$ gap \\
+boxfast & the same, cheaply: one expectation-propagation step per hit (truncated-Gaussian moments from tables) and one extra weighted Gauss--Newton step & the cost of box \\
+boxcheap & the same step inside the base fit's two steps (A1), or on the improved Kalman filter (B1) & the cost of boxfast \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item Sample: muon gun, CMSSW\_17\_0\_0, geometry D121, no pileup; 39,447 muons for the 4-parameter fit ($z_0$, $\phi$, $\pT$, $\eta$) and 39,616 for the $d_0$ fit. Second test: 200-pileup
+  muons, nothing retrained. $1\sigma = (P_{84.13} - P_{15.87})/2$ of (estimate $-$ truth).
+\item Bins: 7 true-$\pT$ bins $\times$ 4 $|\eta|$ regions; 112 bins for the 4-parameter fit, 28 for $d_0$. Better / tie / worse: paired bootstrap, 95\,\% interval, 400 resamples.
+\item Reference fits: the official (CMSSW) Kalman filter; the gigafitter; our improved Kalman filter (exact stub errors, Lorentz shift, bend, scattering process noise, smoother);
+  the holistic fit (the gigafitter's batch fit plus bend, scattering kinks and the material before the first stub). All with the 0-DSP bias table (LUT) where marked.
+\end{itemize}
+
+\section{Results}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{$1\sigma$, all $|\eta|$, in the lowest and highest $\pT$ bin. DSP: multiplications $\times$ 22/108 per fit, in \texttt{kf-improve/cost.md}'s every-multiply model where available
+(official, improved filter, holistic, boxfast); $^a$ counted as \texttt{cost\_gf.py} (without lookups and divisions); $^b$ not counted (the fit iterates about 2.4 times as often as the
+holistic fit); $^c$ plus an iterative start that is not counted (with a start an FPGA can compute, its high-$\pT$ gain disappears on the holdout); box: rough estimate of the sampler as built. Units: $\pT$ \% of $\pT$, $z_0$ mm, $\phi$ mrad, $\eta$ $10^{-4}$, $d_0$ \textmu m. The four experiment rows include their LUT (fitted on training muons); the holistic row's LUT is cross-fitted on halves of the test muons (slightly optimistic); GN = Gauss--Newton step, EP = expectation-propagation moment step.}
+\label{tab:sigma}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrcccccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$\pT$} & \multicolumn{2}{c}{$z_0$} & \multicolumn{2}{c}{$\phi$} & \multicolumn{2}{c}{$\eta$} & \multicolumn{2}{c}{$d_0$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+fit & DSP & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135\,GeV \\
+\midrule
+\rawinput{kn_sigma.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Better / tie / worse bins of each experiment's best row (with its LUT) against the reference fits; 4-parameter fit (112 bins) and $d_0$ (28 bins).}
+\label{tab:wtl}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{improved filter + LUT} & \multicolumn{2}{c}{holistic + LUT} & \multicolumn{2}{c}{gigafitter + LUT} & \multicolumn{2}{c}{official filter} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+ & 112 & 28 & 112 & 28 & 112 & 28 & 112 & 28 \\
+\midrule
+\rawinput{kn_wtl.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{box and boxfast}
+\begin{itemize}
+\item Against the same holistic fit with Gaussian errors, box improves $z_0$ by 2.9\,\% and $\eta$ by 1.1\,\% at 2--5\,GeV and both by 4--8\,\% above 10\,GeV (30--65\,GeV: $z_0$ 1.162 $\to$
+  1.074\,mm, $\eta$ 15.02 $\to$ 13.90 $\times 10^{-4}$); $d_0$ by 2--4\,\% above 10\,GeV; $\pT$ and $\phi$ move by at most 2.6\,\%.
+\item The gap to the limit closed (all $|\eta|$): $z_0$ 27\,\% at 2--5\,GeV and 101\,\% at $\geq 135$\,GeV; $\eta$ 12\,\% and 76\,\%. In a few transition and endcap bins box is below the
+  Gaussian limit (e.g.\ transition $z_0$, 100--135\,GeV: 0.818 vs 0.859\,mm); no significance test against the limit was done.
+\item The maximum of a flat-top likelihood is a worse estimate than the Gaussian fit; the posterior mean is what helps.
+\item boxfast matches the sampler within noise (4 bins better, 2 worse of 112) with one moment step (16 DSPs) and one extra Gauss--Newton step (342 DSPs); more iterations, PS-only or
+  2S-only variants add nothing. On 200-pileup muons: $z_0$ at $\geq 135$\,GeV 1.185 $\to$ 1.103\,mm, $\eta$ 15.46 $\to$ 14.53 $\times 10^{-4}$.
+\end{itemize}
+
+\subsection*{boxcheap: the same gain for less}
+\begin{itemize}
+\item B1 (the improved filter's smoother, then one truncated-Gaussian step per hit with the cavity variance from a table, then one outside-in pass): against its own base with the
+  same bias-table procedure, $z_0$ $-1.4$ / $-5.0$ / $-6.9$\,\% and $\eta$ $-0.9$ / $-5.2$ / $-6.8$\,\% at 2--5 / 10--30 / $\geq 135$\,GeV, $d_0$ $-2.0$ to $-2.5$\,\% above 10\,GeV,
+  $\pT$ and $\phi$ within 1.7\,\%. It ties boxfast in every bin; 538 DSPs.
+\item A1 (Gauss--Newton step, truncated-Gaussian step, weighted Gauss--Newton step, so no extra step; 710 DSPs) nearly matches it on the test muons (5 of 112 bins worse than boxfast), but its starting helix came from an iterative
+  circle fit and its scattering priors from a converged fit, neither counted. With a start an FPGA can compute, A1's gain above 65\,GeV disappears on the training holdout; with one
+  extra step (A2, 1,052 DSPs) it comes back but $\pT$ is 3.4\,\% worse there.
+\item The gain needs the hit's cavity (the track's prediction for that hit without the hit itself); simpler stand-ins fail.
+\item Settings were chosen on the training holdout and the main variants declared before the test run; the reference row \texttt{improved KF + LUT} uses a differently fitted bias
+  table, so the like-for-like numbers above are against B1's own base.
+\end{itemize}
+
+\subsection*{tails}
+\begin{itemize}
+\item Student-$t$ kinks, two-Gaussian kinks and per-layer measured scattering widths change the $1\sigma$ by 1--3\,\% at 2--30\,GeV, at the noise of the tuning samples; $\pT$ at 2--5\,GeV
+  stays at 1.04--1.05\,\% of $\pT$ against the 0.752\,\% limit. The two-Gaussian prior makes $\phi$ at 2--5\,GeV worse (1.11 $\to$ 1.14\,mrad, without LUT).
+\item So the remaining low-$\pT$ gap is not the shape of the scattering. Candidates left from \texttt{kf-limit}: energy loss, the field map, a thick-scatterer model, or an optimistic limit.
+\end{itemize}
+
+\subsection*{linear}
+\begin{itemize}
+\item A pure trained linear fit reaches roughly the official filter in $\phi$, $z_0$ and $\eta$ at $\geq 135$\,GeV but is 17--23\,\% worse in $\pT$, for 52--76 DSPs. In the endcap the
+  per-stub weights vary continuously with the inclined 2S strips, so finer sectors only leave muons in sectors without training data.
+\item With the output of one weighted Gauss--Newton step as extra inputs it comes within 3--9\,\% of the gigafitter at $\geq 135$\,GeV (189 instead of 265 DSPs), still losing 72 of 112
+  bins to it and 108 to the improved filter.
+\end{itemize}
+
+\section{What it means}
+\begin{itemize}
+\item The fits on stubs are now limited by information and its model, not by the fitting method: the improved filter, the holistic fit and a heavy-tailed fit agree within noise, and the
+  one gain left (box) comes from modelling a measurement correctly.
+\item For the trigger the question is cost. On the improved Kalman filter the box correction costs 178 DSPs more (538 against 360) and improves $z_0$ and $\eta$ by about 5--7\,\% above
+  10\,GeV. In fixed point this becomes 1,127 against 762 DSP48E2 slices (Section~\ref{sec:follow}); the 2--5\,GeV bin is limited by the physics of the muon's path, not by the fit.
+\end{itemize}
+
+\section{Follow-up (December 6): the open items}\label{sec:follow}
+
+\subsection*{Why $\pT$ at 2--5\,GeV sits above the limit (\texttt{lowpt/})}
+A new CMSSW analyzer (\texttt{lowpt/MuSim.cc}) dumps the Geant4 truth of every gun muon along the tracker: position, momentum and the field at each sensor it crosses. The fit is the
+holistic final fit (equal to the improved filter within noise) with its LUT; $\pT$ 1$\sigma$ in \% of $\pT$.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{$\pT$ at 2--5\,GeV, 1$\sigma$ with the LUT. Rows 1--4: synthetic stubs on the fit's own trajectory model (perfect measurements), adding one real effect at a time;
+row 5: every real stub moved onto the Geant4 trajectory (across-strip coordinate exact); row 6: the fit. Share = increase of the variance over the previous row, of the barrel gap
+($0.682^2 - 0.469^2$).}
+\label{tab:lowpt}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+trajectory & barrel & all $|\eta|$ & share of barrel gap \\
+\midrule
+Gaussian kinks, model width (as the limit) & 0.469 (limit 0.485) & 0.808 (limit 0.753) & \\
+Geant4 kink angles & 0.598 & 0.928 & 56\,\% \\
++ Geant4 energy loss per segment & 0.633 & 0.969 & 18\,\% \\
++ Geant4 field per segment & 0.649 & 0.999 & 8\,\% \\
+real trajectory, perfect stubs & 0.669 & 1.043 & 11\,\% \\
+real stubs (the fit) & 0.682 & 1.041 & 7\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Perfect stubs barely change $\pT$ at 2--5\,GeV (1.043 vs 1.041\,\%; barrel 0.669 vs 0.682\,\%) but do at $\geq 135$\,GeV (1.57 vs 2.50\,\%): at low $\pT$ the measurement is not what limits.
+\item Measured stub and bend errors at 2--5\,GeV are 0.78--0.81 of the fit's model in the barrel and 0.87--1.04 in the disks, as at high $\pT$.
+\item Real scattering against the model (1$\sigma$ of the angle / model width): PS barrel 0.71--0.85 (down to 0.34 at $|\eta| \approx 2.3$, tilted modules), 2S barrel 1.10--1.17,
+  PS disks 0.87--0.89, 2S disks 0.96--1.12, everything before the first stub 1.27--1.29; 1--5\,\% of angles lie beyond 3 model widths (Gaussian: 0.27\,\%).
+\item With Gaussian widths equal to the real angles' trimmed rms, the limit at 2--5\,GeV is 0.785\,\% (barrel 0.555\,\%): fit / limit 1.33 (barrel 1.23) instead of 1.38 (1.41).
+\item Nothing on the fit side recovers the gap: Geant4-calibrated scattering widths (core or rms, parity cross-fitted) 0--2 better and 0--5 worse of 112 bins; a per-muon field
+  correction or a finer table in ($|\eta|$, $z_0$): no gain.
+\end{itemize}
+
+\subsection*{Fixed point and firmware DSP (\texttt{fixedpoint/})}
+\begin{itemize}
+\item Numpy emulation of K4c, K4 RTS and B1 equal to the float code to $3\times10^{-10}$\,cm in $z_0$ (B1 $7\times10^{-7}$\,cm), then every intermediate class quantised.
+\item Passing design (0 worse of 112 + 28 bins against float, each with its own LUT): floating exponent, mantissa 20--26 bits, stub grid $2^{-10}$\,cm and $2^{-20}$\,rad,
+  $1/x$ from a 128-entry table plus 2 Newton steps. Plain fixed point fails for $S$, its determinant and $1/S$ (range $2^{-16}$--$2^{29}$, from the weak starting prior).
+  The CMS firmware KF's own widths fail (108 of 112 bins worse).
+\item DSP48E2 (27$\times$18 slices from the operand widths, same 22/108 time multiplexing): K4c 762, K4 RTS 638, B1 1,127 (multiply count: 360, 308, 538). Latency model at
+  360\,MHz: 5.4\,\textmu s (K4c), 7.6\,\textmu s (B1).
+\item B1 against its base in fixed point: $z_0$ $-7.4$\,\%, $\eta$ $-7.2$\,\% at $\geq 135$\,GeV (float $-6.9$, $-6.8$\,\%); 48 better, 0 worse of 112 bins.
+\item No synthesis (no Vivado or Vitis HLS on the cluster); a tighter starting prior, which would likely cut the widths, was not tried.
+\item The gigafitter (\texttt{manual-gigafitter/stubs/fixedpoint/}) works in plain fixed point, 22--36 bits per class, 0 worse bins; 1,378 DSP48E2 slices against 265 in the
+  multiply count. The CMS stub format (DTC widths) is too coarse for it: 47 of 112 bins worse.
+\end{itemize}
+
+\section{Not checked}
+\begin{itemize}
+\item Protocol: linear chose its settings on the test muons (the 200-pileup muons, not used for tuning, give the same result); box first looked at its variants on 300 and 2,000 test
+  muons before tuning on training data; boxfast computed its variants on 500 test muons during a reproduction check (only the reference row was read); tails' per-layer scattering
+  constants come from \texttt{kf-limit}, measured on half of the test muons; the holistic fit's pre-first-stub kink may have been chosen on halves of the test sample (affects all its
+  variants equally).
+\item DSP: multiplication counts, not synthesis; the models differ between rows as the caption says. box's sampler cost is a rough estimate. The follow-up's DSP48E2 counts come from
+  operand widths in an emulation, also not from synthesis.
+\item Follow-up: the Geant4 material calibration uses the test muons' truth (event-parity cross-fitted), since the training samples kept no simulated hits; the endcap decomposition is
+  not clean (the box-shaped along-strip error enters $\pT$ through $r$ there).
+\item No significance test against the Cram\'er--Rao limit; the limit is a Gaussian bound, so the box fits can legitimately go below it.
+\item 200 pileup was run for linear, boxfast and boxcheap only. boxcheap's DSPs are assembled from \texttt{kf-improve}'s items, not a firmware count.
+\end{itemize}
+
+\section{Files}
+\texttt{hls4ml/reco/kf-next/\{linear,tails,box,boxfast,boxcheap\}/}: code, results json, \texttt{report.md} with the verifiers' notes. Follow-up: \texttt{lowpt/} and
+\texttt{fixedpoint/}, each with its \texttt{report.md}. This note's tables: \texttt{make\_kf\_next.py} $\to$
+\texttt{kn\_sigma.tex}, \texttt{kn\_wtl.tex}.
+
+\end{document}

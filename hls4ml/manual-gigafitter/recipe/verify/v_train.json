@@ -1,0 +1,43 @@
+{
+ "n": 1397056,
+ "nonfinite": 0,
+ "removed": 0.15893564753309816,
+ "lut_n": {
+  "d0": 1397056,
+  "z0": 698528,
+  "phi": 1397056,
+  "pt": 1397056,
+  "eta": 1397056
+ },
+ "lut_max_abs_diff_table": {
+  "d0": 0.0,
+  "z0": 0.0,
+  "phi": 0.0,
+  "pt": 0.0,
+  "eta": 0.0
+ },
+ "lut_same_keys": {
+  "d0": true,
+  "z0": true,
+  "phi": true,
+  "pt": true,
+  "eta": true
+ },
+ "lut_max_abs_diff_edges": {
+  "d0": 0.0,
+  "z0": 0.0,
+  "phi": 0.0,
+  "pt": 0.0,
+  "eta": 0.0
+ },
+ "truth_overlap_c_eta_phi": {
+  "test_disp": {
+   "n_test_unique": 12126,
+   "n_overlap_with_train": 0
+  },
+  "test_prompt": {
+   "n_test_unique": 12126,
+   "n_overlap_with_train": 0
+  }
+ }
+}

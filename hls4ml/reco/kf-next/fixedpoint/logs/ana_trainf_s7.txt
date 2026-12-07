@@ -1,0 +1,7 @@
+3980 tracks, coll 1
+k4c  F1 float-exp M 14-24                             bad(>1.02)   2  worst c 1.020 eta 1.009 phi 1.002 z0 1.042 d0 1.000
+k4c  F2 float-exp M=28                                bad(>1.02)   0  worst c 1.004 eta 1.007 phi 1.003 z0 1.004 d0 1.000
+k4c  F3 fixed per element, floating S/inv             bad(>1.02)   7  worst c 1.036 eta 1.100 phi 1.070 z0 1.201 d0 1.000
+b1   F1 float-exp M 14-24                             bad(>1.02)   6  worst c 1.041 eta 1.031 phi 1.020 z0 1.014 d0 1.000
+b1   F2 float-exp M=28                                bad(>1.02)   0  worst c 1.012 eta 1.006 phi 1.013 z0 1.008 d0 1.000
+b1   F3 fixed per element, floating S/inv             bad(>1.02)   8  worst c 1.041 eta 1.035 phi 1.022 z0 1.027 d0 1.000

@@ -1,0 +1,24 @@
+nk_prompt_train.npz 353149 rows
+nk_prompt_hold.npz 39289 rows
+nb_prompt_train.npz 353149 rows
+nb_prompt_hold.npz 39289 rows
+nk_wide_train.npz 166398 rows
+nk_wide_hold.npz 18420 rows
+nb_wide_train.npz 166398 rows
+nb_wide_hold.npz 18420 rows
+rows with all fits: 39486 of 40000
+nb_g17_c0.npz 39486 rows
+rows with all fits: 39616 of 40000
+nb_g17_c1.npz 39616 rows
+rows with all fits: 39008 of 39468
+nb_pu_c0.npz 39008 rows
+rows with all fits: 39181 of 39468
+nb_pu_c1.npz 39181 rows
+rows with all fits: 39486 of 40000
+nk_g17_c0.npz 39486 rows
+rows with all fits: 39616 of 40000
+nk_g17_c1.npz 39616 rows
+rows with all fits: 39265 of 39468
+nk_pu_c0.npz 39265 rows
+rows with all fits: 39445 of 39468
+nk_pu_c1.npz 39445 rows

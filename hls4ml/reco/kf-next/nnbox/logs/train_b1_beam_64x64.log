@@ -1,0 +1,14 @@
+/nfs/cms/tracktrigger/logan/claude_autorun/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+step 20000 1.0 min, best hold NLL median 0.5486
+step 40000 2.1 min, best hold NLL median 0.5478
+step 60000 3.2 min, best hold NLL median 0.5478
+step 80000 4.2 min, best hold NLL median 0.5478
+step 100000 5.3 min, best hold NLL median 0.5478
+step 120000 6.4 min, best hold NLL median 0.5478
+step 140000 7.4 min, best hold NLL median 0.5478
+step 160000 8.6 min, best hold NLL median 0.5478
+step 180000 9.9 min, best hold NLL median 0.5478
+step 200000 11.1 min, best hold NLL median 0.5478
+64x64: trained 72 nets in 11.1 min
+64x64: done in 11.5 min

@@ -1,0 +1,14 @@
+official Kalman filter & 79 / 111 & 1.41 & 4.93 & 1.92 & 1.73 & 1.225 & 0.125 & 471 & 134 \\
+official Kalman filter + LUT & 79 / 111 & 1.23 & 4.69 & 1.93 & 1.72 & 1.164 & 0.122 & 462 & 140 \\
+firmware Kalman filter & -- & 1.55 & 9.35 & 2.59 & 2.33 & 1.220 & 0.213 & -- & -- \\
+improved Kalman filter + LUT & 185--308 & 1.04 & 2.48 & 1.74 & 1.10 & 1.030 & 0.066 & 406 & 68 \\
+improved filter + $16\times16$ net (Frankenstein) & 1,711--1,834 & 1.03 & 2.47 & 1.71 & 1.04 & 1.030 & 0.066 & 387 & 65 \\
+\midrule
+gigafitter, raw stubs & 265 & 1.49 & 4.41 & 2.71 & 1.30 & 1.401 & 0.112 & 537 & 125 \\
+gigafitter + Lorentz shift & 265 & 1.50 & 3.25 & 2.67 & 1.25 & 1.423 & 0.082 & 538 & 91 \\
+gigafitter + Lorentz shift + LUT & 265 & 1.15 & 3.07 & 2.66 & 1.25 & 1.317 & 0.081 & 475 & 85 \\
+\midrule
+gigafitter + NN3, one net & 1,700 & 1.12 & 3.09 & 1.90 & 1.21 & 1.067 & 0.081 & 415 & 91 \\
+gigafitter + NN2, one net & 2,910 & 1.13 & 3.13 & 1.79 & 1.21 & 1.042 & 0.081 & 410 & 90 \\
+gigafitter + all three, one net & 7,606 & 1.12 & 3.10 & 1.75 & 1.20 & 1.035 & 0.080 & 406 & 90 \\
+Cram\'er--Rao reference & -- & 0.75 & 2.49 & 1.55 & 1.02 & 0.977 & 0.069 & 344 & 67 \\

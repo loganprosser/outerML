@@ -1,0 +1,20 @@
+{
+  "declared": "2026-12-06, before any nnbox net was trained and before any gun17 or PU200 evaluation of nnbox (only b1feat.py check: B1 parameters of this code vs boxcheap bckf.run_rts on 597 gun17 fits, nothing else read)",
+  "arms": {
+    "control": "K4c (kf-nn feat.py fit products, unchanged) + net on input set c (c_cov_res, 70 inputs), kf-nn train_nn.py protocol (Gaussian NLL, AdamW, OneCycle, batch 512, 200k steps, best-holdout-NLL checkpoint, 3 lr (3e-3, 1e-3, 3e-4) x 3 seeds (42, 1337, 2024), fixed point 18/18/20)",
+    "test": "B1 (boxcheap primary, code checked identical) + net on the same input set c built from B1's final track (parameters, covariance, chi2 of position and bend, stub count, layer pattern, per-stub residuals to B1's track); secondary set c_ep = c + EP-corrected along residual per stub slot (76 inputs)",
+    "baselines": "B1 + LUT and improved KF + LUT (harness row, LUT on all kf-nn non-holdout training muons); also improved KF + LUT on the nnbox muons; LUT = kf-nn median-error LUT (charge sign, |eta| 0.2, |c| octile) fitted on the non-holdout training muons of the same row"
+  },
+  "training_muons": "both arms on the same muons: kf-nn trA+trB (beam, coll 0) and wA+wB (free, coll 1), all muons where both K4c and B1 succeeded; holdout (evt // 7) % 10 == 0 used only for the checkpoint and learning-rate choice",
+  "learning_rate": "per (arm, size, input set, parameter): the learning rate with the lowest mean holdout NLL over the 3 seeds; each of the 3 seeds at that rate is a separate row",
+  "primary": {
+    "a": "B1 + net c 16x16 vs B1 + LUT",
+    "b": "K4c + net c 16x16 (control) vs improved KF + LUT (harness row, the reference of kf-nn's 40/72/0)",
+    "c": "B1 + net c 16x16 vs K4c + net c 16x16 (same seed index)",
+    "statistic": "W/T/L over beam 112 cells (z0, phi, pT, eta x 7 pT bins x 4 |eta| regions) and d0 28 cells, harness paired bootstrap 95 %, 400 resamples, bootstrap seeds 7 and 8; reported per seed (3 net seeds) and as the mean over the 3 seeds; per parameter; gun17 and PU200 (frozen, nothing retrained)",
+    "real_gain_rule": "a gain is real if, on gun17, the mean over the 3 net seeds is W >= 6 of 112 beam cells (or W >= 3 of 28 d0 cells), every net seed and both bootstrap seeds have W > L and L <= 1, and on PU200 every net seed has W > L. Otherwise: no real gain. (Chance level with no effect: about 2.5 % of cells W and 2.5 % L, i.e. about 2.8 of 112.)",
+    "control_reproduced_rule": "control (b) reproduces kf-nn if the mean over seeds is within about 10 cells of kf-nn's 40 W in beam mode and L <= 2 on gun17"
+  },
+  "secondary": ["8x8 for both arms (same three comparisons)", "B1 + net c 64x64 vs B1 + LUT and vs control 16x16", "B1 + net c_ep 16x16 vs B1 + LUT", "mean3 (mean of the 3 seeds' predictions) and best9 (kf-nn's single lowest-holdout-NLL net) rows", "B1 + LUT vs improved KF + LUT", "kf-nn's original Frankenstein c 16x16 vs improved KF + LUT in the harness", "control vs improved KF + LUT (nnbox muons)"],
+  "evaluations": "gun17 once and PU200 once, eval_nb.py, after all nets are trained"
+}

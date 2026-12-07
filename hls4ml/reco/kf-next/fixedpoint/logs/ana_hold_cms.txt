@@ -1,0 +1,3 @@
+5966 tracks, coll 0
+k4c  CMS widths start                                 bad(>1.02) 112  worst c 12855751669091.762 eta 444826969820.852 phi 45093.847 z0 6137185145.794
+b1   CMS widths start                                 bad(>1.02) 112  worst c 12447021652827.127 eta 508839511258.377 phi 45328.575 z0 6283509839.632

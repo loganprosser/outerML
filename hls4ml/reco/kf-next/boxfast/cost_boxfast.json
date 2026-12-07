@@ -1,0 +1,44 @@
+{
+ "items_per_real_hit": {
+  "z_c = z0 (1 + c)  [first iteration, lam = 1: 1/(1-p) = 1 + c]": 1,
+  "zeta = |z_c| * (1/sigma_c)   [1/sigma_c from the cavity table]": 1,
+  "e = zeta - beta   [beta = sqrt3 w / sigma_c from the table]": 0,
+  "bilinear lookup of q and rho in the moment table (2 outputs x 3 lerps)": 6,
+  "m_t = h + sigma_c q  (sign by mux)": 1,
+  "lam' = rho * (1/c)  [1/c from the table]": 1,
+  "lam' s' = (m_t (1 + rho) - z_c) * (1/c)": 2,
+  "lam' z0 (row term of the Gauss-Newton step)": 1
+ },
+ "mults_per_hit_it1": 13,
+ "mults_per_hit_later_iteration": 22,
+ "real_hits": 6,
+ "moment_step_mults_it1": 78,
+ "moment_step_dsp_it1": 16,
+ "moment_step_dsp_later_iteration": 27,
+ "gn_step_dsp_12_meas": 379,
+ "gn_step_dsp_23_meas_kink_priors_as_measurements": 715,
+ "base_2_steps_12_meas": 758,
+ "base_2_steps_23_meas": 1430,
+ "rows": {
+  "tab, 1 iteration(s)": {
+   "moment_dsp": 16,
+   "extra_gn_dsp": 379,
+   "total_lin_model": 1153,
+   "total_kink_priors_as_meas": 2161
+  },
+  "tab, 2 iteration(s)": {
+   "moment_dsp": 43,
+   "extra_gn_dsp": 758,
+   "total_lin_model": 1559,
+   "total_kink_priors_as_meas": 2903
+  },
+  "tab, 3 iteration(s)": {
+   "moment_dsp": 70,
+   "extra_gn_dsp": 1137,
+   "total_lin_model": 1965,
+   "total_kink_priors_as_meas": 3645
+  }
+ },
+ "exact_cavity_extra": "p_i = J_i (J^T J)^-1 J_i^T over 41 parameters: 11,562 mults (box/report.md) + inverse about 41^3/3 = 23,000 mults -> about 34,600 mults = 7,053 DSP, on top of the above; not an option",
+ "tables": "cavity table: see cavtab_*.json entries (c, 1/c, 1/sigma_c, beta per key, 0 DSP); moment table 0.25 x 0.25 grid: 24 x 57 x 2 = 2,736 entries, 0.5 grid: 12 x 29 x 2 = 696 entries"
+}

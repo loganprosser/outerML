@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 1.1884 hold 1.1567 hold s68 0.6662  39s
+1000 train 0.9016 hold 0.8878 hold s68 0.6286  79s
+1500 train 0.7660 hold 0.8132 hold s68 0.5874  117s
+2000 train 0.8694 hold 0.9070 hold s68 0.6722  156s
+2500 train 0.7418 hold 0.7953 hold s68 0.5929  195s
+3000 train 0.7728 hold 0.7980 hold s68 0.6101  234s
+3500 train 0.7534 hold 0.7870 hold s68 0.6077  273s
+4000 train 0.7808 hold 0.7767 hold s68 0.5897  312s
+4500 train 0.7666 hold 0.7730 hold s68 0.5927  350s
+5000 train 0.7362 hold 0.7664 hold s68 0.5843  389s
+5500 train 0.7075 hold 0.7705 hold s68 0.59  428s
+6000 train 0.7246 hold 0.7566 hold s68 0.5856  467s
+6500 train 0.6877 hold 0.7446 hold s68 0.5649  505s
+7000 train 0.6784 hold 0.7447 hold s68 0.5752  544s
+7500 train 0.6989 hold 0.7424 hold s68 0.5662  583s
+8000 train 0.6995 hold 0.7425 hold s68 0.5686  621s
+{"cfg": "123", "target": "phi", "hidden": [16, 16], "seed": 3, "lr": 0.003, "steps": 8000, "mults": {"nn1": 560, "nn2": 1552, "nn3": 1408}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 1, "train_loss": 0.7017027361754192, "train_bad": 0, "hold_loss": 0.7424364500476711, "hold_bad": 13, "hold_s68": 0.5662093945225191, "test_loss": 0.7453502744817915, "test_bad": 29, "test_s68": 0.543558684643714, "time_s": 622.3842761516571}

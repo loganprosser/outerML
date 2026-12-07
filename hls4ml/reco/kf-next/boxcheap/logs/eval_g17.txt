@@ -1,0 +1,50 @@
+beam {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 355180, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39486, 'n_common': 39447}
+   A1 GN, EP, GN (primary) + LUT vs improved KF + LUT {'W': 40, 'T': 72, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 107, 'L': 5}
+   A1 GN, EP, GN (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 46, 'T': 66, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 47, 'T': 65, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs gigafit + Lorentz + LUT {'W': 110, 'T': 2, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs official KF {'W': 108, 'T': 4, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs improved KF + LUT {'W': 41, 'T': 71, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 112, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 49, 'T': 63, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 49, 'T': 63, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs gigafit + Lorentz + LUT {'W': 110, 'T': 2, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs official KF {'W': 109, 'T': 3, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs improved KF + LUT {'W': 41, 'T': 71, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 112, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 48, 'T': 64, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 48, 'T': 64, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs gigafit + Lorentz + LUT {'W': 110, 'T': 2, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs official KF {'W': 109, 'T': 3, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs improved KF + LUT {'W': 44, 'T': 68, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs boxfast primary + LUT {'W': 2, 'T': 107, 'L': 3}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 49, 'T': 63, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 48, 'T': 64, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs gigafit + Lorentz + LUT {'W': 110, 'T': 2, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs official KF {'W': 109, 'T': 3, 'L': 0}
+free {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 167227, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39616, 'n_common': 39616}
+   A1 GN, EP, GN (primary) + LUT vs improved KF + LUT {'W': 3, 'T': 25, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 28, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 6, 'T': 22, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 6, 'T': 22, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs gigafit + Lorentz + LUT {'W': 28, 'T': 0, 'L': 0}
+   A1 GN, EP, GN (primary) + LUT vs official KF {'W': 27, 'T': 1, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs improved KF + LUT {'W': 5, 'T': 23, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 28, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 7, 'T': 21, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 9, 'T': 19, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs gigafit + Lorentz + LUT {'W': 28, 'T': 0, 'L': 0}
+   A2 GN, GN, EP, GN (primary) + LUT vs official KF {'W': 27, 'T': 1, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs improved KF + LUT {'W': 5, 'T': 23, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs boxfast primary + LUT {'W': 0, 'T': 28, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 7, 'T': 21, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 8, 'T': 20, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs gigafit + Lorentz + LUT {'W': 28, 'T': 0, 'L': 0}
+   B1 K4 RTS + EP table cavity + outside-in pass (primary) + LUT vs official KF {'W': 27, 'T': 1, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs improved KF + LUT {'W': 6, 'T': 22, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs boxfast primary + LUT {'W': 1, 'T': 27, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs kf-holistic final + test-fitted LUT {'W': 7, 'T': 21, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs holistic Gaussian (rerun) + LUT {'W': 12, 'T': 16, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs gigafit + Lorentz + LUT {'W': 28, 'T': 0, 'L': 0}
+   B2 K4c + inline EP, 5d cavity incl. own module (primary) + LUT vs official KF {'W': 27, 'T': 1, 'L': 0}

@@ -1,0 +1,12 @@
+hold 6000 jobs 37 cfgs ['k4c', 'b1']
+coll 0 NaN fraction per cfg: [0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057
+ 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057
+ 0.0057 0.0057 0.0057 0.0057 0.0057 1.     1.     1.     1.     1.
+ 1.     1.     1.     1.     1.     1.     1.    ]
+/nfs/cms/tracktrigger/logan/claude_autorun/venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+hold 6000 jobs 37 cfgs ['k4c', 'b1']
+coll 0 NaN fraction per cfg: [0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057
+ 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057
+ 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057
+ 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057 0.0057]

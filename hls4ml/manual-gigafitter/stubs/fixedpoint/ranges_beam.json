@@ -1,0 +1,98 @@
+{
+ "hit": {
+  "I_min": 8.0,
+  "I_max": 11.0,
+  "max_abs_max": 267.2349853515632,
+  "min_nonzero_max_abs": 46.14281032463373
+ },
+ "par": {
+  "I_min": -1.0,
+  "I_max": 11.0,
+  "max_abs_max": 298.59445358969003,
+  "min_nonzero_max_abs": 0.0657966457712881
+ },
+ "s": {
+  "I_min": 9.0,
+  "I_max": 10.0,
+  "max_abs_max": 228.25136167085338,
+  "min_nonzero_max_abs": 111.86239093394468
+ },
+ "W": {
+  "I_min": 22.0,
+  "I_max": 24.0,
+  "max_abs_max": 4000000.0,
+  "min_nonzero_max_abs": 997428.6640750917
+ },
+ "arg": {
+  "I_min": 3.0,
+  "I_max": 5.0,
+  "max_abs_max": 6.736240987627929,
+  "min_nonzero_max_abs": 1.5818922652661243
+ },
+ "pos": {
+  "I_min": 8.0,
+  "I_max": 13.0,
+  "max_abs_max": 2011.7988856643851,
+  "min_nonzero_max_abs": 46.11550011394128
+ },
+ "J": {
+  "I_min": 2.0,
+  "I_max": 15.0,
+  "max_abs_max": 6802.693147019684,
+  "min_nonzero_max_abs": 0.8967428890099034
+ },
+ "res": {
+  "I_min": 6.0,
+  "I_max": 10.0,
+  "max_abs_max": 194.97534815203633,
+  "min_nonzero_max_abs": 12.565344248715022
+ },
+ "WJ": {
+  "I_min": 22.0,
+  "I_max": 36.0,
+  "max_abs_max": 9247827748.583586,
+  "min_nonzero_max_abs": 704290.4303165071
+ },
+ "N": {
+  "I_min": 24.0,
+  "I_max": 47.0,
+  "max_abs_max": 25722821685756.8,
+  "min_nonzero_max_abs": 2262985.878852813
+ },
+ "schur": {
+  "I_min": -19.0,
+  "I_max": 46.0,
+  "max_abs_max": 11656162594994.111,
+  "min_nonzero_max_abs": 4.504316734321723e-07
+ },
+ "sN": {
+  "I_min": 3.0,
+  "I_max": 3.0,
+  "max_abs_max": 1.9999964453018038,
+  "min_nonzero_max_abs": 1.0411056181142047
+ },
+ "y": {
+  "I_min": 9.0,
+  "I_max": 22.0,
+  "max_abs_max": 781077.7755183899,
+  "min_nonzero_max_abs": 117.72889680209693
+ },
+ "piv": {
+  "I_min": 0.0,
+  "I_max": 15.0,
+  "max_abs_max": 4405.409597873688,
+  "min_nonzero_max_abs": 0.218880489771198
+ },
+ "L": {
+  "I_min": 0.0,
+  "I_max": 5.0,
+  "max_abs_max": 6.936692753358379,
+  "min_nonzero_max_abs": 0.1399989880461559
+ },
+ "dp": {
+  "I_min": 0.0,
+  "I_max": 11.0,
+  "max_abs_max": 312.6896822109177,
+  "min_nonzero_max_abs": 0.14160207215252088
+ }
+}

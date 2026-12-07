@@ -1,0 +1,27 @@
+5966 tracks, coll 0
+k4c  all float-exp M=8                                bad(>1.02) 112  worst c 16.656 eta 7.177 phi 8.724 z0 4.904
+k4c  all float-exp M=10                               bad(>1.02) 112  worst c 11.681 eta 3.190 phi 6.203 z0 2.695
+k4c  all float-exp M=12                               bad(>1.02) 112  worst c 6.602 eta 2.573 phi 4.027 z0 2.282
+k4c  all float-exp M=14                               bad(>1.02) 111  worst c 4.444 eta 2.189 phi 3.186 z0 2.224
+k4c  all float-exp M=16                               bad(>1.02) 103  worst c 2.939 eta 1.726 phi 2.174 z0 1.699
+k4c  all float-exp M=20                               bad(>1.02)  40  worst c 1.132 eta 1.054 phi 1.147 z0 1.074
+k4c  hits only lsb 2^-5/2^-15/2^-5                    bad(>1.02)  49  worst c 1.070 eta 1.175 phi 1.056 z0 1.188
+k4c  hits only lsb 2^-6/2^-16/2^-6                    bad(>1.02)  33  worst c 1.065 eta 1.072 phi 1.046 z0 1.046
+k4c  hits only lsb 2^-7/2^-17/2^-7                    bad(>1.02)  17  worst c 1.046 eta 1.050 phi 1.036 z0 1.059
+k4c  hits only lsb 2^-8/2^-18/2^-8                    bad(>1.02)   9  worst c 1.031 eta 1.024 phi 1.027 z0 1.030
+k4c  hits only lsb 2^-4/2^-14/2^-4                    bad(>1.02)  87  worst c 1.198 eta 1.248 phi 1.145 z0 1.207
+k4c  hits only lsb 2^-9/2^-19/2^-9                    bad(>1.02)   8  worst c 1.026 eta 1.030 phi 1.020 z0 1.026
+k4c  hits only lsb 2^-10/2^-20/2^-10                  bad(>1.02)   7  worst c 1.027 eta 1.023 phi 1.022 z0 1.025
+b1   all float-exp M=8                                bad(>1.02) 112  worst c 31.342 eta 14.628 phi 15.223 z0 11.448
+b1   all float-exp M=10                               bad(>1.02) 112  worst c 20.364 eta 8.241 phi 10.546 z0 6.158
+b1   all float-exp M=12                               bad(>1.02) 112  worst c 8.734 eta 4.737 phi 5.315 z0 4.216
+b1   all float-exp M=14                               bad(>1.02) 112  worst c 5.020 eta 3.372 phi 3.308 z0 3.208
+b1   all float-exp M=16                               bad(>1.02) 112  worst c 3.628 eta 2.432 phi 2.406 z0 2.441
+b1   all float-exp M=20                               bad(>1.02)  67  worst c 1.136 eta 1.116 phi 1.159 z0 1.102
+b1   hits only lsb 2^-5/2^-15/2^-5                    bad(>1.02)  65  worst c 1.096 eta 1.151 phi 1.052 z0 1.141
+b1   hits only lsb 2^-6/2^-16/2^-6                    bad(>1.02)  34  worst c 1.070 eta 1.076 phi 1.044 z0 1.137
+b1   hits only lsb 2^-7/2^-17/2^-7                    bad(>1.02)  24  worst c 1.044 eta 1.043 phi 1.021 z0 1.057
+b1   hits only lsb 2^-8/2^-18/2^-8                    bad(>1.02)  11  worst c 1.042 eta 1.027 phi 1.034 z0 1.046
+b1   hits only lsb 2^-4/2^-14/2^-4                    bad(>1.02)  89  worst c 1.214 eta 1.442 phi 1.172 z0 1.392
+b1   hits only lsb 2^-9/2^-19/2^-9                    bad(>1.02)   7  worst c 1.041 eta 1.066 phi 1.024 z0 1.019
+b1   hits only lsb 2^-10/2^-20/2^-10                  bad(>1.02)   7  worst c 1.037 eta 1.040 phi 1.029 z0 1.022

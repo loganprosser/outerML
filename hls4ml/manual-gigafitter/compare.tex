@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,enumitem,array,tabularx,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\pT}{p_T}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % plain TeX input: \input inside a tabular breaks \bottomrule
+
+\title{The L1 Kalman filter and the gigafitter,\\against the best possible resolution}
+\author{Logan Austin Prosser \and Claude Opus 5.5 (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Results in short}
+\begin{itemize}
+\item On the official L1 stubs (39,447 muons, 4-parameter bins; 39,616 muons, $d_0$ bins), the gigafitter is better than the official Kalman filter in 116 of 140 bins
+  and worse in 11, all at 2--10\,GeV in $z_0$, $\phi$ and $\eta$. It is never worse in $\pT$ or $d_0$. Against the firmware Kalman filter it is better in 97 of 112 bins and worse in 4.
+\item At $\pT \geq 135$\,GeV: $\pT$ 3.07\,\% of $\pT$ (official 4.93\,\%, firmware 9.35\,\%), $d_0$ 84.8\um\ (official 134\um), $z_0$ 1.25\,mm (official 1.73\,mm).
+  The best possible with the official track's stubs is 2.49\,\%, 66.8\um\ and 1.02\,mm.
+\item At $\pT \geq 135$\,GeV the gigafitter is at the best possible \emph{with its own inputs} (stub positions without the bend) in $\pT$ (3.07 vs 3.11\,\%), $d_0$ (84.8 vs
+  86.0\um) and $\phi$ (0.0811 vs 0.0833\,mrad); in these three, the rest of its gap is the stub bend, which it does not read. At 65--135\,GeV it is above that limit
+  ($\pT$ 1.84 vs 1.72\,\% at 65--100\,GeV).
+\item At 2--5\,GeV it is far above that limit ($\pT$ 1.15 vs 0.763\,\%, $z_0$ 2.66 vs 1.62\,mm). The improved Kalman filter, which adds scattering, the bend and the material
+  before the first stub, closes most of the $z_0$ gap (1.74\,mm) but little of the $\pT$ gap (1.04\,\%).
+\item On reco hits with both sensors (another sample), the gigafitter with one hit removal and a bias table is at the both-sensor limit at $\pT \geq 135$\,GeV in $d_0$
+  (33.9 vs 33.6\um) and $\pT$ (2.31 vs 2.32\,\%), and above it at 0--30\,GeV ($d_0$ 238 vs 214\um, $\pT$ 2.54 vs 2.16\,\%). That limit uses 6 hit slots; the detector has more hits.
+\end{itemize}
+
+\section{What is compared}
+
+\begin{itemize}
+\item Sample: muon gun, CMSSW\_17\_0\_0, geometry D121, no pileup; 39,447 muons with a prompt track ($z_0$, $\phi$, $\pT$, $\eta$) and 39,616 with an extended track ($d_0$).
+  Every fit on the same muons; the official filter and the gigafitter on the same official stub list (the firmware filter runs its own chain).
+\item $1\sigma = (P_{84.13} - P_{15.87})/2$ of (estimate $-$ truth).
+\item Best possible: the Cramér--Rao limit, the smallest $1\sigma$ an unbiased fit can reach with the given stubs, their errors and the scattering in the material:
+  $\sigma_k = \sqrt{[F^{-1}]_{kk}}$, $F = J^\top V^{-1} J$, with $J$ the derivatives of the stub positions with respect to the 5 track parameters and the scattering angles, and $V$ the
+  measured stub errors and the Highland scattering widths; for the 4-parameter bins also the beam line $d = 0 \pm 10$\um, as in the gigafitter. Per muon at the true track
+  (\texttt{kf-limit}); per bin the $1\sigma$ of the mixture of the per-muon Gaussians.
+\item Bins: 7 $\pT$ bins $\times$ 4 $|\eta|$ regions (all; barrel $< 0.9$; transition 0.9--1.6; endcap $\geq 1.6$) per parameter. Better / tie / worse: paired bootstrap, 95\,\%
+  interval of the difference, 400 resamples.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The fits. DSP: multiplication counts $\times$ 22/108 per fit, no synthesis; the gigafitter as \texttt{kf-improve/cost.py} counts (392 in \texttt{lin.py}'s counting).
+Each method runs once for the 4-parameter bins and once for the $d_0$ bins.}
+\label{tab:methods}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+fit & what it is & DSP \\
+\midrule
+official Kalman filter & CMSSW default (TMTT floating-point filter). Raw stub positions; errors pitch$/\sqrt{12}$ and length$/\sqrt{12}$ in $(\phi, z)$; scattering only as an uncorrelated
+  $\phi$-error term from the seed $\pT$, no process noise; bend not used. 4 parameters with $d_0 = 0$ fixed, or 5 & 79 / 111 \\
+firmware Kalman filter & bit-accurate emulation of the hardware chain; a different, simpler algorithm (fewer stubs, simpler per-stub errors); 4 parameters only, no $d_0$ & no count \\
+gigafitter & FastFit seed + 2 weighted Gauss--Newton steps on the official stub list: per-module Lorentz shift, full error ellipse per stub, beam line $d = 0 \pm 10$\um\ as a measurement
+  (4-parameter bins) or 5 free parameters ($d_0$), bias table (LUT, median error per charge, $|\eta|$ bin of 0.2 and $|c|$ octile, from 355,180 / 167,227 training muons). No bend, no scattering term & 265 / 265 \\
+improved Kalman filter + LUT & Section~\ref{sec:limit} only: Kalman filter with scattering process noise, the bend and the material before the first stub, + LUT & 185--308 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The Kalman filter we run now against the gigafitter}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_stubs.pdf}
+\caption{Official L1 stubs, all $|\eta|$: $1\sigma$ against the true $\pT$. $d_0$: 39,616 muons, 5 parameters; the other four: 39,447 muons, 4 parameters. Numbers: Table~\ref{tab:stubs}.}
+\label{fig:stubs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_stubs_barrel.pdf}
+\caption{As Figure~\ref{fig:stubs}, barrel only ($|\eta| < 0.9$): 14,669 muons, 4 parameters; $d_0$: 14,739 muons, 5 parameters.}
+\label{fig:stubs_barrel}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Bins where the gigafitter is better / tied / worse, 28 bins per parameter (7 $\pT$ bins $\times$ 4 $|\eta|$ regions). Second row: the official filter with the same kind of
+bias table. 200 pileup: 39,265 / 39,445 muons, nothing retrained.}
+\label{tab:wl}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+gigafitter against & $\pT$ & $d_0$ & $z_0$ & $\phi$ & $\eta$ & all \\
+\midrule
+\rawinput{cmp_wl.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Every bin where the gigafitter is worse than the official filter is at 2--10\,GeV: $z_0$ (4 bins), $\phi$ (4) and $\eta$ (3), all at 2--5\,GeV except $\phi$ in the barrel
+  at 5--10\,GeV. At 2--5\,GeV, $z_0$ is 2.66 vs 1.92\,mm.
+\item With the bias table on the official filter as well, the gigafitter is still better in 113 bins and worse in 15, again only at 2--10\,GeV in $z_0$, $\phi$ and $\eta$.
+\item The firmware filter is worse than the official one at every $\pT$ above 10\,GeV (e.g.\ $\pT$ 9.35 vs 4.93\,\% at $\geq 135$\,GeV); the gigafitter is worse than it in 4 bins,
+  $\phi$ at 2--10\,GeV and endcap $z_0$ at 2--5\,GeV.
+\item Barrel only (Figure~\ref{fig:stubs_barrel}): better than the official filter in 28 of 35 bins and worse in 3 ($z_0$ at 2--5\,GeV, $\phi$ at 2--10\,GeV); better than
+  the firmware filter in 25 of 28 and worse in 2 ($\phi$ at 2--10\,GeV). At $\geq 135$\,GeV: $\pT$ 1.65\,\% (official 3.50\,\%, firmware 4.00\,\%), $d_0$ 47.9\um\ (official 103\um).
+\item Cost: 265 DSPs per fit against 79 / 111 for the official filter.
+\end{itemize}
+
+\section{How close to the best possible}
+\label{sec:limit}
+
+\subsection{With the L1 stubs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_limit.pdf}
+\caption{Official L1 stubs, all $|\eta|$, same muons as Figure~\ref{fig:stubs}: the gigafitter, the best fit we have on these stubs, and the best possible with two sets of inputs.}
+\label{fig:limit}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{$1\sigma$ in the lowest and highest $\pT$ bin, all $|\eta|$, and the Cramér--Rao limit with the stub positions only and with the bend added. Both limit rows use the
+measured stub errors, the scattering and, for the 4-parameter bins, the beam line.}
+\label{tab:ladder}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\pT$ [\% of $\pT$]} & \multicolumn{2}{c}{$d_0$ [\textmu m]} & \multicolumn{2}{c}{$z_0$ [mm]} & \multicolumn{2}{c}{$\phi$ [mrad]} & \multicolumn{2}{c}{$\eta$ [$10^{-4}$]} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+ & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135\,GeV \\
+\midrule
+\rawinput{cmp_ladder.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item $\pT \geq 135$\,GeV: the gigafitter is at the limit of its own inputs in $\pT$, $d_0$ and $\phi$, and above it in $z_0$ (1.25 vs 1.15\,mm) and $\eta$ (16.2 vs 14.8
+  $\times 10^{-4}$). Reading the bend lowers the limit to 2.49\,\%, 66.8\um\ and 0.0693\,mrad; the improved filter, which reads it, is at 2.48\,\%, 67.7\um\ and 0.0664\,mrad.
+\item 65--135\,GeV: the gigafitter is above the limit of its own inputs: $\pT$ 1.84 vs 1.72\,\% (65--100\,GeV) and 2.40 vs 2.27\,\% (100--135\,GeV), $d_0$ 93.8 vs 86.3\um\ (65--100\,GeV).
+\item 2--5\,GeV: the gigafitter is far above the limit of its own inputs in every parameter ($\pT$ 1.15 vs 0.763\,\%, $z_0$ 2.66 vs 1.62\,mm, $\phi$ 1.32 vs 0.985\,mrad,
+  $\eta$ 35.8 vs 27.1 $\times 10^{-4}$, $d_0$ 475 vs 351\um). The improved filter, with scattering, the bend and the material before the first stub, reaches 1.04\,\%, 1.74\,mm,
+  1.03\,mrad, 29.6 $\times 10^{-4}$ and 406\um; which of the three makes the difference is not separated.
+\item Below the improved filter, a gap remains for every fit at low $\pT$ ($\pT$ 1.04 vs 0.752\,\% at 2--5\,GeV), and in $z_0$ and $\eta$ at every $\pT$ (1.10 vs 1.02\,mm,
+  14.6 vs 13.4 $\times 10^{-4}$ at $\geq 135$\,GeV). \texttt{kf-limit} found part of the low-$\pT$ gap in the scattering model; the rest is not explained.
+\item The official filter is at 4.93\,\% ($\pT$), 134\um\ ($d_0$) and 1.73\,mm ($z_0$) at $\geq 135$\,GeV, against limits of 2.49\,\%, 66.8\um\ and 1.02\,mm.
+\item The limit is not a hard floor at the level of a few percent: in single $|\eta|$ regions fits fall below it, e.g.\ the gigafitter's $d_0$ in the endcap at 100--135\,GeV
+  (134 vs 154\um, limit of its own inputs) and the improved filter's $\phi$ in the barrel at $\geq 135$\,GeV (0.0460 vs 0.0497\,mrad).
+\end{itemize}
+
+\subsection{With reco hits and both sensors}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{plots/cmp_reco.pdf}
+\caption{Reco hits (Paper~I's sample, not the stub sample): muon gun, CMSSW\_12\_2\_0\_pre2, 12,126 test tracks; $z_0$ on the prompt tracks, the other four on displaced copies
+(the limit's $z_0$ on the displaced copies). All $|\eta|$, 5 $\pT$ groups. Official filter model: our implementation of its residual model on reco hits, without its scattering term,
+FastFit seed (\texttt{kf-reco} O5, 5 parameters). Numbers: Table~\ref{tab:reco}.}
+\label{fig:reco}
+\end{figure}
+
+\begin{itemize}
+\item The plain gigafitter (one sensor) has a lower $1\sigma$ than the official filter's model in all 25 entries of Table~\ref{tab:reco} (closest: $\pT$ at $\geq 135$\,GeV, 3.38 vs
+  3.39\,\%). Bin by bin (100 bins, \texttt{kf-reco}) the official model is worse in 46 and tied in 54.
+\item With both sensors, one hit removal and the LUT, the gigafitter is at the limit at $\pT \geq 135$\,GeV in $\pT$ (2.31 vs 2.32\,\%) and $d_0$ (33.9 vs 33.6\um), and
+  0.007\,mrad above it in $\phi$ (0.120 vs 0.113\,mrad); above it in $z_0$ (0.877 vs 0.806\,mm) and $\eta$ (21.0 vs 19.1 $\times 10^{-4}$). In $\pT$ it is also within 0.1\,\% of $\pT$
+  of the limit at 65--135\,GeV; in $d_0$ it is 59.3 vs 53.5\um\ at 65--100\,GeV.
+\item At 0--30\,GeV it is above the limit in every parameter ($d_0$ 238 vs 214\um, $\pT$ 2.54 vs 2.16\,\%, $\phi$ 1.27 vs 0.998\,mrad).
+\item This limit uses both sensors of the 6 kept hit slots, not every hit of the detector. A fit that also reads one hit per layer and disk (U4b in \texttt{upgrade}, 15 slots,
+  1,412 DSPs) reaches $z_0$ 1.349\,mm and $\eta$ 17.67 $\times 10^{-4}$ over all tracks (this fit: 1.479\,mm and 20.14 $\times 10^{-4}$) and is below the 6-slot limit in 22 bins.
+\end{itemize}
+
+\section{Not checked}
+\begin{itemize}
+\item The limit is a Gaussian bound for unbiased fits. Fits fall below it in single $|\eta|$ regions (Section~\ref{sec:limit}); possible causes are the bias table, non-Gaussian errors
+  and stub errors that the error model overestimates (\texttt{kf-limit}), not separated. The box-shaped error along the strip is not Gaussian; a likelihood fit might beat the bound
+  in $z_0$ and $\eta$ (\texttt{kf-limit}, not tested).
+\item The stub errors were measured at $\pT \geq 30$\,GeV; scattering uses the Highland formula with a two-value radiation-length table. With the scattering measured per layer, the
+  $\pT$ limit rises by 6.4\,\% at 10--30\,GeV and 7.3\,\% at 2--5\,GeV (\texttt{kf-limit}).
+\item The second stub of overlapping modules is not in the stub limits. \texttt{kf-limit}'s calculation with it (sets X2a/X2b) is not used: without any overlap stub it differs from
+  the main limit by up to 6\,\% per muon (another hit ordering), and for some muons it gives $z_0$ near zero or 1000 times the main limit.
+\item No limit with pileup; the reco-hit sample is another sample and generator release, so its numbers do not compare with the stub numbers.
+\item DSP counts are multiplication estimates, not synthesis; the firmware filter has no count.
+\item The fits' outputs per muon are taken from the earlier studies (\texttt{stubs}, \texttt{kf-reco}, \texttt{upgrade}). Only the limit without the bend was computed here; the limit
+  with the bend was recomputed alongside it and matches \texttt{kf-limit} (largest relative difference 0.0, same muons without a value; \texttt{stubs/logs/lim\_extra.log}).
+\end{itemize}
+
+\section{Code}
+\begin{itemize}
+\item \texttt{stubs/compare.py}: all numbers, figures and tables of this note $\to$ \texttt{compare.json}, \texttt{cmp\_*.tex}, \texttt{plots/cmp\_*.pdf}. It reproduces the follow-up's
+  better / tie / worse counts (92/9/11 and 24/4/0) and $1\sigma$ values exactly.
+\item \texttt{stubs/lim\_extra.py}: the limit with stub positions only (\texttt{kf-limit/limit.py} imported, its list of sets replaced at run time; written to
+  \texttt{stubs/data/lim\_extra\_\{A,B\}.npz}, kf-limit's files untouched).
+\end{itemize}
+
+\appendix
+\section{Numbers of the figures}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The numbers of Figure~\ref{fig:stubs}: $1\sigma$, all $|\eta|$, per true-$\pT$ bin.}
+\label{tab:stubs}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & 2--5 & 5--10 & 10--30 & 30--65 & 65--100 & 100--135 & $\geq$135\,GeV \\
+\rawinput{cmp_stubs.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The numbers of Figure~\ref{fig:reco}. DSP: official filter model 351, plain gigafitter 243 (both as \texttt{cost.py} counts, at 5.2 hits); plain gigafitter 392 and
+both sensors + hit removal + LUT 1,137 (\texttt{lin.py}'s counting). Limit: Cramér--Rao with both sensors of the 6 kept hit slots, calibrated hit errors and scattering.}
+\label{tab:reco}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & 0--30 & 30--65 & 65--100 & 100--135 & $\geq$135\,GeV \\
+\rawinput{cmp_reco.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,enumitem,array,tabularx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\pT}{p_T}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % plain TeX input: \input inside a tabular breaks \bottomrule
+
+\title{The gigafitter against the L1 Kalman filter,\\and a fit that does what the networks learned}
+\author{Logan Austin Prosser \and Claude Opus 5.5 (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Paper~I placed small neural networks in the gigafitter: a FastFit seed and two Gauss--Newton steps of a helix fit of the reco hits, weighted by their error matrices. Here we compare
+the gigafitter with the official and firmware Kalman filters of the CMS L1 track trigger and with an improved Kalman filter, and improve the fit itself. On the official L1 stubs, the gigafitter with a per-module Lorentz shift and a bias table
+(265 DSPs) is better than the official Kalman filter in 92 of 112 cells and worse in 11, all below 10\,GeV in $z_0$, $\phi$ and $\eta$, consistent with its missing term for multiple scattering.
+The improved Kalman filter with its bias table is better than it in 110 of 112 cells, and networks in the gigafitter do not change that (one network is worse in 71 to 84 cells). On the gigafitter's own
+reco hits, an improved Kalman filter ties the plain gigafitter (better in 6 of 100 cells, worse in none) and costs more multiplications. The $\pT$ over-estimate that the network
+after the fit learned comes from the magnetic field: the fit assumes 3.811\,T, while the field along the track falls to about 3.61\,T at $|z| = 2.2$\,m. A three-coefficient field
+correction inside the fit (18 DSPs) brings $\pT$ from 3.72 to 3.30\,\% of $\pT$; with one $\chi^2$ hit removal as well, the fit is better than the network after the fit in 25.8 cells
+and worse in 4.2, for 605 instead of 1,827 DSPs. Both sensors together with one hit removal gain most: with a bias table (1,137 DSPs) they give $d_0$ 104.5\um, $\phi$
+0.466\,mrad and $\pT$ 2.48\,\% of $\pT$, against 124.2\um, 0.549\,mrad and 3.14\,\% for one network between the fits of Paper~I (at least 3,545 DSPs), and networks added to that fit are
+worse than its bias table.
+\end{abstract}
+
+\section{Introduction}
+
+Paper~I (\emph{Where to place a neural-network correction in the weighted track fit of outer-tracker reco hits}) studied the gigafitter: reco hits $\to$ [NN1] $\to$ fit~1 (FastFit)
+$\to$ [NN2] $\to$ fit~2 (two weighted Gauss--Newton steps) $\to$ [NN3]. Its best single network, NN2 between the fits, gained most; NN3 after the fit learned a $\pT$ over-estimate
+growing with $|\eta|$, a curvature-odd bias in $d_0$ and $\phi$, and outlier hits in r--z. This note answers four questions:
+\begin{enumerate}
+\item On the official L1 stubs, how does the gigafitter, with and without networks, compare with the official, firmware and improved Kalman filters? (Section~\ref{sec:stubs})
+\item On the gigafitter's own reco hits, does a Kalman filter do better? (Section~\ref{sec:kfreco})
+\item Where do the biases NN3 learned come from, and can the fit remove them itself? (Section~\ref{sec:bias})
+\item Do the networks still help once the fit reads both sensors and drops its worst hit? (Section~\ref{sec:upgrade})
+\end{enumerate}
+
+\section{Setup}\label{sec:setup}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The two samples. Beam mode: the $z_0$, $\phi$, $\pT$ and $\eta$ cells, with the beam line as one more measurement ($d = 0 \pm 10$\um) in the gigafitter and the
+improved filter, and $d_0 = 0$ fixed in the official filter's four-parameter mode. Free mode: five parameters, the $d_0$ cells.}
+\label{tab:samples}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & reco hits (Paper~I; Sections~\ref{sec:kfreco}--\ref{sec:upgrade}) & official L1 stubs (Section~\ref{sec:stubs}) \\
+\midrule
+sample & muon gun, CMSSW\_12\_2\_0\_pre2 & muon gun, CMSSW\_17\_0\_0, geometry D121, no pileup; 200-pileup muons as a second test \\
+hits & lower sensor (Section~\ref{sec:upgrade}: both), CMSSW error matrix, up to 6 per track & lower-sensor stub position; pitch$/\sqrt{12}$ across, length$/\sqrt{12}$ along the strip; up to 6 (mean 5.74) \\
+training & 43,658 tracks $\times$ 32 copies, true $d_0$ flat in $\pm2$\,mm & 355,180 prompt muons (beam mode); 167,227 muons with the vertex flat in $\pm1.4$\,cm ($d_0$) \\
+test & 12,126 tracks: $z_0$ on the prompt tracks, the other four on displaced copies & 39,447 muons (beam mode), 39,616 ($d_0$); 200 pileup: 39,265 / 39,445, nothing refitted \\
+cells & 5 parameters $\times$ 4 $|\eta|$ regions $\times$ 5 $\pT$ groups = 100, of which 15 have fewer than 20 tracks & beam 4 $\times$ 4 $\times$ 7 $\pT$ bins = 112; $d_0$ 28 \\
+bootstrap & 2000 resamples & 400 resamples (as \texttt{kf-holistic}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:samples} lists the two samples. 1$\sigma$ $= (P_{84.13} - P_{15.87})/2$ of (estimate $-$ truth), in \textmu m ($d_0$), mm ($z_0$), mrad ($\phi$), \% of $\pT$ and
+$10^{-4}$ ($\eta$). The $|\eta|$ regions are all, barrel, transition and endcap. A cell counts as better or worse when the 95\,\% interval of a paired bootstrap of the 1$\sigma$
+difference excludes zero; cells with fewer than 20 tracks count as equal. One network means the 1$\sigma$ and the cell counts of each seed, averaged over 5 seeds; the networks are
+$16\times16$, trained end to end as in Paper~I.
+
+\textbf{DSP rule.} DSPs are multiplication counts $\times\,22/108$, rounded up per network, not synthesised. A configuration with NN1 or NN2 has one pipeline per parameter, because
+its networks change the hits or the hit weights of its own fit, so its fit counts five times. With NN3 alone the five networks read one fit. A Kalman filter counts once. FastFit is not
+counted. On the stubs every method needs a beam-mode and a free-mode fit (the official filter's two modes cost 79 and 111 DSPs); all rows there count one. \textbf{Correction to Paper~I:} its DSP column counted the fit once for every configuration; with this rule one NN2 network costs 3,545 DSPs, not 1,977, and all three
+cost 7,945, not 6,377 (Paper~I is updated). These are lower bounds: NN2's inputs need one more normal-matrix solve per pipeline (196 DSPs in this counting, so 4,525 for one NN2 network), not counted in any row.
+
+\textbf{The Kalman filters} (from the \texttt{hls4ml/kalman} studies): \emph{official} = the CMSSW L1 Kalman filter in floating point (79 DSPs in its four-parameter mode, 111 in
+five); \emph{firmware} = the Kalman filter of the firmware chain, a different and simpler algorithm (fewer stubs, simpler stub errors); \emph{improved} = the same filter with the exact stub error matrix, the Lorentz shift, the bend as a measurement, scattering
+process noise and an outside-in pass (185 DSPs for one outside-in pass with the stub list known, 308 inside-out with a smoother); \emph{Frankenstein} = the improved filter followed by a $16\times16$ network per parameter that also reads its covariance,
+$\chi^2$, layer pattern and per-stub residuals. \emph{LUT} = the median error per (sign of $c$, $|\eta|$ bin of 0.2, $|c|$ octile), fitted on training tracks, 0 DSPs. The
+Cram\'er--Rao reference is the per-track limit with measured (stubs) or calibrated (reco hits, both sensors) hit errors and multiple scattering; it is a Gaussian bound, and fits fall below it in a few cells.
+
+\section{Against the Kalman filter on the official L1 stubs}\label{sec:stubs}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Official L1 stubs, 39,447 test muons (beam mode) and 39,616 ($d_0$), all $|\eta|$: 1$\sigma$ in the lowest and highest $\pT$ bin. DSP: 265 for the gigafitter's fit
+(counted as \texttt{kf-improve/cost.py}; 392 in \texttt{lin.py}'s counting), 79 / 111 for the official filter's four- / five-parameter mode. One net: mean over 5 seeds.}
+\label{tab:stubs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$\pT$ [\% of $\pT$]} & \multicolumn{2}{c}{$z_0$ [mm]} & \multicolumn{2}{c}{$\phi$ [mrad]} & \multicolumn{2}{c}{$d_0$ [\textmu m]} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+ & DSP & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 GeV \\
+\midrule
+\rawinput{fu_stubs.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{plots/stubs.pdf}
+\caption{Official L1 stubs, all $|\eta|$: 1$\sigma$ against the true $\pT$ for the official Kalman filter, the improved Kalman filter with its LUT, the gigafitter with the Lorentz
+shift and LUT, the gigafitter with all three networks (one net, mean over 5 seeds) and the Cram\'er--Rao reference.}
+\label{fig:stubs}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Official L1 stubs: cells better / worse than the official Kalman filter and the improved Kalman filter + LUT (beam: of 112, $d_0$: of 28). One net: mean over 5 seeds.}
+\label{tab:stubswl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{no pileup} & \multicolumn{2}{c}{200 pileup} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+ & \multicolumn{2}{c}{vs official filter} & \multicolumn{2}{c}{vs improved + LUT} & vs official & vs improved + LUT \\
+ & beam & $d_0$ & beam & $d_0$ & beam & beam \\
+\midrule
+\rawinput{fu_stubs_wl.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:stubs} and \ref{tab:stubswl} and Fig.~\ref{fig:stubs} compare the gigafitter on the official stubs with the filters.
+\begin{itemize}
+\item \textbf{At high $\pT$ the Lorentz shift is worth most} (0 DSPs; at 2--5\,GeV it changes almost nothing and the LUT gains): $\pT$ at $\geq135$\,GeV 4.41 $\to$ 3.25\,\% of $\pT$; the LUT brings it to 3.07 (official filter 4.93, improved
+  filter + LUT 2.48).
+\item \textbf{Against the official filter}, the gigafitter + Lorentz shift + LUT is better in 92 of 112 beam cells and worse in 11, and better in 24 of 28 $d_0$ cells. All 11 worse
+  cells are at 2--10\,GeV in $z_0$, $\phi$ and $\eta$ (largest: $z_0$, endcap, 2--5\,GeV, 1.50 times the official 1$\sigma$), consistent with the gigafitter's missing scattering term; no run with scattering kinks tested this. These counts depend on the bootstrap draw: with another seed $d_0$ is 25 better and 1 worse (barrel, 2--5\,GeV, 1.07 times).
+\item \textbf{Against the improved filter + LUT}, the gigafitter is worse in 110 of 112 beam cells and in all 28 $d_0$ cells.
+\item \textbf{Networks in the gigafitter} beat the official filter in 102 to 106 beam cells but not the improved filter + LUT (better in at most 0.2 cells, worse in 71 to 84), and
+  are worse than the Frankenstein in 83 to 98 beam cells (NN3 alone: 1,700 DSPs, NN2: 2,910, Frankenstein: 1,711--1,834).
+\item Against the gigafitter + Lorentz shift + LUT, one network is better in 57.8 to 69.8 beam cells and worse in 1.4 to 2.2, and better in 11.2 to 11.8 $d_0$ cells and worse in
+  3.4 to 3.8.
+\item 200 pileup, nothing refitted: the same order (Table~\ref{tab:stubswl}).
+\item The two Gauss--Newton steps have not converged for 0.15\,\% of the muons (60 of 39,486 beam, 54 of 39,616 free), almost all above 65\,GeV; with 20 steps the all-$|\eta|$ 1$\sigma$
+  changes by at most about 1.5\,\% ($d_0$, $\geq135$\,GeV: 90.60 $\to$ 89.22\um).
+\end{itemize}
+
+\section{Against the Kalman filter on the gigafitter's reco hits}\label{sec:kfreco}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Reco hits, 12,126 test tracks, all $\pT$ and $|\eta|$. Cells better / worse of 100 against the plain gigafitter and against one NN2 network (mean over its 5 seeds). DSP
+in one counting for all rows (\texttt{kf-improve/cost.py}, 5.2 hits): the gigafitter's fit~2 is 243 in it (392 in \texttt{lin.py}'s counting at 6 hits); NN2: 5 fits + networks.}
+\label{tab:kfreco}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccccc@{}}
+\toprule
+ & DSP & vs plain & vs NN2 & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $\pT$ [\% of $\pT$] & $\eta$ [$10^{-4}$] \\
+\midrule
+\rawinput{fu_kfreco.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both filters run on the same hits as the gigafitter (Table~\ref{tab:kfreco}). The official model takes separate r-$\phi$ and $z$ variances from the hit covariance, without their
+correlation and without process noise; with the official filter's own uncorrelated scattering term added it is worse in 41 cells instead of 46 (26 instead of 27 with the LUT). The improved filter uses the full hit error matrix, Highland scattering from the material per hit, and an outside-in pass. Both start from the FastFit seed.
+\begin{itemize}
+\item \textbf{The improved filter ties the plain gigafitter}: better in 6 cells, worse in none. With its scattering noise the per-track estimates differ from the converged fit (99th percentile: 3.3 to 4.1
+  predicted $\sigma$ in $d_0$, $\phi$, $\pT$), the 1$\sigma$ per cell does not. Without process noise it reproduces the converged weighted fit (predicted $\sigma$ within $3\times10^{-5}$
+  relative at the 99th percentile, with 30 linearisations and the seed prior 100 times wider than in the rows; with the rows' prior the two differ by its information, 0.3--0.5\,\%).
+\item \textbf{The official model is worse}: in 46 cells, better in none; over all $\pT$ by up to 2.4\,\% in the barrel, 10\,\% in the transition and 12.6\,\% in the endcap, in single cells by up to 19\,\%. Its 2S-disk radius
+  shift was added after a look at test tracks; on holdout tracks it brings $\phi$ from 1.143 to 0.733\,mrad.
+\item With a LUT the improved filter is better than the plain fit in 20 cells; the plain fit with the same LUT, in 13. No filter reaches one NN2 network (improved + LUT: better in 1.0, worse in 40.8).
+\item In one counting the improved filter costs more than the gigafitter's fit (381 against 243 DSPs).
+\end{itemize}
+
+\section{Where the networks' biases come from}\label{sec:bias}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Hypotheses for the biases NN3 learned (Paper~I), reco-hit test tracks; sim hits = the simulated positions of the same hits.}
+\label{tab:verdicts}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+hypothesis & verdict & deciding numbers \\
+\midrule
+field weaker toward the solenoid ends & confirmed & effective field from sim-hit triples 3.813\,T at $|z| \approx 10$\,cm, 3.609\,T at 222\,cm; the same $\pT$ bias on sim hits (3.68\,\% of $\pT$
+at $|\eta|$ 2.0--2.4) as on reco hits (3.41) \\
+energy loss & small, opposite sign & sim-hit fit, $|\eta| < 0.6$: median $\pT$ error $(-1.45 \pm 0.24)$\,\% GeV$/\pT$, an under-estimate ($-0.64$\,\% at 1.9--3\,GeV) \\
+truth definition, data preparation & not the source & sim $d_0$ at the point of closest approach vs from the vertex: median absolute difference 0.07\um; prompt and displaced copies give the same sim-hit
+$d_0$ 1$\sigma$ (53.28 vs 53.26\um); a constant $-196$\um\ offset in $z_0$ (no 1$\sigma$ effect) \\
+hit offsets & not the source & for $d_0$, $\phi$, $\pT$, $\eta$ ($z_0$ median shift unexplained): subtracting the median reco $-$ sim offset per hit class changes the 1$\sigma$ by at most 0.52\,\% \\
+outlier hits ($\eta$, $z_0$) & confirmed & 9.8\,\% of tracks have a hit beyond 3$\sigma$ of its sim hit; $\eta$ 1$\sigma$ 70.2 vs $20.2\times10^{-4}$ with / without; one $\chi^2$
+removal takes 60\,\% [41, 81] of the $\eta$ gain of NN3's mean prediction and 63\,\% [49, 88] of its $z_0$ gain \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{plots/field.pdf}
+\caption{(a) Effective bending field from the curvature of consecutive sim-hit triples of training tracks above 15\,GeV, and the three-coefficient model used in the fit (no
+calibration hits beyond 225\,cm, gray). (b) Median $\pT$ error against $|\eta|$ of the plain fit and of the field-corrected fit, on reco and sim hits of the test tracks.}
+\label{fig:field}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Field-corrected fit, reco hits, 12,126 test tracks. Cells better / worse (of 85 testable) against the plain fit and against one NN3 network. NN3 corrections to $\pT$ are applied as
+$\pT/(1 - c/100)$, so NN3 here is better in 36.8 cells (34.8 with Paper~I's convention; 34.4 in Paper~I, other bootstrap draws). DSP for all five parameters, lower-sensor fit counted as in Paper~I.}
+\label{tab:fixed}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccccc@{}}
+\toprule
+ & DSP & vs plain & vs NN3 & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $\pT$ [\% of $\pT$] & $\eta$ [$10^{-4}$] \\
+\midrule
+\rawinput{fu_fixed.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:verdicts} gives the verdicts, Fig.~\ref{fig:field} the field and Table~\ref{tab:fixed} the corrected fits.
+\begin{itemize}
+\item \textbf{The field correction}: the curvature along the track is $\kappa_0(1 + \beta(|z|))$ with $\beta$ an even polynomial of three coefficients, fitted to the sim hits of
+  36,699 training tracks above 15\,GeV. Each Gauss--Newton step fits the hits minus the first-order displacement this causes (18 DSPs). The median $\pT$ error is then $-0.36$ to
+  $-0.07$\,\% of $\pT$ in every $|\eta|$ bin, on reco and on sim hits.
+\item On sim hits the correction takes $\pT$ from 1.95 to 1.07\,\% of $\pT$ and $d_0$ from 53.3 to 41.0\um; on reco hits $\pT$ from 3.72 to 3.30, $\phi$ from 0.671 to 0.623\,mrad,
+  $d_0$ from 147.1 to 140.5\um, better in 14 cells and worse in none.
+\item \textbf{Against NN3}: the field correction gains 0.42\,\% of $\pT$, the 5-seed mean prediction of NN3 0.48; NN3 stays ahead by 0.060\,\% of $\pT$ [0.011, 0.106].
+\item \textbf{With one $\chi^2$ hit removal} (drop the hit with the largest $\chi^2$ term if above 11, at least 5 hits, one more step; 195 DSPs) the fit is better than one NN3 network
+  in 25.8 cells ($\pT$, $\phi$) and worse in 4.2 ($z_0$, $\eta$), equal in $d_0$, for 605 instead of 1,827 DSPs. On the plain fit the rule flags 7.5\,\% of the tracks and removes an outlier hit in 52\,\% of them.
+\item \textbf{What is left for NN3}: on the field-corrected fit one NN3 network gains 12.3\um\ in $d_0$ (17.4 on the plain fit), 0.042\,mrad in $\phi$ (0.078) and 0.080\,\% of
+  $\pT$ (0.465). Field correction + removal + NN3 (2,040 DSPs) is better than the plain fit + NN3 in 37 cells and worse in none.
+\end{itemize}
+
+\section{Better hits}\label{sec:upgrade}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Reco hits, 12,126 test tracks. U2: both sensors, two steps, one $\chi^2$ hit removal, one more step. Cells better / worse of 100 against the plain fit (U0) and against U2;
+one net: mean over 5 seeds (the plain fit + NN2 row: 54.6 here, 54.8 in Paper~I, other bootstrap draws). DSP in \texttt{lin.py}'s counting, networks with the fit five times.}
+\label{tab:upgrade}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccccc@{}}
+\toprule
+ & DSP & vs plain & vs U2 & $d_0$ [\textmu m] & $z_0$ [mm] & $\phi$ [mrad] & $\pT$ [\% of $\pT$] & $\eta$ [$10^{-4}$] \\
+\midrule
+\rawinput{fu_upgrade.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:upgrade} adds the hit upgrades of the reco study to the gigafitter.
+\begin{itemize}
+\item \textbf{Both sensors and the hit removal work together}: in $d_0$ the second sensor alone gains 5.9\um, the removal alone 13.3, both 34.9.
+\item \textbf{U2} (1,137 DSPs) is better than the plain fit in 73 cells and than one NN2 network on the plain fit in 52.2, worse in 2.4.
+\item \textbf{U2 + LUT} (0 more DSPs): $d_0$ 104.5\um, $\phi$ 0.466\,mrad, $\pT$ 2.48\,\% of $\pT$; better than one NN2 network on the plain fit in 59.8 cells, worse in none.
+  The field correction instead of the LUT (1,185 DSPs) ties it (better in 3, worse in 2); both together tie it in all cells.
+\item \textbf{Networks on U2 do not beat its LUT}: one NN2 network is better than U2 in 7 cells and worse in 7, and its $\pT$ gain (3.02 $\to$ 2.67\,\% of $\pT$) is the bias the LUT
+  also removes; against U2 + LUT it is better in 0.8 cells and worse in 17.8 (all three: 2.0 and 12.0). Nine of the 50 runs on U2 skipped non-finite training steps (7 all-three, 2 NN2; 2,079 steps in all, up to 1,451 of 8,000 in one run); they are in the means.
+\item \textbf{One hit per layer} (upper hits only for the 6 slots of the plain fit; 1,412 DSPs) gives the best $z_0$ and $\eta$ (1.349\,mm, $17.67\times10^{-4}$).
+\item U2 + LUT is 9.4\um, 0.082\,mrad, 0.18\,\% of $\pT$ and $2.6\times10^{-4}$ above the Cram\'er--Rao reference; U2 and U2 + LUT fall below the reference in 6 and 7 of 85 cells.
+\end{itemize}
+
+\section{Conclusions}\label{sec:conc}
+\begin{enumerate}
+\item On the official L1 stubs, the gigafitter with the Lorentz shift and a LUT is better than the official Kalman filter in most cells (92 of 112 beam, 24 of 28 $d_0$), worse
+  in 11 at low $\pT$; the improved Kalman filter (185--308 DSPs) with its LUT is better than the gigafitter (265) in 110 of 112 beam cells, and networks do not close the gap.
+\item On reco hits, a Kalman filter with the gigafitter's hit model gives the gigafitter's 1$\sigma$ within the bootstrap (6 cells better, none worse); the filter form buys no resolution here.
+\item NN3's $\pT$ correction is a field correction: three coefficients in the fit (18 DSPs) gain 0.42\,\% of $\pT$, one NN3 network 0.47. With one hit removal the fit is better than one NN3 network in 25.8 cells and worse in 4.2, at a third of its cost.
+\item The hits are the larger lever: both sensors with one hit removal and a LUT (1,137 DSPs) are better than one NN2 network of Paper~I in 59.8 cells and worse in none, at a third of its cost, and networks on that fit
+  are worse than its LUT.
+\item Without networks, both sensors, one hit removal and a LUT or the field correction (1,137--1,185 DSPs) come within 9.4--9.9\um\ of the reference in
+  $d_0$; one hit per layer (1,412 DSPs) gains further in $z_0$ and $\eta$. On stubs, the improved Kalman filter is the better choice.
+\end{enumerate}
+
+\section{Checks}\label{sec:checks}
+\begin{itemize}
+\item \textbf{Parity.} Stubs: the converged torch fit equals \texttt{kf-holistic}'s weighted fit to $5\times10^{-6}\sigma$, the two-step fit equals \texttt{lin.py} to $7\times10^{-5}\sigma$
+  (2,000 random muons per mode; \texttt{lin.py} in free mode only). Reco hits: U0 equals Paper~I's plain fit per track ($d_0$ within $3\times10^{-5}$\um); U2 + field correction with $\beta = 0$ equals U2 exactly;
+  the field-corrected runs without a network reproduce the field-corrected fit.
+\item \textbf{Runs.} All 185 runs finished: 175 with networks (75 on stubs, 50 on U2, 50 on the field-corrected fit) and 10 field-corrected fits without a network; skipped training steps: 0, except 9 runs on U2 (above).
+\item \textbf{Independent checks.} Each study and each network evaluation was re-checked by an independent agent that re-ran the parity checks and recomputed numbers; every high or
+  medium problem was fixed or rebutted with evidence and checked again. Among them: the
+  fit counted once per configuration (found by the verifier of the stubs network evaluation; this note's DSP rule and the correction to Paper~I),
+  a coordinate-frame error in the sim-hit dump (fixed before the field calibration), the official model's test-informed 2S-disk shift (validated on holdout tracks), shares quoted on half
+  the test tracks (now all tracks) and the $\pT$ convention of NN3 (now applied as $\pT/(1 - c/100)$ in Table~\ref{tab:fixed}).
+\item \textbf{Not checked.} Fixed-point arithmetic and synthesis (all DSPs are multiplication estimates; NN2's inputs need one more normal-matrix solve per pipeline, not counted);
+  the field model beyond $|z| = 225$\,cm (extrapolated; 4.4\,\% of the both-sensor hits are there); the gigafitter on stubs with scattering kinks or the field correction; the cause of
+  the two-step non-convergence; the torch and \texttt{lin.py} fits after the hit removal differ by up to 0.1\,\% in 1$\sigma$ (U2; 0.6\,\% on one verifier's sample of tracks), cause not isolated; cell counts move by up to about 2 between bootstrap draws.
+\end{itemize}
+
+{\sloppy
+\noindent\textbf{Code.} \texttt{hls4ml/manual-gigafitter}: \texttt{stubs/} (Section~\ref{sec:stubs}), \texttt{kf-reco/} (\ref{sec:kfreco}), \texttt{bias/} (\ref{sec:bias}),
+\texttt{upgrade/} and \texttt{recipe/} (\ref{sec:upgrade}), each with its \texttt{report.md}; tables \texttt{make\_followup.py}, figures \texttt{make\_figs2.py}.\par}
+
+\end{document}

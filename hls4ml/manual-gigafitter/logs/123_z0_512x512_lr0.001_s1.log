@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 2.712562472900311e-07, 'fit_vs_lin_median_sigma': 9.918553731374402e-08, 'fit_vs_lin_p99_sigma': 2.245232777612007e-05, 'fit_vs_lin_max_sigma': 0.24008004492890841, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 3.501423595508868e-10, 0.0], 'jac_rel_maxdiff': 2.13653241518955e-14, 'lin_failed': 0}
+500 train 0.6107 hold 0.6119 hold s68 1.68  45s
+1000 train 0.4901 hold 0.5979 hold s68 1.659  88s
+1500 train 0.3887 hold 0.6990 hold s68 1.729  132s
+2000 train 0.1934 hold 1.4267 hold s68 1.767  175s
+2500 train -0.0171 hold 2.7707 hold s68 1.789  218s
+3000 train -0.2879 hold 4.9310 hold s68 1.823  261s
+3500 train -0.5323 hold 12.0949 hold s68 1.873  304s
+4000 train -0.6959 hold 13.2232 hold s68 1.884  347s
+4500 train -0.8681 hold 28.7151 hold s68 1.882  391s
+5000 train -1.2864 hold 57.5214 hold s68 1.9  434s
+5500 train -1.6472 hold 178.3819 hold s68 1.914  477s
+6000 train -1.7720 hold 245.9336 hold s68 1.925  521s
+6500 train -1.8622 hold 335.7030 hold s68 1.902  564s
+7000 train -2.3513 hold 1165.4504 hold s68 1.916  607s
+7500 train -2.7273 hold 3661.7264 hold s68 1.922  652s
+8000 train -2.7981 hold 4750.9368 hold s68 1.92  696s
+{"cfg": "123", "target": "z0", "hidden": [512, 512], "seed": 1, "lr": 0.001, "steps": 8000, "mults": {"nn1": 271872, "nn2": 303616, "nn3": 299008}, "check": {"seed_vs_lin_max_sigma": 2.712562472900311e-07, "fit_vs_lin_median_sigma": 9.918553731374402e-08, "fit_vs_lin_p99_sigma": 2.245232777612007e-05, "fit_vs_lin_max_sigma": 0.24008004492890841, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 3.501423595508868e-10, 0.0], "jac_rel_maxdiff": 2.13653241518955e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 696672, "skipped": 0, "train_loss": 0.5069900479537116, "train_bad": 0, "hold_loss": 0.5978662561977484, "hold_bad": 13, "hold_s68": 1.6586924811574546, "test_loss": 0.5933414717020485, "test_bad": 29, "test_s68": 1.5682227636578574, "time_s": 698.5833024978638}

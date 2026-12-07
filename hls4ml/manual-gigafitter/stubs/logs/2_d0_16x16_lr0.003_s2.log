@@ -1,0 +1,19 @@
+/nfs/cms/tracktrigger/logan/claude_autorun/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+500 train 0.7684 hold 0.7950 hold s68 137.4  41s
+1000 train 0.6586 hold 0.6784 hold s68 133.8  81s
+1500 train 0.6132 hold 0.6497 hold s68 131.9  121s
+2000 train 0.6078 hold 0.6433 hold s68 131.7  161s
+2500 train 0.5930 hold 0.6333 hold s68 130.6  201s
+3000 train 0.6613 hold 0.6325 hold s68 131  241s
+3500 train 0.6071 hold 0.6325 hold s68 131  281s
+4000 train 0.5919 hold 0.6337 hold s68 131.1  321s
+4500 train 0.5877 hold 0.6297 hold s68 130.6  361s
+5000 train 0.5818 hold 0.6331 hold s68 130.3  403s
+5500 train 0.6216 hold 0.6298 hold s68 130.8  447s
+6000 train 0.6336 hold 0.6298 hold s68 130.5  487s
+6500 train 0.6325 hold 0.6312 hold s68 130.3  527s
+7000 train 0.6074 hold 0.6326 hold s68 130.7  567s
+7500 train 0.5932 hold 0.6318 hold s68 130.4  607s
+8000 train 0.6164 hold 0.6315 hold s68 130.4  648s
+{"cfg": "2", "target": "d0", "hidden": [16, 16], "seed": 2, "lr": 0.003, "steps": 8000, "mults": {"nn2": 1552}, "nhits": 5.583996603419305, "n_train": 167096, "skipped": 0, "mode": "free", "n_hold": 18523, "NS": 6, "train_loop_s": 645.5883681774139, "s_per_1000_steps": 80.69854602217674, "gpu_max_allocated_MB": 727.951872, "gpu_max_reserved_MB": 796.91776, "train_loss": 0.6027404704551206, "train_bad": 0, "hold_loss": 0.6297043476495188, "hold_bad": 9, "hold_s68": 130.61030095612793, "test_loss": 0.6551811168819986, "test_bad": 21, "test_s68": 122.40600186898313, "pu_loss": 0.7414440388374076, "pu_bad": 19, "pu_s68": 126.55507603134208, "time_s": 650.5209186077118}

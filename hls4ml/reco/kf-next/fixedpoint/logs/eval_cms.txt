@@ -1,0 +1,12 @@
+beam {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 355180, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39486, 'n_common': 33027}
+   CMS widths start K4c + LUT vs float K4c + LUT {'W': 0, 'T': 4, 'L': 108}
+   CMS widths start K4 RTS + LUT vs float K4 RTS + LUT {'W': 2, 'T': 36, 'L': 74}
+   CMS widths start B1 + LUT vs float B1 + LUT {'W': 0, 'T': 4, 'L': 108}
+   float B1 + LUT vs float K4 RTS + LUT {'W': 45, 'T': 67, 'L': 0}
+   CMS widths start B1 + LUT vs CMS widths start K4 RTS + LUT {'W': 0, 'T': 4, 'L': 108}
+free {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 167227, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39616, 'n_common': 39615}
+   CMS widths start K4c + LUT vs float K4c + LUT {'W': 0, 'T': 0, 'L': 28}
+   CMS widths start K4 RTS + LUT vs float K4 RTS + LUT {'W': 0, 'T': 18, 'L': 10}
+   CMS widths start B1 + LUT vs float B1 + LUT {'W': 0, 'T': 0, 'L': 28}
+   float B1 + LUT vs float K4 RTS + LUT {'W': 8, 'T': 20, 'L': 0}
+   CMS widths start B1 + LUT vs CMS widths start K4 RTS + LUT {'W': 0, 'T': 0, 'L': 28}

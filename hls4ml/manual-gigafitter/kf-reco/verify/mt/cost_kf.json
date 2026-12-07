@@ -1,0 +1,37 @@
+{
+ "O5, O5s (official model, 5 par, d0 free)": {
+  "mults_per_update": 93.0,
+  "hits_per_track": 5.203365,
+  "passes": 2,
+  "mults_per_track": 972.8,
+  "dsp": 199,
+  "dsp_one_pass": 100
+ },
+ "O4, O4s (official model, 4 par, d0 = 0)": {
+  "mults_per_update": 66.0,
+  "hits_per_track": 5.203365,
+  "passes": 2,
+  "mults_per_track": 691.8,
+  "dsp": 141,
+  "dsp_one_pass": 71
+ },
+ "I1 (improved, 1 linearisation)": {
+  "mults_per_update": 111.0,
+  "hits_per_track": 5.203365,
+  "passes": 1,
+  "mults_per_track": 582.6,
+  "dsp": 119,
+  "dsp_one_pass": 119
+ },
+ "I2 (improved, 2 linearisations)": {
+  "mults_per_update": 111.0,
+  "hits_per_track": 5.203365,
+  "passes": 2,
+  "mults_per_track": 1160.1,
+  "dsp": 237,
+  "dsp_one_pass": 119
+ },
+ "gigafit fit 2 (2 Gauss-Newton steps, lin.py odr 2 steps)": {
+  "dsp": 392
+ }
+}

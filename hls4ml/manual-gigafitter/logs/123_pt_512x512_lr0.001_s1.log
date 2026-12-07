@@ -1,0 +1,18 @@
+check {'seed_vs_lin_max_sigma': 4.3148981121257373e-07, 'fit_vs_lin_median_sigma': 9.859474376045067e-08, 'fit_vs_lin_p99_sigma': 2.2514582248988425e-05, 'fit_vs_lin_max_sigma': 0.22331217097258252, 'ff_conv_maxdiff': [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], 'jac_rel_maxdiff': 1.9475557274236564e-14, 'lin_failed': 0}
+500 train 0.8370 hold 0.8859 hold s68 3.463  50s
+1000 train 0.7005 hold 0.7770 hold s68 3.187  98s
+1500 train 0.6029 hold 0.7652 hold s68 3.134  147s
+2000 train 0.5432 hold 0.8607 hold s68 3.137  195s
+2500 train 0.4242 hold 1.1501 hold s68 3.16  244s
+3000 train 0.2723 hold 1.7027 hold s68 3.364  292s
+3500 train 0.1179 hold 2.9507 hold s68 3.434  341s
+4000 train -0.0233 hold 3.9600 hold s68 3.475  390s
+4500 train -0.1482 hold 7.2918 hold s68 3.541  438s
+5000 train -0.3032 hold 10.9183 hold s68 3.569  487s
+5500 train -0.4758 hold 19.6812 hold s68 3.603  535s
+6000 train -0.7301 hold 40.0070 hold s68 3.644  584s
+6500 train -0.8966 hold 89.0168 hold s68 3.66  633s
+7000 train -1.1478 hold 246.3471 hold s68 3.658  681s
+7500 train -1.3737 hold 691.9639 hold s68 3.656  730s
+8000 train -1.3808 hold 854.7706 hold s68 3.667  778s
+{"cfg": "123", "target": "pt", "hidden": [512, 512], "seed": 1, "lr": 0.001, "steps": 8000, "mults": {"nn1": 271872, "nn2": 303616, "nn3": 299008}, "check": {"seed_vs_lin_max_sigma": 4.3148981121257373e-07, "fit_vs_lin_median_sigma": 9.859474376045067e-08, "fit_vs_lin_p99_sigma": 2.2514582248988425e-05, "fit_vs_lin_max_sigma": 0.22331217097258252, "ff_conv_maxdiff": [1.1102230246251565e-16, 4.440892098500626e-16, 8.881784197001252e-16, 5.286057702669211e-10, 0.0], "jac_rel_maxdiff": 1.9475557274236564e-14, "lin_failed": 0}, "nhits": 5.193595675477576, "n_train": 1393340, "skipped": 0, "train_loss": 0.6075166620373045, "train_bad": 0, "hold_loss": 0.7652161503086005, "hold_bad": 13, "hold_s68": 3.134348492789514, "test_loss": 0.7746763613727439, "test_bad": 29, "test_s68": 3.1646323439228206, "time_s": 779.5474274158478}

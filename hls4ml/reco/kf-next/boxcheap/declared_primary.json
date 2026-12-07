@@ -1,0 +1,13 @@
+{
+  "declared": "2026-12-05, before any gun17 or PU200 muon of boxcheap was evaluated (only the first 300 gun17 muons of job A were run through the K4c port to reproduce the improved-KF row, compared with the stored kf-improve numbers and nothing else; no boxcheap variant was run on gun17)",
+  "chosen_on": "training holdout only: (evt // 7) % 10 == 0 of trA/trB, 5,966 beam-mode muons with a fit (logs/ana_tuneA.txt, ana_tuneD.txt for part A; ana_tuneB/C/E/F/G.txt for part B)",
+  "primary": {
+    "A1": "FastFit-type closed-form seed (fitlib._w q0), GN step 1, EP moment step (cavity variance from boxfast's cavity table, moment table 0.25 x 0.25 with lower beta edge 0.0625), weighted GN step 2. No extra step. + calibration LUT. 710 DSP",
+    "A2": "same seed, GN 1, GN 2, EP, weighted GN 3 (boxfast's structure on a 2-step base). + LUT. 1052 DSP",
+    "B1": "improved-KF family: K4 (forward filter with pre-first-stub kink and beam prior + Rauch-Tung-Striebel smoother), EP step per real hit with cavity variance from boxfast's table and cavity mean z_c = z (1 + c) from the smoothed track, then ONE outside-in filter pass (K4c-type) with the modified along measurements. + LUT. 538 DSP",
+    "B2": "K4c (forward K3a pass + outside-in pass) with the EP step applied inline in the outside-in pass; cavity = information-form fusion of the stored forward state and the outside-in state before the module, updated with the module's own across and bend measurements (all information except the hit's along term). + LUT. 988 DSP"
+  },
+  "secondary_rows_evaluated_in_the_same_single_run": ["A0 1 GN step", "A0 base 2 GN steps", "A1x exact moments", "A1p EP on the predicted z", "B0 K4c port", "B0r K4 RTS port", "B1r second RTS pass", "B2p extra outside-in pass"],
+  "references": ["improved KF + LUT", "boxfast primary + LUT (ep/tab/both/lut0.25 it1, bflib table with beta edge 0.25 and a converged LM base: the row as published)", "kf-holistic final + test-fitted LUT", "holistic Gaussian (rerun) + LUT", "gigafit + Lorentz + LUT", "official KF", "Cramer-Rao limit L4m"],
+  "evaluations": "gun17 once (39,447 beam, 39,616 free), PU200 once (nothing refitted); calibration LUT of every row fitted on the 40,000 non-holdout training muons per mode with the same row; cavity tables = boxfast cavtab_{0,1}.json (non-holdout training muons)"
+}

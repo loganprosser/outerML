@@ -1,0 +1,3 @@
+pu 39468 jobs 6 rows
+coll 0 NaN fraction per row: [0.0117 0.0117 0.0117 0.0117 0.0117 0.0117]
+coll 1 NaN fraction per row: [0.0073 0.0073 0.0073 0.0073 0.0073 0.0073]
