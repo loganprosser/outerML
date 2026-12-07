@@ -1,0 +1,49 @@
+5966 tracks, coll 0
+k4c  all float-exp M=10                               bad(>1.02) 110  worst c 2.164 eta 1.569 phi 1.598 z0 1.748
+k4c  all float-exp M=12                               bad(>1.02) 109  worst c 1.679 eta 1.527 phi 1.495 z0 1.552
+k4c  all float-exp M=14                               bad(>1.02) 111  worst c 1.547 eta 1.688 phi 1.463 z0 1.533
+k4c  all float-exp M=16                               bad(>1.02)  96  worst c 1.325 eta 1.410 phi 1.264 z0 1.491
+k4c  all float-exp M=18                               bad(>1.02)  52  worst c 1.127 eta 1.131 phi 1.097 z0 1.136
+k4c  all float-exp M=20                               bad(>1.02)   9  worst c 1.098 eta 1.034 phi 1.087 z0 1.058
+k4c  all float-exp M=24                               bad(>1.02)   2  worst c 1.096 eta 1.008 phi 1.016 z0 1.021
+k4c  all fixed W=16                                   bad(>1.02) 112  worst c 12178125901310.838 eta 336759826790.538 phi 45092.501 z0 5648945917.820
+k4c  all fixed W=18                                   bad(>1.02) 112  worst c 12042882731838.529 eta 336759826793.808 phi 45092.501 z0 5648945912.831
+k4c  all fixed W=20                                   bad(>1.02) 112  worst c 12072147140672.164 eta 336759826788.483 phi 45092.501 z0 5648945912.271
+k4c  all fixed W=24                                   bad(>1.02) 112  worst c 14653788986426.977 eta 336759826776.231 phi 45092.501 z0 5648945972.250
+k4c  all fixed W=28                                   bad(>1.02) 112  worst c 12075878081030.734 eta 336759826779.800 phi 45092.501 z0 5648946001.148
+k4c  all fixed W=32                                   bad(>1.02) 112  worst c 12002484670729.533 eta 336759826761.147 phi 45092.501 z0 5648945919.446
+k4c  all fixed W=40                                   bad(>1.02) 112  worst c 12084700960066.209 eta 336759826775.631 phi 45092.501 z0 5648945986.094
+k4c  CMS widths, CMS stub grid                        bad(>1.02) 112  worst c 15672829137976.770 eta 336759826777.923 phi 45092.501 z0 5648945936.236
+k4c  CMS widths, fine stub grid                       bad(>1.02) 112  worst c 15450905960949.855 eta 336759826770.889 phi 45092.501 z0 5648945964.229
+rts  all float-exp M=10                               bad(>1.02) 112  worst c 8.779 eta 3.835 phi 3.668 z0 4.439
+rts  all float-exp M=12                               bad(>1.02) 111  worst c 4.819 eta 1.835 phi 2.349 z0 1.820
+rts  all float-exp M=14                               bad(>1.02) 107  worst c 1.914 eta 1.729 phi 1.613 z0 1.579
+rts  all float-exp M=16                               bad(>1.02)  94  worst c 1.355 eta 1.413 phi 1.393 z0 1.474
+rts  all float-exp M=18                               bad(>1.02)  50  worst c 1.206 eta 1.217 phi 1.108 z0 1.205
+rts  all float-exp M=20                               bad(>1.02)   5  worst c 1.026 eta 1.030 phi 1.021 z0 1.033
+rts  all float-exp M=24                               bad(>1.02)   2  worst c 1.052 eta 1.008 phi 1.009 z0 1.023
+rts  all fixed W=16                                   bad(>1.02) 109  worst c 12091252926525.189 eta 338982984405.420 phi 45091.049 z0 5648969355.419
+rts  all fixed W=18                                   bad(>1.02) 109  worst c 12064535017870.693 eta 338982984424.346 phi 45091.049 z0 5648969346.481
+rts  all fixed W=20                                   bad(>1.02) 111  worst c 12121845706388.336 eta 338982984423.808 phi 45091.049 z0 5648969346.622
+rts  all fixed W=24                                   bad(>1.02) 112  worst c 14994949953238.305 eta 338982984418.410 phi 45091.049 z0 5648969384.943
+rts  all fixed W=28                                   bad(>1.02) 112  worst c 16887377886498.523 eta 338982984414.325 phi 45091.049 z0 5648969385.380
+rts  all fixed W=32                                   bad(>1.02) 112  worst c 17288274272049.074 eta 338982984414.050 phi 45091.049 z0 5648969385.181
+rts  all fixed W=40                                   bad(>1.02) 112  worst c 12058948955599.203 eta 338982984424.043 phi 45091.049 z0 5648969345.901
+rts  CMS widths, CMS stub grid                        bad(>1.02) 111  worst c 12166275774602.527 eta 338982984425.217 phi 45091.049 z0 5648969346.353
+rts  CMS widths, fine stub grid                       bad(>1.02) 111  worst c 12203492275925.264 eta 338982984424.593 phi 45091.049 z0 5648969346.700
+b1   all float-exp M=10                               bad(>1.02) 111  worst c 2.027 eta 2.356 phi 1.666 z0 2.238
+b1   all float-exp M=12                               bad(>1.02) 111  worst c 1.662 eta 1.885 phi 1.594 z0 1.777
+b1   all float-exp M=14                               bad(>1.02) 111  worst c 1.756 eta 1.799 phi 1.648 z0 1.698
+b1   all float-exp M=16                               bad(>1.02) 103  worst c 1.350 eta 1.441 phi 1.386 z0 1.567
+b1   all float-exp M=18                               bad(>1.02)  67  worst c 1.146 eta 1.191 phi 1.127 z0 1.169
+b1   all float-exp M=20                               bad(>1.02)  10  worst c 1.073 eta 1.054 phi 1.020 z0 1.079
+b1   all float-exp M=24                               bad(>1.02)   4  worst c 1.121 eta 1.025 phi 1.052 z0 1.022
+b1   all fixed W=16                                   bad(>1.02) 112  worst c 12205183086938.391 eta 359386299288.775 phi 45324.040 z0 5951700959.655
+b1   all fixed W=18                                   bad(>1.02) 112  worst c 12039699587042.465 eta 359386299293.159 phi 45324.040 z0 5951700954.480
+b1   all fixed W=20                                   bad(>1.02) 112  worst c 12057376099382.934 eta 359386299274.003 phi 45324.040 z0 5951700954.073
+b1   all fixed W=24                                   bad(>1.02) 112  worst c 15254262934048.107 eta 359386299266.858 phi 45324.040 z0 5951701020.007
+b1   all fixed W=28                                   bad(>1.02) 112  worst c 12123158519084.908 eta 359386299268.902 phi 45324.040 z0 5951701039.493
+b1   all fixed W=32                                   bad(>1.02) 112  worst c 12017938812060.887 eta 359386299268.557 phi 45324.040 z0 5951700960.723
+b1   all fixed W=40                                   bad(>1.02) 112  worst c 12105110687984.934 eta 359386299272.775 phi 45324.040 z0 5951701024.885
+b1   CMS widths, CMS stub grid                        bad(>1.02) 112  worst c 15372195296709.529 eta 359386299282.882 phi 45324.040 z0 5951701012.285
+b1   CMS widths, fine stub grid                       bad(>1.02) 112  worst c 15352096028992.422 eta 359386299277.004 phi 45324.040 z0 5951701001.930

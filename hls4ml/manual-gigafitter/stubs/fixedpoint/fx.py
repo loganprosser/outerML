@@ -58,6 +58,20 @@ class Emu:
         W = self.cfg.get(name)
         if W is None:
             return x
+        fmt = self.cfg.get("fmt", "fixed")
+        if fmt != "fixed":  # floating point / block floating point: W = mantissa bits incl. sign, exponent per value ('fp'), per hit ('bhit') or per track ('btrack'); no saturation
+            a = np.abs(x)
+            if fmt == "fp":
+                m = a
+            else:
+                ax = tuple(range(lead if fmt == "bhit" and lead == 2 else 1, x.ndim)) if fmt == "bhit" else tuple(range(1, x.ndim))
+                if fmt == "bhit" and lead == 1:
+                    ax = tuple(range(1, x.ndim))
+                m = np.max(np.where(np.isfinite(a), a, 0), axis=ax, keepdims=True) if ax else a
+            with np.errstate(all="ignore"):
+                e = np.where(m > 0, np.floor(np.log2(np.where(m > 0, m, 1.0))) + 1, 0.0)
+            s = 2.0 ** (W - 1 - e)
+            return np.where(np.isfinite(x), np.floor(x * s + 0.5) / s, x)
         pq = np.asarray(self.prof[key])
         I = np.where(pq > 0, np.floor(np.log2(np.maximum(pq, 1e-300))) + 1 + GUARD, -40.0)
         F = W - 1 - I

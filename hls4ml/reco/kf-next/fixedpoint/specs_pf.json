@@ -1,0 +1,1 @@
+[{"name": "float", "spec": {}, "hk": null}, {"name": "float prior 3x", "spec": {}, "hk": null, "prior": 3.0}, {"name": "float prior 5x", "spec": {}, "hk": null, "prior": 5.0}, {"name": "float prior 10x", "spec": {}, "hk": null, "prior": 10.0}]

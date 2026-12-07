@@ -1,0 +1,2 @@
+trainf 3000 jobs 1 cfgs ['k4c', 'rts', 'b1']
+ranges for 46 classes

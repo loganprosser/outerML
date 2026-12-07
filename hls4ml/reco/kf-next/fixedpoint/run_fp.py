@@ -20,6 +20,19 @@ import specs as SP
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 MB = {}
+SUF = os.environ.get("FP_SUF", "")  # "_prior": ranges_*_prior.json, ranges_prior.json
+PT = {}  # prior table
+
+
+def prior_sd(cf, q, c):
+    """seed-based prior widths (prior_table.py): 3 x sigma(seed - truth) per parameter and seed pT bin; kappa relative"""
+    if not cf.get("prior"):
+        return None
+    t = PT["beam" if c == 0 else "free"]
+    pt = 0.3 * 3.8 / (100 * abs(q[0]))
+    s = t["sigma"][int(np.searchsorted(t["edges"], pt))]
+    k = cf["prior"]
+    return k * np.array([s[0] * abs(q[0]), s[1], s[2], s[3], s[4]])
 
 
 def one(a):
@@ -43,7 +56,7 @@ def one(a):
                         stf, pgg = cache[hk]
                         F = P.Fmt(SP.mk({g: tuple(v) for g, v in cf["spec"].items()}), MB, rec=calib, recip_cfg=cf.get("rc"))
                         st, pg = P.qsteps(F, stf, pgg)
-                        o = P.run_all(F, st, pg, q, c == 0, ct, modes)
+                        o = P.run_all(F, st, pg, q, c == 0, ct, modes, prior_sd(cf, q, c))
                         for j, m in enumerate(modes):
                             res[k, j] = FL.params(Hh, o[m])
                         if calib:
@@ -62,9 +75,11 @@ def main():
     limit = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != "0" else None
     modes = sys.argv[4].split(",") if len(sys.argv) > 4 else ["k4c", "rts", "b1"]
     calib = ss == "calib"
-    cfgs = [dict(name="float", spec={}, hk=None)] if calib else json.load(open(HERE / f"specs_{ss}.json"))
-    if not calib and (HERE / "ranges.json").exists():
-        MB.update({k: np.array(v) for k, v in json.load(open(HERE / "ranges.json")).items()})
+    cfgs = [dict(name="float prior", spec={}, hk=None, prior=float(os.environ.get("FP_K", "10")))] if calib and SUF else [dict(name="float", spec={}, hk=None)] if calib else json.load(open(HERE / f"specs_{ss}.json"))
+    if not calib and (HERE / f"ranges{SUF}.json").exists():
+        MB.update({k: np.array(v) for k, v in json.load(open(HERE / f"ranges{SUF}.json")).items()})
+    if (HERE / "prior_table_prior.json").exists():
+        PT.update(json.load(open(HERE / "prior_table_prior.json")))
     for c in (0, 1):
         RK.TABC[c] = json.load(open(Path(RB.__file__).resolve().parent / f"cavtab_{c}.json"))
     colls = (0, 1) if mode == "test" else ((1,) if mode == "trainf" else (0,))
@@ -80,7 +95,7 @@ def main():
                     mx[k] = np.maximum(mx.get(k, 0), v)
         F = P.Fmt()
         F.mx = mx
-        json.dump({k: np.asarray(v).tolist() for k, v in F.finish_ranges().items()}, open(HERE / f"ranges_{mode}.json", "w"))
+        json.dump({k: np.asarray(v).tolist() for k, v in F.finish_ranges().items()}, open(HERE / f"ranges_{mode}{SUF}.json", "w"))
         print("ranges for", len(mx), "classes", flush=True)
         return
     sat = {}

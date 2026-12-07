@@ -1,0 +1,7 @@
+2980 tracks, coll 0
+k4c  float prior 3x                                   bad(>1.02)   7  worst c 1.061 eta 1.014 phi 1.040 z0 1.025
+k4c  float prior 5x                                   bad(>1.02)   4  worst c 1.059 eta 1.011 phi 1.037 z0 1.012
+rts  float prior 3x                                   bad(>1.02)   8  worst c 1.039 eta 1.037 phi 1.039 z0 1.100
+rts  float prior 5x                                   bad(>1.02)   4  worst c 1.020 eta 1.026 phi 1.021 z0 1.106
+b1   float prior 3x                                   bad(>1.02)  28  worst c 1.104 eta 1.074 phi 1.056 z0 1.123
+b1   float prior 5x                                   bad(>1.02)  20  worst c 1.055 eta 1.066 phi 1.056 z0 1.102

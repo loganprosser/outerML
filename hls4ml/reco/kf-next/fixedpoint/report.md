@@ -124,3 +124,80 @@ Latency (360 MHz, assumptions): one shared update datapath per track; multiply 4
 - Class widths were scanned per group, not per class; DSP counts are upper bounds (more classes could be narrower, 2-slice products could be reduced by splitting widths below 18 b).
 - TTTrack output-word quantisation, pileup (no PU run), the tracklet / TM / DR front end, bias-LUT precision (the LUT is float).
 - Latency is a model (no pipeline schedule); the cost.md multiply counts are used as given.
+
+## Tighter prior (2026-12-07)
+
+New files (suffix _prior): `prior_table.py` + `prior_table_prior.json`, `mkspecs_prior.py`, `specs_*_prior*.json`, `specs_pf.json`, `ranges_prior.json`, `eval_fp_prior.py`, `ana_scan_prior.py`, `dsp_prior.py` + `dsp_prior.json`, `results_pf.json`-style logs (`logs/eval_pf.txt`, `logs/eval_final_prior*.txt`), `results_final_prior.json`, `results_final_prior2.json`, `tables_final_prior*.md`, `sigma_table_prior.md`. Earlier results untouched.
+
+### Prior
+- Centre: the reference helix q = the converged W fit (`FL._w`, LM) that kfimp / bckf use as their seed. It is not a closed-form seed (the closed-form FastFit / Kasa seed of boxcheap part A is not used by K4c / B1); an FPGA cannot compute this LM fit, so the prior is "as tight as the seed it is centred on", centre quality not changed.
+- Width: K x sigma of (seed - truth), sigma = (P84.13 - P15.87)/2 on 12,000 TRAINING muons per mode, per seed-pT bin (edges 5, 10, 30, 65, 100 GeV), per parameter: kappa relative, phi0, d, z0, tan(lambda) (`prior_table_prior.json`). Example 10-30 GeV beam: kappa 1.4 %, phi 0.26 mrad, d 8.8 um, z0 1.26 mm, tan(lambda) 0.0033 (free mode d 0.125 mm). Beam mode keeps the 10 um beam-line d prior. The old prior: phi 0.0102 rad, d0 1 cm free, z0 5 cm, tan(lambda) 0.5.
+- Float check against the original prior (own LUT per row, paired bootstrap 95 %, 400 resamples, W/T/L of 112 beam cells, 28 d0 cells), `logs/eval_pf.txt`:
+
+| K | K4c beam | K4 RTS beam | B1 beam | K4c d0 | K4 RTS d0 | B1 d0 |
+|---|---|---|---|---|---|---|
+| 3 | 0/108/4 | 0/106/6 | 0/100/12 | 0/28/0 | 0/28/0 | 0/26/2 |
+| 5 | 0/111/1 | 0/110/2 | 0/112/0 | 0/28/0 | 0/28/0 | 0/27/1 |
+| **10** | 0/112/0 (final run: 1/111/0) | 0/112/0 | 0/112/0 | 0/28/0 | 0/28/0 | 0/28/0 |
+
+  A seed prior of 3 sigma changes the resolution (informative prior on a seed that already used the same hits); **10 sigma is the tightest tested with 0 worse** and is used below. It is not very tight: kappa and phi priors are about as wide as before at high pT, z0 5 x and tan(lambda) 15 x tighter.
+
+### Widths with the 10 sigma prior (same scan, 0 worse of 112 + 28 vs float with the same prior, each row with its own LUT)
+
+| design | groups (in / proc / state / cov / S / inv / gain / smo / ep) | worse beam 112 (K4c, K4 RTS, B1) | worse d0 28 | DSP48E2 K4c / K4 RTS / B1 |
+|---|---|---|---|---|
+| old prior, F1c | float M 26 / 20 / 20 / 26 / 26 / 26 / 26 / 26 / 22 | 0, 0, 0 | 0 | 762 / 638 / 1127 |
+| **PG1 float exponent** | M 24 / 18 / 18 / 24 / 24 / 24 / 24 / 24 / 20 | 0, 0, 0 | 0, 0, 0 | 762 / 638 / 1127 |
+| PF1 (F1c widths) | as F1c | 0, 0, 0 | 0 | 762 / 638 / 1127 |
+| PF2 | M 22 / 16 / 16 / 22 / 22 / 22 / 22 / 22 / 18 | 0, 0, 1 | 0 | 683 / 583 / 1024 |
+| old prior, F3b (fixed, 2 worse) | fixed 36 / 28 / 32 / 44 / S, 1/S float 26 / 40 / 40 / 44 | 2, 0, 0 | 0 | 1188 / 1323 / 2141 |
+| **PF3 fixed, one binary point per element** | fixed 28 / 24 / 24 / **32** / S, 1/S float M 24 / **32** / 36 / 40 | 0, 0, 0 | 0, 0, 0 | 884 / 919 / 1569 |
+| PG2 fixed | 28 / 24 / 20 / 28 / M 22 / 28 / 32 / 32 | 6, 0, 104 | 7 (K4c), 27 (B1) | 884 / 919 / 1534 |
+| PG3 fixed | as PF3, S and 1/S M 20 | 0, 0, 4 | 4 (K4c), 5 (B1) | 884 / 919 / 1569 |
+| CMS firmware widths, fine stub grid | C 20, R 20, x 18, K 18, S 27 fixed | 112, 112, 112 | 28, 28, 28 | 495 / 487 / 796 |
+
+- Floating exponent: the minimum drops about 2 mantissa bits (K4c / K4 RTS / B1 all pass at M 18-24 instead of 20-26), from `PG1`; M 16-22 has 1 worse cell (B1).
+- Fixed point (one binary point per element, calibrated ranges): now viable. C needs 32 bits (was 44, 28 fails), gain 32 (was 40), in 28 (was 36), EP terms 40 (was 44), smoother 36. S, det, S^-1 and 1/x still need the floating exponent (24 bits mantissa; 20 fails in B1 and in free-mode d0): the range of S is set by the EP sites (variance up to 2^23) and not by the prior.
+- The CMS firmware widths still do not pass: 112 of 112 beam cells worse in K4c, K4 RTS and B1; the mean 1 sigma is far off (z0 +64 % at >=135 GeV for B1). Saturation: Wb 96 %, resb 83 %, xs 56 %, zres 54 %, Sb 50 %, icav / isg 37 %, Cp 33 %, KW 32 %, K 30 %, dx 29 % of quantisations clipped (ranges from calibration, no headroom at 18 to 27 b).
+- Saturation for the passing designs (test set): floating exponent none; PF3 smoother gain A 9.3 % (beam) of its elements, zres 4e-6; PG3 up to 2e-5 (zres 4e-5, xs 4e-5). Same A clipping as before, no resolution effect found.
+- Combined effect on DSP: the 2-slice threshold (an operand above 18 bits, 27 x 18 DSP) is crossed by C, S, K at any M > 17, so the DSP count does not fall with the 2 bits: floating 762 / 638 / 1127, fixed per element 884 / 919 / 1569, all above 360 / 308 / 538. Only one-slice products (all operands <= 18 bits, mantissa <= 17) would give those; the scan needs M >= 18 for C, S, K.
+
+### Float vs fixed 1 sigma (all |eta|, with LUT; 2-5 GeV / >=135 GeV), `sigma_table_prior.md`
+
+Beam: pT, z0, phi, eta; free: d0. Rows: float with the original prior, float with the 10 sigma prior, PG1, PF1, PF3.
+
+| arithmetic | algorithm | pT [% of pT] 2-5 / >=135 GeV | z0 [mm] | phi [mrad] | eta [1e-4] | d0 [um] |
+|---|---|---|---|---|---|---|
+| float | K4c | 1.031 / 2.492 | 1.737 / 1.098 | 1.037 / 0.06644 | 29.58 / 14.57 | 405.1 / 68.86 |
+| float prior 10x | K4c | 1.052 / 2.493 | 1.735 / 1.098 | 1.022 / 0.06644 | 29.42 / 14.57 | 403.4 / 68.86 |
+| PG1 float-exp M 18-24 | K4c | 1.05 / 2.494 | 1.733 / 1.097 | 1.021 / 0.06643 | 29.41 / 14.6 | 404.6 / 68.93 |
+| PF1 float-exp M 20-26 (F1c widths) | K4c | 1.051 / 2.498 | 1.734 / 1.098 | 1.021 / 0.0664 | 29.4 / 14.61 | 404.5 / 68.76 |
+| PF3 fixed narrow (cov 32, gain 32), floating S, 1/S | K4c | 1.051 / 2.495 | 1.734 / 1.097 | 1.022 / 0.06645 | 29.44 / 14.61 | 408.6 / 68.77 |
+| float | K4 RTS | 1.043 / 2.492 | 1.728 / 1.098 | 1.04 / 0.0665 | 29.56 / 14.6 | 408.9 / 68.91 |
+| float prior 10x | K4 RTS | 1.042 / 2.493 | 1.747 / 1.098 | 1.038 / 0.06641 | 29.53 / 14.57 | 407.5 / 68.93 |
+| PG1 float-exp M 18-24 | K4 RTS | 1.039 / 2.498 | 1.741 / 1.098 | 1.038 / 0.06644 | 29.55 / 14.62 | 406.5 / 68.86 |
+| PF1 float-exp M 20-26 (F1c widths) | K4 RTS | 1.04 / 2.496 | 1.739 / 1.098 | 1.038 / 0.06644 | 29.55 / 14.61 | 406.4 / 68.99 |
+| PF3 fixed narrow (cov 32, gain 32), floating S, 1/S | K4 RTS | 1.04 / 2.494 | 1.737 / 1.097 | 1.038 / 0.06648 | 29.57 / 14.6 | 406.6 / 68.77 |
+| float | B1 | 1.025 / 2.506 | 1.704 / 1.021 | 1.036 / 0.06594 | 29.29 / 13.61 | 409.7 / 67.17 |
+| float prior 10x | B1 | 1.037 / 2.494 | 1.694 / 1.02 | 1.038 / 0.0659 | 29.19 / 13.62 | 408.7 / 67.36 |
+| PG1 float-exp M 18-24 | B1 | 1.038 / 2.501 | 1.698 / 1.021 | 1.038 / 0.06596 | 29.23 / 13.58 | 409 / 67.28 |
+| PF1 float-exp M 20-26 (F1c widths) | B1 | 1.038 / 2.5 | 1.698 / 1.021 | 1.039 / 0.06587 | 29.24 / 13.59 | 409.2 / 67.32 |
+| PF3 fixed narrow (cov 32, gain 32), floating S, 1/S | B1 | 1.038 / 2.504 | 1.692 / 1.022 | 1.039 / 0.06587 | 29.27 / 13.65 | 411 / 67.2 |
+
+Worst ratio of 1 sigma fixed / float with the same prior over 112 + 28 cells: PG1 K4c 1.0105 (z0, transition, 30-65), K4 RTS 1.0133, B1 1.0084; d0 at most 1.0056. PF3: K4c 1.0097, K4 RTS 1.0084, B1 1.0128 (eta, transition, >=135); d0 K4c 1.0128, B1 1.0230 (barrel, 2-5 GeV; tie in the bootstrap).
+
+### B1 gain over K4 RTS with the tighter prior (B1 + LUT vs K4 RTS + LUT, change of 1 sigma, all |eta|; `gain_table.py final_prior`)
+
+| arithmetic | z0 2-5 | z0 10-30 | z0 >=135 | eta 2-5 | eta 10-30 | eta >=135 | pT 2-5 | pT 10-30 | pT >=135 |
+|---|---|---|---|---|---|---|---|---|---|
+| float, old prior | -1.4 % | -5.0 % | -6.9 % | -0.9 % | -5.2 % | -6.8 % | -1.7 % | -0.4 % | +0.5 % |
+| float, 10 sigma prior | -3.0 % | -5.0 % | -7.1 % | -1.2 % | -5.0 % | -6.5 % | -0.5 % | -0.3 % | +0.0 % |
+| PG1 | -2.5 % | -5.0 % | -7.0 % | -1.1 % | -5.1 % | -7.1 % | -0.1 % | -0.3 % | +0.1 % |
+| PF3 fixed | -2.6 % | -5.1 % | -6.9 % | -1.0 % | -4.9 % | -6.5 % | -0.2 % | -0.5 % | +0.4 % |
+
+Bootstrap B1 vs K4 RTS (beam 112 cells W/T/L): float old prior 47/65/0, float 10 sigma 49/63/0, PF1 48/64/0, PF2 47/65/0, PF3 47/65/0, PF4 47/65/0 (`logs/eval_final_prior.txt`); d0 28 cells 8-9 W, 0 L. The gain survives and is the same size.
+
+### Not checked (this round)
+- Seed centre is the LM W fit, not a closed-form seed; with a closed-form seed (Kasa / FastFit) the linearisation point and the prior width would be wider (not tested).
+- K = 10 was the tightest of 3, 5, 10 (K = 7 or 8 not tried); per-class widths and a single <W, I> per matrix not tried; the ranges for the fixed designs come from 3000 + 3000 training muons (`ranges_prior.json`).
+- Everything listed under "Not checked" above still applies (no synthesis, latency model, reference helix in float, stub formats).

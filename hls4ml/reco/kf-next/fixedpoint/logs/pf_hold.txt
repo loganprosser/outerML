@@ -1,0 +1,2 @@
+hold 3000 jobs 3 cfgs ['k4c', 'rts', 'b1']
+coll 0 NaN fraction per cfg: [0.0067 0.0067 0.0067]

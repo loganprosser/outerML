@@ -168,7 +168,7 @@ def theta2(F, stp, qs, ms):
     return F.q("th2", th * th)
 
 
-def kf(F, steps, pgg, q, beam, oi, qfix, pre, ms=1.0, sig_beam=1e-3, hook=None, rts=False):
+def kf(F, steps, pgg, q, beam, oi, qfix, pre, ms=1.0, sig_beam=1e-3, hook=None, rts=False, prior_sd=None):
     """BK.kf (filter / outside-in) and BK.kf_rts (rts=True: pre-kink filter forward + RTS) in one function.  -> (perigee params q + x, xs list for rts)"""
     n = len(steps)
     ptot_f = lambda qq: 0.3 * 3.8 / (100 * max(abs(qq[0]), 1e-7)) * np.sqrt(1 + qq[4] ** 2)
@@ -184,7 +184,7 @@ def kf(F, steps, pgg, q, beam, oi, qfix, pre, ms=1.0, sig_beam=1e-3, hook=None, 
         return F.q("Q", F.q("th2", th * th) * pgg)
 
     sb = beam and not oi
-    C = M.prior(sb, sig_beam)
+    C = M.prior(sb, sig_beam) if prior_sd is None else np.diag(np.asarray(prior_sd, float) ** 2)  # prior_sd: seed-based prior (2026-12-07), centred on the reference helix
     if sb:
         C[2, 2] = sig_beam ** 2
     C = F.q("C", C)
@@ -269,18 +269,18 @@ def apply_site(F, stp, ln, sn):
     return F.q("mp", m - np.array([0.0, e0["sv"] * sn])), F.q("Rp", R + np.array([[0.0, 0.0], [0.0, (il - 1.0) * e0["sv2"]]]))
 
 
-def run_all(F, st, pgg, q, beam, ctab, modes=("k4c", "rts", "b1")):
+def run_all(F, st, pgg, q, beam, ctab, modes=("k4c", "rts", "b1"), prior_sd=None):
     """steps already as classes (qsteps).  -> dict mode -> perigee vector q + x (5)"""
     n = len(st)
     ri = {i: k for k, i in enumerate(sorted(i for i, s in enumerate(st) if s["ext"][0] is not None))}
     out = {}
     T = BK.lut_for(0.0625)
     if "k4c" in modes:
-        qf, _ = kf(F, st, pgg, q, beam, False, None, None)
-        qo, _ = kf(F, st, pgg, q, beam, True, qf, PRE)
+        qf, _ = kf(F, st, pgg, q, beam, False, None, None, prior_sd=prior_sd)
+        qo, _ = kf(F, st, pgg, q, beam, True, qf, PRE, prior_sd=prior_sd)
         out["k4c"] = qo
     if "rts" in modes or "b1" in modes:
-        q1, xs = kf(F, st, pgg, q, beam, False, None, PRE, rts=True)
+        q1, xs = kf(F, st, pgg, q, beam, False, None, PRE, rts=True, prior_sd=prior_sd)
         out["rts"] = q1
         if "b1" in modes:
             sites = {}
@@ -288,6 +288,6 @@ def run_all(F, st, pgg, q, beam, ctab, modes=("k4c", "rts", "b1")):
                 if s["ext"][0] is not None:
                     sites[i] = site(F, s, xs[i + 1], float(ctab[ri[i]]), T)
             hook = lambda i, x, C, stp: apply_site(F, stp, *sites[i])
-            q2, _ = kf(F, st, pgg, q, beam, True, q1, PRE, hook=hook)
+            q2, _ = kf(F, st, pgg, q, beam, True, q1, PRE, hook=hook, prior_sd=prior_sd)
             out["b1"] = q2
     return out

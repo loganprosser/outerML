@@ -14,6 +14,19 @@ HR = ES.HR
 LUT0 = dict(A_trig=14, F_trig=34, A_rcp=14, F_rcp=34, nr=1, interp=True)
 
 
+_W = None
+
+
+def _wtl_cell(t):
+    self, E, com, B, seed = _W
+    p, i = t
+    HR.NB = B
+    g, b, m = self.cells[i]
+    mm = com & m
+    d = HR.boot(E[p][mm], self.Efl[p][mm], np.random.default_rng(seed + 1000 * i + ord(p[0])))
+    return HR.verdict(d) if np.isfinite(d[0]) else "T"
+
+
 class Ctx:
     def __init__(self, mode, nprof=100000, seed=1):
         self.mode, self.beam = mode, mode == "beam"
@@ -50,15 +63,20 @@ class Ctx:
         return fx.profile(cfg, self.Tprof, self.beam)
 
     def wtl(self, E, com, B=100, seed=7):
-        """paired-bootstrap better / tie / worse of the fixed row against the float row on the dump muons (evaluate_stubs wtl_task logic; B resamples, 95 %, cells < 20 muons = tie)"""
-        HR.NB = B
-        rng = np.random.default_rng(seed)
+        """paired-bootstrap better / tie / worse of the fixed row against the float row on the dump muons (evaluate_stubs wtl_task logic; B resamples, 95 %, cells < 20 muons = tie); cells in a process pool (WTL_PROCS, default 1)"""
+        global _W
+        _W = (self, E, com, B, seed)
+        tasks = [(p, i) for p in self.pars for i in range(len(self.cells))]
+        n = int(os.environ.get("WTL_PROCS", 1))
+        if n > 1:
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(n) as pool:
+                res = pool.map(_wtl_cell, tasks, chunksize=4)
+        else:
+            res = [_wtl_cell(t) for t in tasks]
         cnt = {"W": 0, "T": 0, "L": 0}
-        for p in self.pars:
-            for g, b, m in self.cells:
-                mm = com & m
-                d = HR.boot(E[p][mm], self.Efl[p][mm], rng)
-                cnt[HR.verdict(d) if np.isfinite(d[0]) else "T"] += 1
+        for v in res:
+            cnt[v] += 1
         return cnt
 
     def evaluate(self, cfg, prof, nmin=100, B=0):
@@ -78,9 +96,10 @@ IN = ("in_r", "in_phi", "in_z")
 EXTRA = IN + ("lor",)
 
 
-def widths_cfg(w, lut=None, inp="w", out=None):
+def widths_cfg(w, lut=None, inp="w", out=None, fmt="fixed"):
     """w: class -> width (None = float); in_r / in_phi / in_z = stub input widths (ranges as the CMS DTC format, base = range / 2^width); inp 'w' = from w, else a tuple / None"""
     c = {k: v for k, v in w.items() if k not in EXTRA}
     c["lut"], c["out"], c["lor_F"] = (dict(LUT0) if lut is None else lut), out, w.get("lor", 14)
     c["in"] = tuple(w[k] for k in IN) if inp == "w" else inp
+    c["fmt"] = fmt
     return c

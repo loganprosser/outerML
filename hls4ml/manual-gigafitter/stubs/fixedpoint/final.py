@@ -30,7 +30,7 @@ res["n_cell"] = {f"{g}|{ES.BINS[b]}": int((ctx["common"] & ES.HR.cell_mask(D, g,
 for name, c in CONF.items():
     t1 = time.time()
     w = c["widths"]
-    cfg = lib.widths_cfg(w, c.get("lut"), c.get("in", "w"), c.get("out"))
+    cfg = lib.widths_cfg(w, c.get("lut"), c.get("in", "w"), c.get("out"), c.get("fmt", "fixed"))
     if isinstance(cfg["in"], list):
         cfg["in"] = tuple(cfg["in"])
     key = json.dumps([c.get("lut"), w.get("_prof")], sort_keys=True)

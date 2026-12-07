@@ -160,3 +160,38 @@ Checked: exactness of the emulation (above); widths by paired bootstrap on the g
 Not checked: synthesis, timing, BRAM/LUT/FF cost (tables of 16 k entries x 36 bits are not minimised); the 22/108 sharing against a real schedule; pileup (pu_0 / pu_1) and the training sets under fixed point beyond the LUT; seed internals in fixed point (float, estimate only); other seeds / samples for the bootstrap (one seed, B=400); per-module weight tables (weights come from the dump per track, rotated into the sector frame); CMS base power-of-two rounding; an improved dataflow (block floating point, module-local frame); a global minimum of the widths; LUT parameters (not minimised); the retrained-LUT variant at other widths.
 Leftover files: `scan_*tol*.json`, `scan_*pq999*`, `final_*_rr_tol*` come from earlier tolerance-proxy scans (max-cell-ratio criterion, 0.1 % to 3 %) and from a profile percentile 99.9 test that saturates too many tracks (start config already worse); the reported result is `*_rr_wtl`.
 Files: fx.py, lib.py, scan.py, scan_lut.py, final.py, dsp.py, check.py, check_conv.py, cond.py, ranges.py, make_configs.py, make_report.py, parse_scan_log.py, results json (scan_*_rr_wtl.json, final_*_rr_wtl.json, check*.json, cond.json, ranges_*.json, configs_*), logs on the cluster.
+
+## Narrower widths (2026-12-07)
+New files (suffix `_narrow`, `_fp`, `_fp_wtl`, `_fp_lutmin`, `scan_lut2_*`, `narrow_design.json`); nothing from the first study overwritten. Code: `fx.py` (new `fmt` option in the quantiser), `make_configs_narrow.py`, `make_configs_fp.py`, `scan_lut2.py`.
+
+### Variants tested (uniform mantissa sweep, B=400, same sets; `final_*_narrow.json`)
+- `fp`: floating point, one exponent per value, W = mantissa bits incl. sign (no saturation by construction). `bhit`: one exponent per hit (per track for track-level classes). `btrack`: one exponent per class and track.
+- Quantisation off equivalent: fp mantissa 60 gives 0/112/0 (worst cell +0.09 %, the chaotic-track noise floor) and 0/28/0 (+0.02 %). The max-difference check of `check.py` was not rerun for the fp code path.
+- fp mantissa, beam / free (better/tie/worse, muons lost): 30: 0/112/0, 0/28/0; 27: 0/112/0 (worst +0.42 %), 0/28/0; 24: 0/84/28 (35 lost), 0/19/9 (71 lost); 22: 75 and 19 worse (1230 and 1763 lost); below that, most tracks lost (a pivot turns negative).
+- Block exponents (`bhit`, `btrack`) fail at every mantissa up to 30 bits (free: 28/28 worse or 32,000+ muons lost): the small entries inside a block (weight 0.5 next to 4e6, correlated parameters) underflow. A shared exponent does not help; a per-value exponent does.
+- Seed-relative (track-local) residual formulation: NOT tested as a separate algorithm (it needs a linearisation at the seed and changes the Gauss-Newton step). Per-value exponents already remove the range problem it targets (hit 8..11 integer bits, residual 6..10).
+
+### Per-class mantissas (fp, round-robin descent as before, B=100, then B=400)
+Joint mantissas (class-wise maximum of beam and free): hit 25, arg 25, pos 25, res 20, W 25, J 24, WJ 24, N 26, schur 25, sN 25, piv 26, L 25, y 25, dp 24, par 25, s 28; inputs r 26, phi 26, z 25 (base = range/2^w), Lorentz table 26 fractional bits. Previous fixed-point joint: 22 to 36.
+- Joint design, LUTs at 14/34: 0/112/0 and 0/28/0, 0 muons lost, worst cells +1.08 % (z0, endcap, 65-100 GeV) and +2.17 % (d0, endcap, 100-135 GeV). With the LUT retrained on the fp fit: 0/112/0, 0/28/0. Per-mode minima also pass, but lose 3 and 4 muons.
+
+### Lookup tables (B=400 criterion, `scan_lut2_*.json`)
+Joint minimum (per-parameter maximum of beam and free): A_trig 14, F_trig 31, A_rcp 5, F_rcp 27, one Newton step (nr=0 fails: 50 of 112 beam and 5 of 28 free cells worse). The beam alone: F_trig 28, free alone: A_trig 10, F_rcp 22. Interpolation error step^2/8 of the angle times r ~100 cm sets A_trig = 14.
+- Size as emulated (4 tables over 2^A cells: cos, sin, sinc, g; reciprocal): 2.16 Mbit (cos + sin 1.08 Mbit, sinc 0.54, g 0.54, 1/x 924 bits) = about 60 BRAM36. Estimate with symmetry (one quarter-wave sine table, sinc and g over their +-0.8 range at A-2 bits): about 0.41 Mbit = 12 BRAM36; not emulated.
+- Verified at B=400 with these tables and the joint mantissas: beam 0/112/0, free 0/28/0 (also with the retrained bias LUT), 0 saturation, 0 muons lost. Worst cells float vs fixed (all bins >= 100 muons): pT endcap 100-135 GeV 4.589 -> 4.652 % (+1.37 %), z0 all |eta| 100-135 GeV 1.2493 -> 1.2575 mm, eta all 5-10 GeV 23.60 -> 23.73e-4, d0 endcap 100-135 GeV 133.65 -> 136.08 um (+1.81 %). All ties.
+
+### DSP48E2 (same rule, 22/108, beam; free 727)
+| design | slices / track | DSP |
+|---|---|---|
+| `cost_gf.py` multiply count | | 265 |
+| this dataflow, 1 slice per multiply (1716 multiplies) | 1716 | 350 |
+| fixed point, joint widths (first study) | 6764 | 1378 |
+| fp mantissas, LUTs 14/34 | 3711 | 756 |
+| fp mantissas, minimised LUTs (final) | 3563 | 726 |
+| same dataflow, all mantissas 18 bit (fails the criterion) | | 410 |
+- Split of 1378 over 265: dataflow 1.32x (350 / 265), widths 3.9x before and 2.1x now (726 / 350).
+- Mantissas of 24 to 28 bits do not fit a 27 x 18 slice on both ports, so most products take 2 slices. One slice per product needs an 18-bit operand on one port; 24 bits fails, so the 350 figure is not reachable with this algorithm. About half of the remaining slices are the W J, normal matrix and Schur products (2 each).
+- Latency estimate unchanged (about 540 cycles, 1.5 us); the extra cascade stage of 2-slice products and the exponent shifters are not modelled.
+
+### Not checked
+Synthesis and the cost of floating point shifters / normalisers (LUTs, not DSPs); a second bootstrap seed; a module-local frame and the seed-relative residual as separate algorithms; non-uniform exponent sharing (e.g. per matrix row); pileup; the quarter-wave table sizes; mantissa scan with a global (not first-failure) search.

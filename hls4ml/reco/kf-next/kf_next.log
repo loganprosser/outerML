@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  7 DEC 2026 01:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  7 DEC 2026 13:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -647,17 +647,6 @@ File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 22.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-4.
-
-(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/lm/t1lmtt.f
-d
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
  [1
 
 {/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/map/pdftex/updm
@@ -667,30 +656,44 @@ nc/dvips/lm/lm-ec.enc}{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist
 exmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/opt/homebrew/Cellar/texlive/202603
 01_3/share/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/opt/homebrew/Cellar/texliv
 e/20260301_3/share/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 75.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 75.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+1.
 
-(./kn_sigma.tex) [2] (./kn_wtl.tex) [3] [4]
+(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/lm/t1lmtt.f
+d
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 82.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 82.
+ (./kn_sigma.tex) [2] (./kn_wtl.tex) [3] [4]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 154.
- [5] [6] (./kf_next.aux)
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 162.
+ [5]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 225.
+ [6] (./kn_nnbox_sigma.tex)
+(./kn_nnbox_wtl.tex) [7] [8] [9] (./kf_next.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `kf_next.out' has not changed.
-(rerunfilecheck)             Checksum: BC3B6BEE888B61F04E5C5F5007E30240;734.
+(rerunfilecheck)             Checksum: 71AA0A0B7BE71E9EC0D4DD2C5A252AA6;1072.
  ) 
 Here is how much of TeX's memory you used:
- 14557 strings out of 467525
- 236426 string characters out of 5407384
- 715218 words of memory out of 5000000
- 43071 multiletter control sequences out of 15000+600000
- 697222 words of font info for 174 fonts, out of 8000000 for 9000
+ 14600 strings out of 467525
+ 236957 string characters out of 5407384
+ 715720 words of memory out of 5000000
+ 43080 multiletter control sequences out of 15000+600000
+ 698738 words of font info for 186 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,12n,79p,1027b,589s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1027b,601s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/
 lm/lmbx10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/t
 ype1/public/lm/lmbx12.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-
@@ -710,15 +713,17 @@ rew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/lmr8.pfb><
 /opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/
 lmr9.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/
 public/lm/lmsy10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/
-fonts/type1/public/lm/lmsy7.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/
-texmf-dist/fonts/type1/public/lm/lmsy8.pfb></opt/homebrew/Cellar/texlive/202603
-01_3/share/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></opt/homebrew/Cellar/tex
-live/20260301_3/share/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></opt/homebre
-w/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on kf_next.pdf (6 pages, 359198 bytes).
+fonts/type1/public/lm/lmsy6.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/
+texmf-dist/fonts/type1/public/lm/lmsy7.pfb></opt/homebrew/Cellar/texlive/202603
+01_3/share/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></opt/homebrew/Cellar/tex
+live/20260301_3/share/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></opt/homebrew
+/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></
+opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/l
+mtt10.pfb>
+Output written on kf_next.pdf (9 pages, 379444 bytes).
 PDF statistics:
- 195 PDF objects out of 1000 (max. 8388607)
- 140 compressed objects within 2 object streams
- 24 named destinations out of 1000 (max. 500000)
- 42545 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 228 PDF objects out of 1000 (max. 8388607)
+ 167 compressed objects within 2 object streams
+ 31 named destinations out of 1000 (max. 500000)
+ 45113 words of extra memory for PDF output out of 51595 (max. 10000000)
 

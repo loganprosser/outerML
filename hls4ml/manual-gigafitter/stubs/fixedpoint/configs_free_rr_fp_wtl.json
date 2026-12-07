@@ -1,0 +1,168 @@
+{
+ "fp min (this mode)": {
+  "widths": {
+   "hit": 23,
+   "arg": 21,
+   "pos": 19,
+   "res": 19,
+   "W": 22,
+   "J": 22,
+   "WJ": 24,
+   "N": 26,
+   "schur": 24,
+   "sN": 15,
+   "piv": 21,
+   "L": 22,
+   "y": 24,
+   "dp": 24,
+   "par": 25,
+   "s": 24,
+   "in_r": 22,
+   "in_phi": 25,
+   "in_z": 24,
+   "lor": 20
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "fmt": "fp"
+ },
+ "fp joint (class-wise maximum)": {
+  "widths": {
+   "hit": 25,
+   "arg": 25,
+   "pos": 25,
+   "res": 20,
+   "W": 25,
+   "J": 24,
+   "WJ": 24,
+   "N": 26,
+   "schur": 25,
+   "sN": 25,
+   "piv": 26,
+   "L": 25,
+   "y": 25,
+   "dp": 24,
+   "par": 25,
+   "s": 28,
+   "in_r": 26,
+   "in_phi": 26,
+   "in_z": 25,
+   "lor": 26
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "fmt": "fp"
+ },
+ "fp joint, LUT retrained": {
+  "widths": {
+   "hit": 25,
+   "arg": 25,
+   "pos": 25,
+   "res": 20,
+   "W": 25,
+   "J": 24,
+   "WJ": 24,
+   "N": 26,
+   "schur": 25,
+   "sN": 25,
+   "piv": 26,
+   "L": 25,
+   "y": 25,
+   "dp": 24,
+   "par": 25,
+   "s": 28,
+   "in_r": 26,
+   "in_phi": 26,
+   "in_z": 25,
+   "lor": 26
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "fmt": "fp",
+  "retrain_lut": true
+ },
+ "fp joint + 1 bit": {
+  "widths": {
+   "hit": 26,
+   "arg": 26,
+   "pos": 26,
+   "res": 21,
+   "W": 26,
+   "J": 25,
+   "WJ": 25,
+   "N": 27,
+   "schur": 26,
+   "sN": 26,
+   "piv": 27,
+   "L": 26,
+   "y": 26,
+   "dp": 25,
+   "par": 26,
+   "s": 29,
+   "in_r": 27,
+   "in_phi": 27,
+   "in_z": 26,
+   "lor": 27
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "fmt": "fp"
+ },
+ "fp joint + 2 bit": {
+  "widths": {
+   "hit": 27,
+   "arg": 27,
+   "pos": 27,
+   "res": 22,
+   "W": 27,
+   "J": 26,
+   "WJ": 26,
+   "N": 28,
+   "schur": 27,
+   "sN": 27,
+   "piv": 28,
+   "L": 27,
+   "y": 27,
+   "dp": 26,
+   "par": 27,
+   "s": 30,
+   "in_r": 28,
+   "in_phi": 28,
+   "in_z": 27,
+   "lor": 28
+  },
+  "lut": {
+   "A_trig": 14,
+   "F_trig": 34,
+   "A_rcp": 14,
+   "F_rcp": 34,
+   "nr": 1,
+   "interp": true
+  },
+  "fmt": "fp"
+ }
+}

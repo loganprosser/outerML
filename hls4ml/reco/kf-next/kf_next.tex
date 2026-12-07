@@ -32,8 +32,15 @@
 \item \textbf{Follow-up (Section~\ref{sec:follow}): the low-$\pT$ gap is physics the Gaussian limit leaves out, not a fit problem.} With every stub moved onto the muon's Geant4
   trajectory, $\pT$ at 2--5\,GeV stays at 1.04\,\%; the excess over the limit comes from the tails of the real scattering angles, energy-loss straggling, the field and where the
   material really sits. No change of the fit's model recovers any of it.
+\item \textbf{Follow-up: one fit gain, the field map in the trajectory.} Scaling the curvature of each trajectory segment by the bending field of its modules (two constants per
+  module, one multiply per hit) makes the holistic fit better in 20 of 112 bins and worse in none (endcap $\pT$ at 2--5\,GeV 1.654 $\to$ 1.560\,\%); on the 200-pileup muons 14
+  better, none worse.
 \item \textbf{Follow-up: fixed point.} The improved Kalman filter and B1 keep their resolution (0 worse bins) only with a floating exponent and 20--26 mantissa bits; at firmware level
   (DSP48E2 slices from the operand widths) they cost 762 and 1,127 DSPs instead of 360 and 538. B1's $z_0$/$\eta$ gain survives.
+\item \textbf{Follow-up: a correction network on top of B1 (Section~\ref{sec:nnbox}) gives a small real gain.} A 16$\times$16 net per parameter wins 20--27 of 112 bins against
+  B1 with its bias table and loses at most 1, for every net seed, on single muons and with 200 pileup; 1$\sigma$ improves by 0--3\,\% in $z_0$, $\eta$, $\pT$ at 5\,GeV and above
+  on single muons (with 200 pileup $\pT$ up to 5\,\%; $\phi$ less). 2--5\,GeV is not resolved; $d_0$ fails (high-$\pT$ endcap bins 10--12\,\% worse; not firm, since the control
+  does not reproduce the earlier net's $d_0$ result). Cost 2,064 instead of 538 DSPs. Much of the earlier net gain on the Kalman filter (most of it in $z_0$) was the box correction.
 \end{itemize}
 
 \section{What was tried}
@@ -147,6 +154,7 @@ fit & DSP & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\geq$135 & 2--5 & $\ge
   one gain left (box) comes from modelling a measurement correctly.
 \item For the trigger the question is cost. On the improved Kalman filter the box correction costs 178 DSPs more (538 against 360) and improves $z_0$ and $\eta$ by about 5--7\,\% above
   10\,GeV. In fixed point this becomes 1,127 against 762 DSP48E2 slices (Section~\ref{sec:follow}); the 2--5\,GeV bin is limited by the physics of the muon's path, not by the fit.
+\item A network after B1 still buys 0--3\,\% in $z_0$, $\eta$ and $\pT$ above 5\,GeV on single muons ($\pT$ up to 5\,\% with 200 pileup), for 3.8 times B1's DSPs (Section~\ref{sec:nnbox}).
 \end{itemize}
 
 \section{Follow-up (December 6): the open items}\label{sec:follow}
@@ -186,6 +194,18 @@ real stubs (the fit) & 0.682 & 1.041 & 7\,\% \\
   correction or a finer table in ($|\eta|$, $z_0$): no gain.
 \end{itemize}
 
+\subsection*{The field map in the trajectory (\texttt{lowpt/fafit.py})}
+\begin{itemize}
+\item In the tracker $B_z$ falls from 3.82 to 3.66\,T toward the ends and $B_r$ reaches $\pm 0.06$\,T, which enters the bending field $B_z - \tan\lambda\, B_r$ times
+  $\tan\lambda$ (up to 5.5 at $|\eta| = 2.4$): a constant-curvature fit sees a curvature that changes along the track. The bias table removes the mean per $|\eta|$ bin but not the track-to-track part; neither did a per-muon correction after the fit or a finer table.
+\item Field-aware trajectory: the curvature of each segment times $(B_z - \tan\lambda\, B_r)/3.8112$\,T, averaged over its two end modules; $B_z$, $B_r$ per module from the CMSSW
+  field map (13,179 modules). Holistic fit, same LUT procedure: 20 better, 0 worse of 112 bins ($\pT$ 7, $z_0$ 5, $\phi$ 3, $\eta$ 5), $d_0$ 3 better of 28; endcap $\pT$ at 2--5\,GeV
+  1.654 $\to$ 1.560\,\%, all $|\eta|$ at $\geq 135$\,GeV 2.501 $\to$ 2.467\,\%. 200-pileup muons (table from gun17): 14 better, 0 worse.
+\item The gigafitter itself (stub hits only, no scattering terms) gains the same way: 20 better, 0 worse of 112 bins ($z_0$ at 2--5\,GeV 2.654 $\to$ 2.533\,mm, endcap $\pT$
+  1.874 $\to$ 1.763\,\%); on the 200-pileup muons 17 better, 0 worse.
+\item Adding the mean energy loss on top gains nothing further. In the improved Kalman filter and B1 the propagation would use the same per-module field (not tested).
+\end{itemize}
+
 \subsection*{Fixed point and firmware DSP (\texttt{fixedpoint/})}
 \begin{itemize}
 \item Numpy emulation of K4c, K4 RTS and B1 equal to the float code to $3\times10^{-10}$\,cm in $z_0$ (B1 $7\times10^{-7}$\,cm), then every intermediate class quantised.
@@ -195,9 +215,74 @@ real stubs (the fit) & 0.682 & 1.041 & 7\,\% \\
 \item DSP48E2 (27$\times$18 slices from the operand widths, same 22/108 time multiplexing): K4c 762, K4 RTS 638, B1 1,127 (multiply count: 360, 308, 538). Latency model at
   360\,MHz: 5.4\,\textmu s (K4c), 7.6\,\textmu s (B1).
 \item B1 against its base in fixed point: $z_0$ $-7.4$\,\%, $\eta$ $-7.2$\,\% at $\geq 135$\,GeV (float $-6.9$, $-6.8$\,\%); 48 better, 0 worse of 112 bins.
-\item No synthesis (no Vivado or Vitis HLS on the cluster); a tighter starting prior, which would likely cut the widths, was not tried.
-\item The gigafitter (\texttt{manual-gigafitter/stubs/fixedpoint/}) works in plain fixed point, 22--36 bits per class, 0 worse bins; 1,378 DSP48E2 slices against 265 in the
-  multiply count. The CMS stub format (DTC widths) is too coarse for it: 47 of 112 bins worse.
+\item A tighter starting prior (10$\times$ the seed's spread; tighter priors lose bins in float) saves about 2 mantissa bits and lets plain fixed point pass
+  (884 / 919 / 1,569 DSPs), but the floating-exponent count stays 762 / 638 / 1,127: operands above 18 bits still take two slices. The CMS widths still fail.
+\item No synthesis (no Vivado or Vitis HLS on the cluster).
+\item The gigafitter (\texttt{manual-gigafitter/stubs/fixedpoint/}) works in plain fixed point (22--36 bits per class, 1,378 DSP48E2 slices) and, cheaper, with a floating
+  exponent and 20--28 mantissa bits (726 slices), both with 0 worse bins, against 265 in the multiply count. The CMS stub format (DTC widths) is too coarse for it: 47 of 112 bins worse.
+\end{itemize}
+
+\section{Follow-up: a correction network on top of B1 (\texttt{nnbox/})}\label{sec:nnbox}
+\begin{itemize}
+\item Question: does the \texttt{kf-nn} correction network (input set c: the fit's 5 parameters, covariance, $\chi^2$, layer pattern, per-stub residuals; 70 inputs; one net per
+  parameter, Gaussian NLL) add anything once the fit has the box correction?
+\item Arms on the same training muons (392,438 beam, 184,818 free; holdout for checkpoints and learning rate only): B1 + net; control = improved filter (K4c) + net, which must
+  reproduce \texttt{kf-nn}'s gain; baselines B1 + LUT and improved KF + LUT. 3 learning rates $\times$ 3 seeds per net, fixed point, 360 nets.
+\item Primary comparisons and the gain rule written down before any test muon was compared with truth: mean better $\geq 6$ of 112 ($\geq 3$ of 28 for $d_0$), every seed better $>$ worse and
+  worse $\leq 1$ at both bootstrap seeds, 200 pileup better $>$ worse.
+\item DSP (multiplications $\times$ 22/108; five nets plus about 91 for the extra inputs): net 8$\times$8 655, 16$\times$16 1,435, 64$\times$64 8,870.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{1$\sigma$, all $|\eta|$, single muons (gun17), with each fit's own bias table or net. Nets: mean of the 3 seeds' 1$\sigma$. Limit: Cram\'er--Rao L4m (a Gaussian bound, so
+the box fits can go below it).}
+\label{tab:nnbox}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & & improved & control: & & \multicolumn{3}{c}{B1 + net} & limit \\
+\cmidrule(lr){6-8}
+ & $\pT$ [GeV] & KF + LUT & K4c + net 16$\times$16 & B1 + LUT & 8$\times$8 & 16$\times$16 & 64$\times$64 & L4m \\
+ & DSP & 360 & 1,886 & 538 & 1,284 & 2,064 & 9,499 & \\
+\midrule
+\rawinput{kn_nnbox_sigma.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Better / tie / worse bins (paired bootstrap, 95\,\%), mean over the 3 net seeds, bootstrap seed 7. Beam: $z_0$, $\phi$, $\pT$, $\eta$ (112 bins); $d_0$: 28 bins.
+Nets 16$\times$16 unless named.}
+\label{tab:nnboxwtl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{single muons} & \multicolumn{2}{c}{200 pileup} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+comparison & beam & $d_0$ & beam & $d_0$ \\
+\midrule
+\rawinput{kn_nnbox_wtl.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Control reproduced} (beam): 42.3 better, 0 worse; \texttt{kf-nn} reported 40 better, 0 worse, and its net gives 44 better, 0 worse in this harness. Not in $d_0$:
+  2--4 worse per seed on single muons, where \texttt{kf-nn}'s original net loses 1.
+\item \textbf{B1 + net passes the gain rule in beam mode}: 20--27 better, 0--1 worse for every net seed, both bootstrap seeds, both tests. Bigger nets add nothing (64$\times$64
+  is no better than 16$\times$16).
+\item Change of 1$\sigma$ against B1 + LUT, single muons, 5 to $\geq$135\,GeV: $z_0$ $-0.5$ to $-3.0$\,\%, $\eta$ $-1.4$ to $-2.4$\,\%, $\pT$ $-0.4$ to $-2.8$\,\%, $\phi$ $+1.1$ to
+  $-1.9$\,\% (2--3 of 28 $\phi$ bins better per seed). 200 pileup: $\pT$ up to $-4.8$\,\% at 5--10\,GeV.
+\item 2--5\,GeV: not resolved with 2,168 muons in the bin (0--3 of 48 seed-bins better); point estimates $z_0$ $-1.9$\,\% (single muons), $\pT$ $-2.8$\,\% (200 pileup).
+\item $d_0$ fails the rule: better at 2--10 and 65--100\,GeV ($-4.5$\,\% at 2--5\,GeV), but every seed is 10--12\,\% worse in the endcap at $\geq$100\,GeV (4--6\,\% with
+  200 pileup). Since the control also fails where \texttt{kf-nn}'s net passed, this may come from this training run (learning rate, seeds) rather than from B1; cause not found.
+\item Much of what the net on the improved filter learned is the box: it wins 19--21 $z_0$ and 15--18 $\eta$ bins against improved KF + LUT; on B1 it wins 4--6 and 9.
+  On single muons B1 + LUT alone beats the control's 1$\sigma$ in $z_0$ and $\eta$ above 5\,GeV, and in $\eta$ (not $z_0$) at 2--5\,GeV; with 200 pileup not in $z_0$ at
+  10--30\,GeV (1$\sigma$ only, no paired test).
+\item After the fact (not declared): most of the gain comes from the covariance, $\chi^2$ and pattern inputs (net without the per-stub residuals, about 1,440 DSPs: 17--20 better
+  on single muons, 12--17 with 200 pileup); the residuals add 4--10 bins.
 \end{itemize}
 
 \section{Not checked}
@@ -212,11 +297,14 @@ real stubs (the fit) & 0.682 & 1.041 & 7\,\% \\
   not clean (the box-shaped along-strip error enters $\pT$ through $r$ there).
 \item No significance test against the Cram\'er--Rao limit; the limit is a Gaussian bound, so the box fits can legitimately go below it.
 \item 200 pileup was run for linear, boxfast and boxcheap only. boxcheap's DSPs are assembled from \texttt{kf-improve}'s items, not a firmware count.
+\item nnbox: the cause of the $d_0$ difference from \texttt{kf-nn}; a cheaper correction from B1's predicted $\sigma$ or $\chi^2$ (for example a bias table binned also in them);
+  network DSPs in fixed point (net counts are multiplications; the extra-input cost is \texttt{kf-nn}'s estimate); bins are correlated (the all-$|\eta|$ region overlaps the others).
+  The B1 fits on the test muons ran before the declaration (counts only, no truth).
 \end{itemize}
 
 \section{Files}
-\texttt{hls4ml/reco/kf-next/\{linear,tails,box,boxfast,boxcheap\}/}: code, results json, \texttt{report.md} with the verifiers' notes. Follow-up: \texttt{lowpt/} and
-\texttt{fixedpoint/}, each with its \texttt{report.md}. This note's tables: \texttt{make\_kf\_next.py} $\to$
-\texttt{kn\_sigma.tex}, \texttt{kn\_wtl.tex}.
+\texttt{hls4ml/reco/kf-next/\{linear,tails,box,boxfast,boxcheap\}/}: code, results json, \texttt{report.md} with the verifiers' notes. Follow-up: \texttt{lowpt/},
+\texttt{fixedpoint/} and \texttt{nnbox/}, each with its \texttt{report.md}. This note's tables: \texttt{make\_kf\_next.py} $\to$
+\texttt{kn\_sigma.tex}, \texttt{kn\_wtl.tex}, \texttt{kn\_nnbox\_sigma.tex}, \texttt{kn\_nnbox\_wtl.tex}.
 
 \end{document}

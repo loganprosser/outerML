@@ -18,7 +18,9 @@ Fit: kf-holistic final (gigafitter batch fit + bend + scattering kinks + pre-fir
 - **Nothing on the fit side recovers it:** scattering widths calibrated on Geant4 (core or trimmed rms, modules and/or pre-kink, parity cross-fitted): 0 to 2 better and 0 to 5 worse of 112 cells, pT at 2-5 GeV 1.036 to 1.044 %; a field-map correction per muon: no gain; a finer bias table in (|eta| 0.05 x z0): 0 better, 2 worse of 28. Earlier: heavy-tailed priors (tails/) no gain.
 - **The Gaussian limit with the real kink variance** (Geant4 trimmed rms per class and |eta|) is 0.785 % at 2-5 GeV (barrel 0.555 %): fit / limit 1.33 (barrel 1.23) instead of 1.38 (1.41).
 - **The measured stub errors are not the cause:** at 2-5 GeV the stub and bend residuals are 0.78-0.81 of the model in the barrel and 0.87-1.04 in the disks (PS disk bend 1.04 the only cell above it), as at high pT.
-- So the 2-5 GeV bin is information-limited for any fit on these stubs; "fit / L4m = 1.38" measures how optimistic the Gaussian limit is there, not how much a better fit could gain.
+- **Endcap (section 8):** same chain with exact along-strip coordinates; shares of the endcap gap: scattering tails 32 %, energy loss + field 56 % (mostly the field), material position 7 %, along-strip box about 0 %, measurement 5 %.
+- **One gain found (section 9): a field-aware trajectory.** The fit with the bending field of each module in its trajectory (two constants per module, one multiply per hit) is better than the fit in 20 of 112 cells and worse in none (d0 3 of 28 better, none worse); endcap pT at 2-5 GeV 1.654 -> 1.560 %, all |eta| at >= 135 GeV 2.501 -> 2.467 %. On the 200-pileup muons (field table from gun17): 14 better, 0 worse of 112.
+- Apart from the field, the 2-5 GeV bin is information-limited for any fit on these stubs; "fit / L4m = 1.38" measures how optimistic the Gaussian limit is there, not how much a better fit could gain.
 
 ## 1. Geant4 truth dump
 - `MuSim.cc` (CMSSW_17_0_0 EDAnalyzer, built in gun17/dump's CMSSW area) + `mu_cfg.py`: every PSimHit of the gun muons (TrackingParticle |pdgId| 13, signal event) in all tracker collections: global entry / exit point, momentum at entry, |p|, energy deposit, tof, field B at the mid point; SimTrack momentum at the vertex. Output musim_{A,B}.root (cluster only). Secondary electrons carry the muon's track id; only |pdg| 13, process 0 hits are used.
@@ -94,6 +96,42 @@ Medians within 2 um of 0 (largest +1.8 um, PS barrel bend, 2-5 GeV).
 - synth: hits on kf-holistic's trajectory model (true perigee, one kink after each stub's lower hit, pre-kink at 8 cm), projected onto the module planes, along coordinate from the real stub; kinks from Geant4 (between consecutive stubs' lower-hit entries) or drawn; synth2 adds per-segment curvature from Geant4 pT and bending field.
 - Rows at 2-5 GeV, all |eta| (barrel): Gaussian at model width 0.808 (0.469), at the Geant4 core 0.810 (0.471), at the trimmed rms 0.917 (0.563), Geant4 kinks 0.928 (0.598), Geant4 kinks clipped at 3 core widths 0.876 (0.567).
 - Synthetic phi is not representative (the whole inner-tracker scattering is placed at 8 cm).
+
+## 8. Endcap chain (`synth3.py`, `evalsyn3.md`)
+Synthetic rows with exact hits in all coordinates (the disks' along-strip coordinate runs along r and enters pT), and the real trajectory with all coordinates exact.
+pT 1 sigma at 2-5 GeV [% of pT]:
+
+| trajectory | endcap | barrel | all |eta| |
+|---|---|---|---|
+| Gaussian kinks at the model width, exact hits | 1.185 (limit L4m 1.192) | 0.478 | 0.738 |
+| Geant4 kinks, exact hits | 1.355 | 0.597 | 0.921 |
+| + Geant4 energy loss and field per segment | 1.608 | 0.643 | 1.002 |
+| real trajectory, all coordinates exact | 1.638 | 0.667 | 1.029 |
+| real trajectory, real along coordinate (replay ideal) | 1.635 | 0.669 | 1.043 |
+| real stubs (the fit) | 1.654 | 0.682 | 1.041 |
+
+- Endcap shares of 1.654^2 - 1.185^2: tails 32 %, energy loss + field 56 %, material position 7 %, along box -1 % (no effect), measurement 5 %. synth2 (real along coordinate) splits energy loss + field in the endcap as 1.436 -> 1.459 (energy loss) -> 1.644 (field).
+
+## 9. Field-aware trajectory (`fafit.py`, `evalfa.md`)
+The holistic final fit with the curvature of each trajectory segment multiplied by f = (B_z - tan(lambda) B_r) / 3.8112 T, averaged over the segment's two end modules (first segment from the beam line, B_z = 3.8112 T, B_r = 0). B_z, B_r per module = median of the CMSSW field map at the muon simhits on that module (13,179 modules; B_z 3.66-3.82 T, B_r -0.06 to 0.06 T): a property of the field map, two constants per module in firmware, plus one multiply per hit. Base row reproduces kf-holistic final exactly.
+
+| row | pT 2-5 / >=135 GeV, all | endcap pT 2-5 | transition pT 2-5 | vs base: beam / d0 |
+|---|---|---|---|---|
+| base | 1.041 / 2.501 | 1.654 | 1.065 | |
+| FA field-aware trajectory | 1.042 / 2.467 | 1.560 | 1.030 | 20/92/0 (pT 7, z0 5, phi 3, eta 5 better), 3/25/0 |
+| FE + mean energy loss | 1.049 / 2.467 | 1.554 | 1.054 | 19/93/0, 3/25/0 |
+
+- Other FA cells (all |eta|): z0 2-5 GeV 1.750 -> 1.727 mm, eta 2-5 GeV 29.23 -> 28.98 (1e-4), d0 2-5 GeV 404.6 -> 398.9 um.
+- **Independent check, 200-pileup muons (39,468; field table from gun17, so nothing of these muons enters; `evalfapu.md`):** FA vs base 14/98/0 beam, 1/27/0 d0; pT all |eta| 2-5 GeV 0.984 -> 0.968 %, 5-10 GeV 1.053 -> 1.004 %; endcap 2-5 GeV 1.637 -> 1.679 % (tie), 5-10 GeV 1.651 -> 1.501 %; eta 2-5 GeV 31.81 -> 31.08 (1e-4).
+- The earlier corrections after the fit (per-muon field factor, finer table) did not recover this: the field has to be in the trajectory the fit fits.
+- **The gigafitter gains too** (`fafit2.py`, `evalfa2.md`, `evalfa2pu.md`): lower stub hits + Lorentz table, no bend, no kinks, converged weighted fit (base row = kf-holistic common.wfit exactly), with and without the field-aware trajectory:
+
+| sample | beam / d0 vs base | pT 2-5 GeV all / endcap [% of pT] | z0 2-5 GeV [mm] | eta 2-5 GeV [1e-4] | pT >= 135 GeV [% of pT] |
+|---|---|---|---|---|---|
+| gun17 | 20/92/0, 3/25/0 | 1.169 -> 1.136 / 1.874 -> 1.763 | 2.654 -> 2.533 | 35.50 -> 34.88 | 3.100 -> 3.083 |
+| 200 pileup | 17/95/0, 0/28/0 | 1.079 -> 1.064 / 1.943 -> 1.846 | 2.697 -> 2.406 | 38.44 -> 36.12 | 3.158 -> 3.125 |
+
+- Not tried yet: the same in the improved Kalman filter / B1 (its propagation would use the per-module field the same way; expected to carry over since the holistic fit and the filter tie, not tested).
 
 ## Checked / not checked
 - Checked (checks.log, lim5.log): the base rows of matfit, matfit2 and replay reproduce kf-holistic final exactly (max difference 0); L4m reproduced exactly; field prediction against Geant4; stub-simhit matching by detId (100 %); replay closure with measured noise.

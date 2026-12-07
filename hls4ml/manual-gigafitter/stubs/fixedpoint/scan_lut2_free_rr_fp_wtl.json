@@ -1,0 +1,49 @@
+{
+ "mode": "free",
+ "fmt": "fp",
+ "widths": {
+  "hit": 25,
+  "arg": 25,
+  "pos": 25,
+  "res": 20,
+  "W": 25,
+  "J": 24,
+  "WJ": 24,
+  "N": 26,
+  "schur": 25,
+  "sN": 25,
+  "piv": 26,
+  "L": 25,
+  "y": 25,
+  "dp": 24,
+  "par": 25,
+  "s": 28,
+  "in_r": 26,
+  "in_phi": 26,
+  "in_z": 25,
+  "lor": 26
+ },
+ "lut": {
+  "A_trig": 10,
+  "F_trig": 31,
+  "A_rcp": 5,
+  "F_rcp": 22,
+  "nr": 1,
+  "interp": true
+ },
+ "wtl": {
+  "W": 0,
+  "T": 28,
+  "L": 0
+ },
+ "failed": 0,
+ "table_bits": {
+  "cos_sin": 67650,
+  "sinc": 33825,
+  "g": 33825,
+  "rcp": 759,
+  "total": 136059
+ },
+ "nr0_ok": false,
+ "time_s": 78.16748809814453
+}

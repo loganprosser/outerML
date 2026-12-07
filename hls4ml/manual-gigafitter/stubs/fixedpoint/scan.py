@@ -12,6 +12,7 @@ mode = sys.argv[1]
 tol = float(sys.argv[2]) if len(sys.argv) > 2 else 0.002
 W0 = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 tag = sys.argv[4] if len(sys.argv) > 4 else ""
+FMT = __import__("os").environ.get("SCAN_FMT", "fixed")
 BOOT = int(__import__("os").environ.get("SCAN_B", 0))  # > 0: criterion = no worse cell in the paired bootstrap with BOOT resamples (else the max-cell-ratio proxy <= TOL)
 FAILTOL = 5  # tracks of ~39,500 the fixed fit may lose (NaN after a saturation / negative pivot) beyond the float fit
 t0 = time.time()
@@ -24,7 +25,7 @@ hist = []
 
 
 def ok(w, lut=None):
-    r = C.evaluate(lib.widths_cfg(w, lut), prof, B=BOOT)
+    r = C.evaluate(lib.widths_cfg(w, lut, fmt=FMT), prof, B=BOOT)
     hist.append((dict(w), r["worst"], r["failed"]))
     good = (r["wtl"]["L"] == 0) if BOOT else (r["worst"] <= tol)
     return good and r["failed"] <= C.base_failed + FAILTOL, r
@@ -72,6 +73,6 @@ else:
     if not moved:
         break
 g, r = ok(w)
-res = dict(mode=mode, tol=tol, boot_B=BOOT, FX_PQ=fx.PQ, wtl=r.get("wtl"), W0=W0, widths=w, worst=r["worst"], maxratio=r["maxratio"], failed=r["failed"], base_failed=C.base_failed, sat={k: v for k, v in r["acc"].items() if k != "flags"}, lut=lib.LUT0, time_s=time.time() - t0)
+res = dict(mode=mode, tol=tol, boot_B=BOOT, fmt=FMT, FX_PQ=fx.PQ, wtl=r.get("wtl"), W0=W0, widths=w, worst=r["worst"], maxratio=r["maxratio"], failed=r["failed"], base_failed=C.base_failed, sat={k: v for k, v in r["acc"].items() if k != "flags"}, lut=lib.LUT0, time_s=time.time() - t0)
 json.dump(res, open(lib.HERE / f"scan_{mode}{tag}.json", "w"), indent=1, default=float)
 print(json.dumps(res, default=float), flush=True)

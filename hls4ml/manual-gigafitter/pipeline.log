@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  7 DEC 2026 01:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  7 DEC 2026 13:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1015,14 +1015,14 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 105.
 
-<plots/cmp_stubs.pdf, id=87, 462.52798pt x 317.98799pt>
+<plots/cmp_stubs.pdf, id=91, 462.52798pt x 317.98799pt>
 File: plots/cmp_stubs.pdf Graphic file (type pdf)
 <use plots/cmp_stubs.pdf>
 Package pdftex.def Info: plots/cmp_stubs.pdf  used on input line 109.
 (pdftex.def)             Requested size: 403.9896pt x 277.75844pt.
 [2{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/lm/
 lm-ts1.enc}]
-<plots/cmp_stubs_barrel.pdf, id=104, 462.52798pt x 317.98799pt>
+<plots/cmp_stubs_barrel.pdf, id=108, 462.52798pt x 317.98799pt>
 File: plots/cmp_stubs_barrel.pdf Graphic file (type pdf)
 <use plots/cmp_stubs_barrel.pdf>
 Package pdftex.def Info: plots/cmp_stubs_barrel.pdf  used on input line 117.
@@ -1030,27 +1030,27 @@ Package pdftex.def Info: plots/cmp_stubs_barrel.pdf  used on input line 117.
  [3 <./plots/cmp_stubs.pdf>] (./pl_reco_hits.tex)
 (./pl_reco_steps.tex) [4 <./plots/cmp_stubs_barrel.pdf>] (./pl_err.tex)
 [5]
-<plots/nets_reco.pdf, id=334, 462.52798pt x 325.215pt>
+<plots/nets_reco.pdf, id=338, 462.52798pt x 325.215pt>
 File: plots/nets_reco.pdf Graphic file (type pdf)
 <use plots/nets_reco.pdf>
 Package pdftex.def Info: plots/nets_reco.pdf  used on input line 238.
 (pdftex.def)             Requested size: 403.9896pt x 284.07115pt.
  [6] (./table.tex) [7 <./plots/nets_reco.pdf>] (./pl_place_param.tex)
 (./pl_place_region.tex) [8] (./table_pt.tex) [9]
-<plots/size.pdf, id=466, 462.52798pt x 462.52798pt>
+<plots/size.pdf, id=470, 462.52798pt x 462.52798pt>
 File: plots/size.pdf Graphic file (type pdf)
 <use plots/size.pdf>
 Package pdftex.def Info: plots/size.pdf  used on input line 324.
 (pdftex.def)             Requested size: 422.77664pt x 422.7996pt.
  [10] (./table_size.tex)
 [11 <./plots/size.pdf>] (./pl_size_dsp.tex)
-<plots/nets_stubs.pdf, id=600, 462.52798pt x 325.215pt>
+<plots/nets_stubs.pdf, id=604, 462.52798pt x 325.215pt>
 File: plots/nets_stubs.pdf Graphic file (type pdf)
 <use plots/nets_stubs.pdf>
 Package pdftex.def Info: plots/nets_stubs.pdf  used on input line 371.
 (pdftex.def)             Requested size: 403.9896pt x 284.07115pt.
  [12]
-<plots/nets_kf.pdf, id=607, 462.52798pt x 325.215pt>
+<plots/nets_kf.pdf, id=611, 462.52798pt x 325.215pt>
 File: plots/nets_kf.pdf Graphic file (type pdf)
 <use plots/nets_kf.pdf>
 Package pdftex.def Info: plots/nets_kf.pdf  used on input line 379.
@@ -1059,21 +1059,21 @@ Package pdftex.def Info: plots/nets_kf.pdf  used on input line 379.
 (./fu_stubs.tex) [14 <./plots/nets_kf.pdf>]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 417.
-
-Underfull \hbox (badness 1460) in paragraph at lines 431--433
+ [15]
+Underfull \hbox (badness 1460) in paragraph at lines 443--445
 []\T1/lmr/m/n/10.95 (+20) The L1 chain (DTC, track-let, Kalman fil-ter) is from
  the CMSSW code read in
  []
 
-[15]
-Underfull \hbox (badness 10000) in paragraph at lines 442--443
+
+Underfull \hbox (badness 10000) in paragraph at lines 454--455
 []\T1/lmtt/m/n/10.95 stubs/pipeline_examples.py \T1/lmr/m/n/10.95 (+20) (clus-t
 er, \T1/lmtt/m/n/10.95 bash run.sh pipeline_examples.py\T1/lmr/m/n/10.95 (+20) 
 ):
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 442--443
+Underfull \hbox (badness 1997) in paragraph at lines 454--455
 \T1/lmtt/m/n/10.95 pipeline.json\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 pl
 _l1_*\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 pl_reco_*\T1/lmr/m/n/10.95 (+
 20) , \T1/lmtt/m/n/10.95 pl_err.tex\T1/lmr/m/n/10.95 (+20) . \T1/lmtt/m/n/10.95
@@ -1086,13 +1086,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `pipeline.out' has not changed.
-(rerunfilecheck)             Checksum: 52C183CB3E0272EB68E72BA57301D442;2309.
+(rerunfilecheck)             Checksum: FAAE79CD2C4A3C0FFA09509B4AB23781;2759.
  ) 
 Here is how much of TeX's memory you used:
- 25356 strings out of 467525
- 478042 string characters out of 5407384
- 914435 words of memory out of 5000000
- 53520 multiletter control sequences out of 15000+600000
+ 25358 strings out of 467525
+ 478072 string characters out of 5407384
+ 914436 words of memory out of 5000000
+ 53521 multiletter control sequences out of 15000+600000
  719166 words of font info for 219 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,11n,94p,1005b,827s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1124,10 +1124,10 @@ opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/lm/l
 msy9.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/
 public/lm/lmtk10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/
 fonts/type1/public/lm/lmtt10.pfb>
-Output written on pipeline.pdf (16 pages, 645885 bytes).
+Output written on pipeline.pdf (16 pages, 650434 bytes).
 PDF statistics:
- 973 PDF objects out of 1000 (max. 8388607)
- 344 compressed objects within 4 object streams
- 50 named destinations out of 1000 (max. 500000)
- 54931 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 977 PDF objects out of 1000 (max. 8388607)
+ 348 compressed objects within 4 object streams
+ 51 named destinations out of 1000 (max. 500000)
+ 54939 words of extra memory for PDF output out of 61914 (max. 10000000)
 

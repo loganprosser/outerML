@@ -1,0 +1,52 @@
+beam {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 355180, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39486, 'n_common': 39445}
+   float prior 10x K4c + LUT vs float K4c + LUT {'W': 1, 'T': 111, 'L': 0}
+   float prior 10x K4 RTS + LUT vs float K4 RTS + LUT {'W': 0, 'T': 112, 'L': 0}
+   float prior 10x B1 + LUT vs float B1 + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF2 float-exp M 16-22 K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF2 float-exp M 16-22 K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF2 float-exp M 16-22 B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 111, 'L': 1}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 112, 'L': 0}
+   PF5 CMS widths, fine stub grid K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 0, 'L': 112}
+   PF5 CMS widths, fine stub grid K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 0, 'L': 112}
+   PF5 CMS widths, fine stub grid B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 0, 'L': 112}
+   float B1 + LUT vs float K4 RTS + LUT {'W': 47, 'T': 65, 'L': 0}
+   float prior 10x B1 + LUT vs float prior 10x K4 RTS + LUT {'W': 49, 'T': 63, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) B1 + LUT vs PF1 float-exp M 20-26 (F1c widths) K4 RTS + LUT {'W': 48, 'T': 64, 'L': 0}
+   PF2 float-exp M 16-22 B1 + LUT vs PF2 float-exp M 16-22 K4 RTS + LUT {'W': 47, 'T': 65, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S B1 + LUT vs PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4 RTS + LUT {'W': 47, 'T': 65, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S B1 + LUT vs PF4 fixed (F3b widths), floating S, 1/S K4 RTS + LUT {'W': 47, 'T': 65, 'L': 0}
+   PF5 CMS widths, fine stub grid B1 + LUT vs PF5 CMS widths, fine stub grid K4 RTS + LUT {'W': 33, 'T': 6, 'L': 73}
+free {'missing_in_my_dump': 0, 'duplicate_keys': 0, 'lut_training_tracks': 167227, 'missing_in_holistic': 0, 'duplicate_keys_holistic': 0, 'n_base': 39616, 'n_common': 39614}
+   float prior 10x K4c + LUT vs float K4c + LUT {'W': 0, 'T': 28, 'L': 0}
+   float prior 10x K4 RTS + LUT vs float K4 RTS + LUT {'W': 0, 'T': 28, 'L': 0}
+   float prior 10x B1 + LUT vs float B1 + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF2 float-exp M 16-22 K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF2 float-exp M 16-22 K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF2 float-exp M 16-22 B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 28, 'L': 0}
+   PF5 CMS widths, fine stub grid K4c + LUT vs float prior 10x K4c + LUT {'W': 0, 'T': 0, 'L': 28}
+   PF5 CMS widths, fine stub grid K4 RTS + LUT vs float prior 10x K4 RTS + LUT {'W': 0, 'T': 0, 'L': 28}
+   PF5 CMS widths, fine stub grid B1 + LUT vs float prior 10x B1 + LUT {'W': 0, 'T': 0, 'L': 28}
+   float B1 + LUT vs float K4 RTS + LUT {'W': 9, 'T': 19, 'L': 0}
+   float prior 10x B1 + LUT vs float prior 10x K4 RTS + LUT {'W': 9, 'T': 19, 'L': 0}
+   PF1 float-exp M 20-26 (F1c widths) B1 + LUT vs PF1 float-exp M 20-26 (F1c widths) K4 RTS + LUT {'W': 8, 'T': 20, 'L': 0}
+   PF2 float-exp M 16-22 B1 + LUT vs PF2 float-exp M 16-22 K4 RTS + LUT {'W': 9, 'T': 19, 'L': 0}
+   PF3 fixed narrow (cov 32, gain 32), floating S, 1/S B1 + LUT vs PF3 fixed narrow (cov 32, gain 32), floating S, 1/S K4 RTS + LUT {'W': 8, 'T': 20, 'L': 0}
+   PF4 fixed (F3b widths), floating S, 1/S B1 + LUT vs PF4 fixed (F3b widths), floating S, 1/S K4 RTS + LUT {'W': 8, 'T': 20, 'L': 0}
+   PF5 CMS widths, fine stub grid B1 + LUT vs PF5 CMS widths, fine stub grid K4 RTS + LUT {'W': 4, 'T': 1, 'L': 23}
